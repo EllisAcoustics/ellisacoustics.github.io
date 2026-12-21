@@ -172,18 +172,34 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 /* the thesis title is a title: italic, like the papers */
 .role em { font-style: italic; }
 
-/* the ear in the navigation is still: three arcs in the accent, no pulse */
-.topnav .home .ear-pulse path { stroke: var(--accent); }
 
 /* a row of four icons keeps the column width of the row of six above it */
 .itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(760px * 4 / 6); }
 
-/* Home masthead: even lines and one vertical gap. The statement balances its lines (four, near equal,
+/* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement balances its lines (four, near equal,
    on a full-width column); the paragraph under it runs flush to the same edge. */
 @media screen {
   .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
-  .masthead .role { margin-top: 28px; }
+  .masthead .role { margin-top: 22px; }
   .masthead .hero { margin-top: 32px; }
-  .masthead .hero-why { margin-top: 30px; }
+  .masthead .hero-why { margin-top: 36px; }
   @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
 }
+
+/* ---------- The Ellis Acoustics logo ----------
+   The mark is a contour from the soundscape circumplex, in four viridis steps; the name is set in Outfit and
+   drawn as outlines, so no extra font loads. Master files: design/logo/. */
+:root { --lg1: #3C3776; --lg2: #228B8D; --lg3: #8FD14A; --lg4: #FDE725; }
+:root[data-theme="dark"] { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; } }
+.logo-mark .l1 { fill: var(--lg1); } .logo-mark .l2 { fill: var(--lg2); } .logo-mark .l3 { fill: var(--lg3); } .logo-mark .l4 { fill: var(--lg4); }
+.logo-word { fill: var(--ink); }
+@media (forced-colors: active) { .logo-word { fill: CanvasText; } }
+nav.topnav .home { gap: 9.7px; }                                   /* the logo's own gap: half a cap-height */
+nav.topnav .home .logo-mark { width: auto; height: 34px; }
+nav.topnav .home .logo-word { width: auto; height: 19.5px; display: none; }
+@media (min-width: 640px) { nav.topnav .home .logo-word { display: block; } }
+/* Home: the heading keeps the size and position the lettering had, cap-height for cap-height */
+.masthead h1 { margin-left: 0; }
+.masthead h1 .name { display: block; padding: 0.12em 0; }
+.masthead h1 .logo-word { display: block; width: auto; height: 0.759em; max-width: 100%; }

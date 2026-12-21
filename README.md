@@ -56,6 +56,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 │   └── logos/                  Organisation and software marks (light and dark)
 ├── cv/                         Generated CV PDF, linked from the site and from external profiles
 ├── papers/                     Open-access copy of the publication
+├── design/logo/                The Ellis Acoustics logo: horizontal, stacked, mark and one-colour versions (SVG)
 ├── design/originals/           Unmodified source artwork that the logos were derived from
 ├── docs/                       Asset licences and README screenshots
 ├── tools/
