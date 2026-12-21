@@ -17,15 +17,15 @@
 
 ## What this is
 
-A hand-built, framework-free website that doubles as a CV for a PhD researcher studying how people
+A hand-built, framework-free website that doubles as a CV for a PhD candidate studying how people
 perceive the sounds of drones and air taxis. It is deliberately small:
 plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and no third-party requests.
 
 | Page | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Home: animated frequency ruler of noise sources, research statement, publications, collaborators |
-| [`about.html`](about.html) | Full CV: experience, education, memberships, software, certificates |
-| [`listen.html`](listen.html) | Sounds synthesised live in the browser with the Web Audio API (nothing is recorded or sent) |
+| [`index.html`](index.html) | Home: research statement, method, interactive diagrams, publications, references |
+| [`about.html`](about.html) | Full CV: experience, education, collaborations, memberships, software, certificates |
+| [`listen.html`](listen.html) | Password-protected listening test; ratings stay in the browser until exported as CSV |
 | [`press.html`](press.html) | Press and media resources |
 | [`contact.html`](contact.html) | Contact routes and the topics Max can speak on |
 | [`accessibility.html`](accessibility.html), [`privacy.html`](privacy.html), [`credits.html`](credits.html) | Accessibility statement, privacy notice, credits and licences |
@@ -37,8 +37,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 - **Accessible.** WCAG 2.2 AA contrast in light and dark mode, semantic landmarks, visible focus,
   keyboard-operable controls, and every animation respects `prefers-reduced-motion`.
 - **Colour-blind safe.** All data colours come from the viridis family.
-- **Private by default.** No cookies, analytics or third-party hosts. The only stored value is the
-  light/dark choice, kept in `localStorage` on the visitor's device.
+- **Private by default.** No cookies, analytics or third-party hosts. The light/dark choice and any
+  listening-test progress are kept in `localStorage` on the visitor's device.
 - **Themeable.** One set of CSS custom properties drives light and dark mode, including every inline SVG illustration.
 
 ## Repository layout
@@ -52,6 +52,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 │   ├── js/site.js              Theme switch, heading balancer, shared behaviour
 │   ├── fonts/                  Sourcerer source fonts and per-page WOFF2 subsets (generated)
 │   ├── images/                 Photographs and the social-share card
+│   ├── lt/                     Encrypted listening-test audio
 │   └── logos/                  Organisation and software marks (light and dark)
 ├── cv/                         Generated CV PDF, linked from the site and from external profiles
 ├── papers/                     Open-access copy of the publication
@@ -75,6 +76,7 @@ for the build, CV and browser checks. Viewing the site needs nothing but a brows
 make serve    # preview at http://localhost:8765
 make build    # re-inline CSS/JS and re-subset fonts after editing assets/css or assets/js
 make cv       # regenerate cv/Max-Ellis-CV.pdf after changing CV text (needs `make serve` running)
+make card     # regenerate the link-preview card from tools/og-card.html (needs `make serve` running)
 make check    # HTML lint, browser smoke test and contrast audit (needs `make serve` running)
 ```
 

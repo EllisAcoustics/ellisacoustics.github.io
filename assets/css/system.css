@@ -177,3 +177,13 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 
 /* a row of four icons keeps the column width of the row of six above it */
 .itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(760px * 4 / 6); }
+
+/* Home masthead: even lines and one vertical gap. The statement balances its lines (four, near equal,
+   on a full-width column); the paragraph under it runs flush to the same edge. */
+@media screen {
+  .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
+  .masthead .role { margin-top: 28px; }
+  .masthead .hero { margin-top: 32px; }
+  .masthead .hero-why { margin-top: 30px; }
+  @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
+}

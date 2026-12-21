@@ -26,8 +26,8 @@ async def main():
         await pg.evaluate("""(parts) => document.getElementById('publications')
             .insertAdjacentHTML('afterend', parts.join('\\n'))""", parts)
         await pg.evaluate("document.documentElement.setAttribute('data-theme','light')")
-        # the animated dot of the i is placed for screen sizes; print the name as plain text
-        await pg.evaluate("document.querySelector('.name [aria-hidden]').textContent = 'Max Ellis'")
+        # the site is headed Ellis Acoustics; the CV carries the person's name
+        await pg.evaluate("document.querySelector('h1 .name').textContent = 'Max Ellis'")
         await pg.wait_for_timeout(600)
         await pg.emulate_media(media='print')
         await pg.pdf(path='cv/Max-Ellis-CV.pdf', format='A4', print_background=True,
