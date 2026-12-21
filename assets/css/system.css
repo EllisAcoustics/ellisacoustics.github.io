@@ -129,11 +129,19 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .eth-svg .eth-ic { --ic-acc: var(--c); }
 .eth-svg [data-k].on > rect, .eth-svg [data-k].on > path { stroke: var(--accent); }
 .eth-svg .cr { fill-opacity: 1; stroke: none; animation: none; }   /* the contour: three solid viridis steps */
-.eth-svg .cx-frame { fill-opacity: 1; }
 .ref-list li:target { background: none; border-radius: var(--r); outline: 2px solid transparent; outline-offset: 4px; animation: ref-flash 1.8s var(--ease-out); }
 @keyframes ref-flash { from { outline-color: var(--accent); } to { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .ref-list li:target { animation: none; outline-color: var(--accent); } }
 .honour .medal { display: none; }
+
+/* ---------- Icons: one line weight, 1.5px on screen, whatever size the drawing is ---------- */
+.step-icon svg * { stroke-width: 1.25; }                       /* drawn on 40 units, shown 48px wide */
+.itile svg * { stroke-width: 1.09; }                           /* 32 units, shown at 44px */
+.route svg *, .theme-toggle svg * { stroke-width: 1.8; }       /* 24 units, shown at 20px */
+.eth-svg .eth-ico * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }   /* figures scale with the page; the lines in their icons do not */
+.theme-toggle .sun circle, .theme-toggle .moon path { fill: none; }
+.theme-toggle .moon path { stroke: currentColor; stroke-linejoin: round; }
+.section.nohead > :first-child { grid-column: -2 / -1; }       /* a section with no heading keeps its place in the text column */
 
 /* ---------- Nothing moves unless the visitor did something ---------- */
 .steps, .step, .step > *, .step .node { animation: none !important; }   /* no reveal on scroll */

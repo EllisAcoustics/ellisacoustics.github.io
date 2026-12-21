@@ -70,7 +70,7 @@
   const ratio = (ws) => (ws.length < 2 ? 1 : (ws.length > 6 ? ws[ws.length - 1] : Math.min(...ws)) / Math.max(...ws));
   const even = (ws) => ratio(ws) >= 0.8;
   const flowsText = (el) => {
-    if (el.closest('svg, nav, #intro, .courier, .no-bal')) return false;
+    if (el.closest('svg, nav, .no-bal')) return false;
     const cs = getComputedStyle(el);
     if (cs.display.startsWith('inline') || cs.whiteSpace === 'nowrap') return false;
     if (parseFloat(cs.borderLeftWidth) > 0 || !/rgba\(.*, 0\)|transparent/.test(cs.backgroundColor)) return false;   // boxes keep their size
