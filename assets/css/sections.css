@@ -104,21 +104,6 @@ img.on-dark { display: none !important; }
 @media print { .timeline .where.org img, .org-sep { display: none; } .timeline .where.org { display: block; margin: 0; } }
 .sub-strip { margin-top: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 2); }
 .sub-strip + .tl-head { margin-top: calc(var(--u) * 4); }
-/* Sits one line below the text above it, with the same rhythm as that text */
-.honour, .outputs .honour {
-  display: block; width: max-content; max-width: 100%; margin-top: 0;
-  font-weight: 700; font-size: 15px; line-height: 24px; letter-spacing: 0.01em;
-  background: linear-gradient(100deg, #7E5A0C 0%, #8F6A12 22%, #6B4A08 40%, #8F6A12 58%, #7E5A0C 76%, #7E5A0C 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  animation: holo 6s linear infinite;
-}
-:root[data-theme="dark"] .honour {
-  background-image: linear-gradient(100deg, #D4A53A 0%, #FFE08A 22%, #B8861E 40%, #FFD45C 58%, #C99A2E 76%, #D4A53A 100%);
-}
-@keyframes holo { to { background-position: -250% 0; } }
-@media (prefers-reduced-motion: reduce) { .honour { animation: none; } }
 .timeline .meta { margin-top: var(--u); }
 .timeline .grade { font-family: var(--mono); font-size: 13px; line-height: 20px; color: var(--deep-green); font-weight: 600; }
 .timeline .detail { color: var(--ink-2); margin-top: var(--u); max-width: var(--measure); }
@@ -166,11 +151,8 @@ img.on-dark { display: none !important; }
 .timeline .grade { color: var(--ink-2); }
 @media print { .c-orcid, .c-scholar { color: inherit !important; } }
 
-/* Awarded: a gold medal, then the words in the main text colour, still and solid */
-.honour, .outputs .honour { display: flex; align-items: center; gap: 7px; background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--ink) !important; animation: none !important; font-weight: 400; }
-.honour .medal { flex: none; width: 13px; height: 17px; color: #A87A00; }
-:root[data-theme="dark"] .honour .medal { color: #E0A800; }
-@media (forced-colors: active) { .honour .medal { color: CanvasText; } }
+/* Awards: a plain line under the entry */
+.honour, .outputs .honour { display: block; margin-top: 0; font-size: 15px; line-height: 24px; color: var(--ink); }
 
 /* Paper and profile links: the page's own ink with a quiet grey underline, like the other text links */
 .outputs .meta a, .more-pubs a { display: inline-block; min-width: 24px; min-height: 24px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; transition: text-decoration-color var(--dur-2) var(--ease); }

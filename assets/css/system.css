@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Design system: loaded last on every page, so it has the final say on how
+   the site looks. Page styles place things; this file decides how they look.
+
+   Colour   Paper, ink, a grey for secondary text, and ONE accent (the blue-teal
+            step of viridis) for links, the main action and whatever is selected.
+            Flat colour only: no tints, no see-through layers, no gradients.
+            The other viridis steps appear only inside figures, where they mean something.
+   Type     Inter for everything, the serif for the Home statement and the papers,
+            monospace for code only. Roman by default: italics are for emphasis inside
+            a sentence and for the titles of publications. No capitals styling and no
+            letter-spacing. Numbers that sit in columns are tabular. Nothing under 13px.
+   Shape    One corner radius (2px). A box is drawn only where the box is the thing:
+            a form field, a step in a diagram, a panel that floats over the page.
+            Groups are made with space, not with rules or outlines.
+   Motion   Only as feedback for something the visitor just did.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  --accent: #2E6F8E;          /* viridis blue-teal: 5.1:1 on paper, white on it 5.5:1 */
+  --on-accent: #FFFFFF;
+  --ink-2: #3D3D42;          /* secondary text, 10:1 on paper */
+  --r: 2px;
+  --meta: 14px;              /* dates, captions, footers */
+  --meta-lh: 22px;
+}
+:root[data-theme="dark"] { --ink-2: #B9B9BE; --accent: #57A9D2; --on-accent: #0B0B0C; }   /* the same hue, lifted: 7.5:1 */
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --ink-2: #B9B9BE; --accent: #57A9D2; --on-accent: #0B0B0C; } }
+
+/* ---------- Type ---------- */
+h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .outputs .honour { letter-spacing: 0; }
+
+/* sans where monospace used to label things; figures line up in columns */
+.foot, .subfoot .legal, .date, .meta, .certs .cred, .certs .cred-id, .certs .where, .caption, .icon-tile .tip,
+.timeline .grade, .photo figcaption, .route span, .press-photo figcaption span, .pk h3 span, .updated,
+.eth-hint, .eth-note .refs-h, .contact, .section > h2 small, .print-only,
+.lt-status, .lt-ticks, .lt-count, .lt-tab, .lt-vol output,
+.cite, .cite-sep, .ref-list .ref-n {
+  font-family: var(--sans); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums;
+}
+.eth-svg .eyn, .eth-svg .eb text.emono, .eth-svg .cxp .cxl, .lt-grid .g-nums text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.foot, .subfoot .legal, .date, .certs .cred, .certs .cred-id, .certs .where, .timeline .grade, .photo figcaption, .route span, .updated { font-size: var(--meta); line-height: var(--meta-lh); }
+.timeline .grade { font-weight: 400; }
+.press-photo figcaption span, .pk h3 span, .eth-hint, .caption, .icon-tile .tip { font-size: 13px; }
+.eth-note .refs-h { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.ref-list .ref-n { font-size: 15px; padding-top: 0; }
+
+/* roman unless it is emphasis in a sentence or the title of a publication */
+.thesis-title, .outputs .venue, .timeline .thesis, .hero-sub .snd, .hero-sub em { font-style: normal; }
+
+/* the Home statement: one colour, one weight, no underline drawing */
+.hero-sub .g, .hero-sub span.g, .hero-sub em.g, .hero-sub .t, .hero-sub .t-hp, .hero-sub .t-air, .hero-sub .t-car, .hero-sub .t-drone { color: inherit; font-weight: inherit; }
+.hero-sub .snd::after { content: none; }
+
+/* the papers are the work: set them larger than the notes around them */
+@media screen { .pubs h3 { font-size: 21px; line-height: 28px; } }
+@media screen and (min-width: 880px) { .pubs h3 { font-size: 23px; line-height: 31px; } }
+
+/* ---------- Links: one style ---------- */
+.ref-list a, .outputs .meta a, .more-pubs a, .eth-body a, .eth figcaption a, .eth-note .refs a, .certs .cred,
+.note a, .about-body a, .press-photo figcaption a, .affil a {
+  color: var(--accent); text-decoration: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.ref-list a:hover, .outputs .meta a:hover, .more-pubs a:hover, .eth-body a:hover, .eth figcaption a:hover, .eth-note .refs a:hover,
+.certs .cred:hover, .note a:hover, .about-body a:hover, .press-photo figcaption a:hover, .affil a:hover { color: var(--ink); text-decoration-thickness: 1px; }
+
+/* ---------- The main action ---------- */
+.btn, .route.primary, .topnav .links a[href$="contact"] {
+  background: var(--accent); color: var(--on-accent); border-radius: var(--r); font-weight: 600; text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.btn:hover, .route.primary:hover, .topnav .links a[href$="contact"]:hover,
+.topnav .links a[href$="contact"][aria-current="page"] { background: var(--ink); color: var(--paper); text-decoration: none; }
+.btn:active, .route.primary:active, .topnav .links a[href$="contact"]:active, .lt-btn:active:not(:disabled) { transform: translateY(1px); }
+.topnav .links a[href$="contact"] { padding: 8px 14px; }
+/* everything else that used to be an outlined button is a plain link */
+.btn-quiet, .btn-quiet:hover { background: none; border: 0; padding: 0; min-height: 44px; color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.btn-quiet:hover { color: var(--ink); }
+.next { gap: 8px 28px; align-items: center; }
+
+/* ---------- Groups are made with space, not lines ---------- */
+.foot { display: block; border-top: 0 !important; padding: 56px 0 8px; color: var(--ink-2); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot a { color: var(--ink-2); text-underline-offset: 3px; }
+.foot a:hover { color: var(--ink); }
+.subfoot { border-top: 0; margin-top: 0; padding: 0 0 40px; }
+.subfoot .legal { gap: 4px 24px; }
+.steps::before, .step .node, .org-sep { display: none; }
+.steps { padding-top: 0; padding-bottom: 0; }
+.step { padding-left: 0; }
+@media (min-width: 880px) { .steps { padding-top: 0; } }
+.timeline { margin-left: 0; }
+.timeline > li { padding-left: 0; }
+.timeline > li::before, .timeline > li::after, .timeline > li:not(:last-child)::after { content: none; }
+.outputs .meta, #experience .meta { gap: 4px 24px; }
+.outputs .meta > * + *::before, #experience .meta > * + *::before { content: none; }
+.eth-note .refs { border-top: 0; padding-top: 0; margin-top: 16px; }
+
+/* ---------- No box unless the box is the thing ---------- */
+.certs { gap: 20px 40px; }
+.certs li { border: 0; padding: 0; }
+.routes { gap: 4px; }
+.route { border: 0; padding: 0; min-height: 44px; }
+.route:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.route.primary { padding: 0 16px; min-height: 56px; margin-bottom: 12px; }
+.route.primary:hover strong { text-decoration: none; }
+.route.primary span { color: inherit; opacity: 1; font-size: clamp(13px, 3.6vw, 15px); }
+.route.c-orcid, :root[data-theme="dark"] .route.c-orcid { color: var(--ink); }
+.pk { border: 0; padding: 0; }
+.press-copy { gap: 28px; }
+.photo img, .press-photo img { border: 0; border-radius: 0; background: var(--hairline); }   /* the grey holds the space while the photo loads */
+.copy { border: 0; padding: 0 2px; background: none; color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: var(--r); transition: color var(--dur-1) var(--ease); }
+.copy:hover { color: var(--ink); }
+.copy.done { background: none; color: var(--ink); text-decoration: none; }
+.pop { border: 0; background: var(--ink); color: var(--paper); border-radius: var(--r); }
+.pop-d { color: inherit; }
+
+/* panels that float over the page: a solid edge, no shadow */
+.eth-pop, .eth-note { border: 1px solid var(--ink); border-radius: var(--r); box-shadow: none; }
+.eth-note .x { border-radius: var(--r); }
+
+/* ---------- Figures ---------- */
+.eth-svg .eb > rect, .eth-svg .eb > path, .eth-svg .eth-ic .bgf { fill: var(--paper); }
+.eth-svg .eb > rect { rx: 2px; ry: 2px; }
+.eth-svg .ez { display: none; }                         /* the dashed outlines around each stage */
+.eth-svg .eth-ic { --ic-acc: var(--c); }
+.eth-svg [data-k].on > rect, .eth-svg [data-k].on > path { stroke: var(--accent); }
+.eth-svg .cr { fill-opacity: 1; stroke: none; animation: none; }   /* the contour: three solid viridis steps */
+.eth-svg .cx-frame { fill-opacity: 1; }
+.ref-list li:target { background: none; border-radius: var(--r); outline: 2px solid transparent; outline-offset: 4px; animation: ref-flash 1.8s var(--ease-out); }
+@keyframes ref-flash { from { outline-color: var(--accent); } to { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ref-list li:target { animation: none; outline-color: var(--accent); } }
+.honour .medal { display: none; }
+
+/* ---------- Nothing moves unless the visitor did something ---------- */
+.steps, .step, .step > *, .step .node { animation: none !important; }   /* no reveal on scroll */
+
+/* ---------- Light / dark: a plain button showing the sun or the moon ---------- */
+.theme-toggle, :root[data-theme="dark"] .theme-toggle { width: 44px; height: 44px; margin-left: 0; border: 0; border-radius: var(--r); background: none; }
+.theme-toggle::before { content: none; }
+.theme-toggle .tt-knob, :root[data-theme="dark"] .theme-toggle .tt-knob { position: static; width: 44px; height: 44px; border-radius: 0; background: none; box-shadow: none; transform: none; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .sun, .theme-toggle .moon { color: var(--ink); }
+.theme-toggle:hover { background: var(--hairline); }
+@media (max-width: 379px) { .theme-toggle { width: 40px; } .theme-toggle .tt-knob, :root[data-theme="dark"] .theme-toggle .tt-knob { width: 40px; transform: none; } }
+
+/* ---------- Listening test: the same shapes as the rest of the site ---------- */
+.lt-btn, .lt input[type="password"], .lt input[type="text"], .lt-player, .lt-grid, .lt-meter, .lt-fill, .lt-switch, .lt-switch .knob, .lt-switch .knob::after { border-radius: var(--r); }
+.lt-switch .knob::after { box-shadow: none; }
+.lt, .lt-vol { --lt: var(--accent); }
+.lt-vol { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- Optical alignment ---------- */
+.masthead h1, .wrap > h1, header h1 { margin-left: var(--ink-edge, 0); }   /* --ink-edge is set per heading: the first letter's own side-space, removed */

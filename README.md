@@ -47,7 +47,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 .
 ├── index.html, about.html, …   Pages, served from the site root so URLs stay stable
 ├── assets/
-│   ├── css/                    site.css (tokens, layout) and sections.css (CV components)
+│   ├── css/                    site.css (tokens, layout), sections.css (CV components) and
+│   │                           system.css (the design system: loaded last, decides how everything looks)
 │   ├── js/site.js              Theme switch, heading balancer, shared behaviour
 │   ├── fonts/                  Sourcerer source fonts and per-page WOFF2 subsets (generated)
 │   ├── images/                 Photographs and the social-share card

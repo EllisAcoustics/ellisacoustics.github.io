@@ -37,7 +37,7 @@ OUT = 'assets/fonts/sub'
 SHARED = [
     ('sans', 'assets/fonts/inter-variable.woff2', 'Inter', 'normal', True),
     ('sans-italic', 'assets/fonts/inter-variable-italic.woff2', 'Inter', 'italic', False),
-    ('mono', 'assets/fonts/geist-mono-variable.woff2', 'Geist Mono', 'normal', True),
+    ('mono', 'assets/fonts/geist-mono-variable.woff2', 'Geist Mono', 'normal', False),   # code samples only, so not preloaded
 ]
 SHARED_EXTRA = set('–—‘’“”…·×→←↗↘↑↓°±²³µ€£©®™−≈≤≥✓')
 # Arial (Windows, Mac), Liberation Sans / Arimo (Linux) and Helvetica stretched to Inter's size,
@@ -183,6 +183,7 @@ def main():
         s = open(fn, encoding='utf-8').read()
         s = inline_css(s, 'assets/css/site.css')
         s = inline_css(s, 'assets/css/sections.css')
+        s = inline_css(s, 'assets/css/system.css')   # the design system: last, so it has the final say
         s = inline_js(s, 'assets/js/site.js')
         open(fn, 'w', encoding='utf-8').write(s)
         texts[page] = s
