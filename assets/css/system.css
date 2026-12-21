@@ -44,13 +44,18 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .timeline .grade { font-weight: 400; }
 .press-photo figcaption span, .pk h3 span, .eth-hint, .caption, .icon-tile .tip { font-size: 13px; }
 .eth-note .refs-h { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
-.ref-list .ref-n { font-size: 15px; padding-top: 0; }
+/* references: a numbered list at the foot of the page, set exactly like the numerals that point to it */
+.cite, .cite-sep, .ref-list li, .ref-list .ref-n { font-size: 13px; }
+.ref-list { gap: 6px; max-width: 76ch; }
+.ref-list li { grid-template-columns: 2.4ch minmax(0, 1fr); line-height: 20px; }
+.ref-list .ref-n { padding-top: 0; text-align: right; }
+.section.refs > .ref-list { grid-column: -2 / -1; }
 
 /* roman unless it is emphasis in a sentence or the title of a publication */
 .thesis-title, .outputs .venue, .timeline .thesis, .hero-sub .snd, .hero-sub em { font-style: normal; }
 
 /* the Home statement: one colour, one weight, no underline drawing */
-.hero-sub .g, .hero-sub span.g, .hero-sub em.g, .hero-sub .t, .hero-sub .t-hp, .hero-sub .t-air, .hero-sub .t-car, .hero-sub .t-drone { color: inherit; font-weight: inherit; }
+.hero-sub .g, .hero-sub span.g, .hero-sub em.g, .hero-sub .t, .hero-sub .t-air, .hero-sub .t-drone { color: inherit; font-weight: inherit; }
 .hero-sub .snd::after { content: none; }
 
 /* the papers are the work: set them larger than the notes around them */
@@ -115,8 +120,8 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .copy { border: 0; padding: 0 2px; background: none; color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: var(--r); transition: color var(--dur-1) var(--ease); }
 .copy:hover { color: var(--ink); }
 .copy.done { background: none; color: var(--ink); text-decoration: none; }
-.pop { border: 0; background: var(--ink); color: var(--paper); border-radius: var(--r); }
-.pop-d { color: inherit; }
+.pop { border: 1px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: var(--r); } /* a label reads like the page: its ground, its text colour */
+.pop-d { color: var(--ink-2); }
 
 /* panels that float over the page: a solid edge, no shadow */
 .eth-pop, .eth-note { border: 1px solid var(--ink); border-radius: var(--r); box-shadow: none; }
@@ -163,3 +168,12 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 
 /* ---------- Optical alignment ---------- */
 .masthead h1, .wrap > h1, header h1 { margin-left: var(--ink-edge, 0); }   /* --ink-edge is set per heading: the first letter's own side-space, removed */
+
+/* the thesis title is a title: italic, like the papers */
+.role em { font-style: italic; }
+
+/* the ear in the navigation is still: three arcs in the accent, no pulse */
+.topnav .home .ear-pulse path { stroke: var(--accent); }
+
+/* a row of four icons keeps the column width of the row of six above it */
+.itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(760px * 4 / 6); }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link-preview card source</title>
+<!-- Source of assets/images/og-card.png (1200 × 630). Render it with: python3 tools/make_card.py -->
+<style>
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Sourcerer"; src: url("../assets/fonts/sourcerer-regular.woff") format("woff"); font-weight: 400; }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; background: #0B0B0C; color: #F2F2F3; font-family: "Inter", Arial, sans-serif; position: relative; overflow: hidden; }
+  .name { position: absolute; left: 72px; top: 58px; margin: 0; font-size: 116px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+  .role { position: absolute; left: 74px; top: 196px; margin: 0; font-size: 27px; line-height: 36px; font-weight: 400; }
+  .ask { position: absolute; left: 73px; top: 276px; margin: 0; font-family: "Sourcerer", Georgia, serif; font-size: 48px; line-height: 58px; font-weight: 400; }
+  .foot { position: absolute; left: 73px; right: 72px; top: 530px; display: flex; justify-content: space-between; font-size: 24px; line-height: 32px; color: #B9B9BE; }
+  svg { position: absolute; inset: 0; }
+  .ink { stroke: #F2F2F3; } .acc { stroke: #57A9D2; } .rule { stroke: #8E8E93; }
+</style>
+</head>
+<body>
+<p class="name">Max Ellis</p>
+<p class="role">PhD Candidate in psychoacoustics, University of Salford</p>
+<p class="ask">What does the future<br>sound like?</p>
+<svg viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path class="rule" d="M72 494H1128" stroke-width="1.5"/>
+  <!-- tree and bench -->
+  <g class="ink" stroke-width="3.6">
+    <circle cx="842" cy="398" r="38"/><path d="M842 494V436"/>
+    <path d="M936 424H1084M922 456H1098M952 424V494M1068 424V494"/>
+  </g>
+  <!-- air taxi: a two-seat cabin under four rotors -->
+  <g transform="translate(748 26) scale(5.4)" class="ink" stroke-width="0.8">
+    <g opacity="0.45"><ellipse cx="9" cy="8.6" rx="4.6" ry="0.83" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M4.4 8.6H13.6" stroke-width="0.7"/><rect x="8.1" y="8.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
+    <g opacity="0.45"><ellipse cx="31" cy="8.6" rx="4.6" ry="0.83" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M26.4 8.6H35.6" stroke-width="0.7"/><rect x="30.1" y="8.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
+    <path d="M15.6 14.6L9 10.4M25.6 14.6L31 10.4" stroke-width="0.6" opacity="0.45"/>
+    <path d="M12.6 20.4C12.6 15.6 15.8 12.9 20.6 12.9C25.6 12.9 28.6 15.8 28.6 20.2C28.6 23.7 26.1 25.3 20.6 25.3C15.1 25.3 12.6 23.8 12.6 20.4Z" fill="#0B0B0C"/>
+    <path d="M21.4 13.7C25.2 14 27.4 16.6 27.7 19.9H21.4Z" stroke-width="0.5"/>
+    <path d="M17.4 13.6V24.8M13.2 21.6H28.2" stroke-width="0.4"/>
+    <path d="M14.4 16L5 11.6M26.8 16L35 11.6"/>
+    <g><ellipse cx="5" cy="9.6" rx="4.8" ry="0.86" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M0.2 9.6H9.8" stroke-width="0.8"/><rect x="4.1" y="9.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
+    <g><ellipse cx="35" cy="9.6" rx="4.8" ry="0.86" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M30.2 9.6H39.8" stroke-width="0.8"/><rect x="34.1" y="9.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
+    <path d="M16.2 25L14.8 29.4M25 25L26.4 29.4" stroke-width="0.6"/>
+    <path d="M11.2 29.4H19.4M22.2 29.4H30.4"/>
+  </g>
+  <!-- delivery drone carrying a parcel -->
+  <g transform="translate(962 196) scale(4)" class="ink" stroke-width="0.8">
+    <path class="acc" d="M0.4 6.6H9.6M30.4 6.6H39.6" stroke-width="0.9"/>
+    <path d="M5 7V9.2M35 7V9.2" stroke-width="0.6"/>
+    <rect x="3.6" y="9.2" width="2.8" height="1.8" rx="0.4"/><rect x="33.6" y="9.2" width="2.8" height="1.8" rx="0.4"/>
+    <path d="M6.4 10.1H14.2M25.8 10.1H33.6" stroke-width="0.7"/>
+    <rect x="14.2" y="8" width="11.6" height="4.6" rx="1.6"/>
+    <path d="M16.2 12.6L13.6 18M23.8 12.6L26.4 18M11.8 18H15.4M24.6 18H28.2" stroke-width="0.7"/>
+    <path d="M18 12.6L16.4 21M22 12.6L23.6 21" stroke-width="0.5"/>
+    <rect x="14.6" y="21" width="10.8" height="8.6" rx="0.6" fill="#0B0B0C"/>
+    <path d="M20 21V29.6" stroke-width="0.5"/>
+  </g>
+</svg>
+<p class="foot"><span>Drones and air taxis</span><span>ellisacoustics.github.io</span></p>
+</body>
+</html>

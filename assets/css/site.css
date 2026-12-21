@@ -100,21 +100,8 @@ p, li, figcaption, dd, dt, blockquote, td, th, summary, label { text-wrap: prett
   :root[data-theme="dark"] .theme-toggle .tt-knob { transform: translateX(18px); }
 }
 
-/* ---------- Seamless page changes ----------
-   Browsers that support cross-document view transitions keep the navigation
-   still while the page underneath cross-fades and the title morphs into the
-   next page's title. Others simply change page. */
-@view-transition { navigation: auto; }
-.topnav { view-transition-name: site-nav; }
-.masthead h1 { view-transition-name: page-title; }
-.foot { view-transition-name: site-foot; }
-::view-transition-old(root) { animation: vt-out var(--dur-2) var(--ease) both; }
-::view-transition-new(root) { animation: vt-in var(--dur-3) var(--ease-out) both; }
-::view-transition-group(page-title) { animation-duration: var(--dur-3); animation-timing-function: var(--ease-in-out); }
-@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+/* ---------- Reduced motion: every timed change becomes instant ---------- */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
 }
 
@@ -147,27 +134,26 @@ p, li, figcaption, dd, dt, blockquote, td, th, summary, label { text-wrap: prett
    Every accent on the site is drawn from viridis, which steps evenly from dark to light, so colours stay
    apart for red-, green- and blue-blind visitors and even in greyscale. The ends of the scale are cropped
    per theme so nothing vanishes into the page: every pulse step reads at 3:1 or better on its background.
-   Noise sources by kind, each pair a small step apart: stationary ground (turbines, heat pumps),
-   air (eVTOL, drones), moving ground (electric cars, e-scooters). Lightness also steps between the
-   three kinds. The four used as words read at 4.5:1 or better; the e-scooter colour is only ever a
-   graphic (3:1), which lets it sit lighter than the car so the pair stays apart for every eye. */
+   The two aircraft (eVTOL, drones) sit a small step apart. The accent steps --ac-a to --ac-d are spread
+   along the scale so any pair stays apart for every eye; those used as words read at 4.5:1 or better,
+   and --ac-d is only ever a graphic (3:1). */
 :root {
   --vr1: #440154; --vr2: #472A7A; --vr3: #3C4F8A; --vr4: #2E6F8E; --vr5: #228B8D; --vr6: #1E9478; --vr7: #3AA45A;
-  --s-turbine: #3C3776; --s-heatpump: #36467C; --s-evtol: #1A676A; --s-drone: #177168; --s-ev: #5C8018; --s-scooter: #969615;
+  --s-evtol: #1A676A; --s-drone: #177168;
   --nz1: #197B61; --nz2: #287D33;
   --wind: var(--ink);            /* all wind: white on the dark page, ink on the light one so it never vanishes */
   --chirp: #BD8C00;              /* the bird's song: golden yellow (3:1 on white) */
-  --ac-a: var(--s-turbine); --ac-b: var(--s-evtol); --ac-c: var(--nz2); --ac-d: #A79401;   /* gold for graphics only (3:1), kept clear of the green for red- and green-blind eyes */
+  --ac-a: #3C3776; --ac-b: var(--s-evtol); --ac-c: var(--nz2); --ac-d: #A79401;   /* gold for graphics only (3:1), kept clear of the green for red- and green-blind eyes */
 }
 :root[data-theme="dark"] {
   --vr1: #4568A0; --vr2: #2A788E; --vr3: #1F958B; --vr4: #2CB17E; --vr5: #63CB5F; --vr6: #A8DC55; --vr7: #FDE725;
-  --s-turbine: #7A75BF; --s-heatpump: #7487C3; --s-evtol: #2DB1B7; --s-drone: #27BFB0; --s-ev: #ADDE4D; --s-scooter: #D1E53C;
-  --nz1: #26BA92; --nz2: #76D181; --ac-d: var(--s-scooter); --chirp: #FFD43B;
+  --ac-a: #7A75BF; --s-evtol: #2DB1B7; --s-drone: #27BFB0;
+  --nz1: #26BA92; --nz2: #76D181; --ac-d: #D1E53C; --chirp: #FFD43B;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) {
   --vr1: #4568A0; --vr2: #2A788E; --vr3: #1F958B; --vr4: #2CB17E; --vr5: #63CB5F; --vr6: #A8DC55; --vr7: #FDE725;
-  --s-turbine: #7A75BF; --s-heatpump: #7487C3; --s-evtol: #2DB1B7; --s-drone: #27BFB0; --s-ev: #ADDE4D; --s-scooter: #D1E53C;
-  --nz1: #26BA92; --nz2: #76D181; --ac-d: var(--s-scooter); --chirp: #FFD43B;
+  --ac-a: #7A75BF; --s-evtol: #2DB1B7; --s-drone: #27BFB0;
+  --nz1: #26BA92; --nz2: #76D181; --ac-d: #D1E53C; --chirp: #FFD43B;
 } }
 
 /* ---------- Illustrated aircraft (courier quad and friends) ----------

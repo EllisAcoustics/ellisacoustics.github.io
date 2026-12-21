@@ -11,14 +11,14 @@
 ![Tracking](https://img.shields.io/badge/cookies_%26_tracking-none-2a9d8f)
 ![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG_2.2_AA-3b528b)
 
-<img src="docs/images/home-light.webp" alt="Home page in light mode: name, frequency ruler with animated noise sources, and the research statement" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
+<img src="docs/images/home-light.webp" alt="Home page in light mode: name, thesis title and the research statement" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
 
 </div>
 
 ## What this is
 
 A hand-built, framework-free website that doubles as a CV for a PhD researcher studying how people
-perceive the sounds of drones, air taxis, heat pumps and electric vehicles. It is deliberately small:
+perceive the sounds of drones and air taxis. It is deliberately small:
 plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and no third-party requests.
 
 | Page | Purpose |
@@ -60,7 +60,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 ├── tools/
 │   ├── build.py                Inlines CSS/JS and subsets fonts into each page
 │   ├── make_cv.py              Renders the CV PDF from the live pages
-│   ├── logo_mark.py, sources.py  Generators for the SVG noise-source illustrations
+│   ├── make_card.py            Renders the link-preview card (assets/images/og-card.png)
 │   └── qa/                     HTML lint, browser smoke test, contrast audit
 ├── favicon*, apple-touch-icon.png, robots.txt, sitemap.xml
 └── Makefile                    Shortcuts for the commands below
