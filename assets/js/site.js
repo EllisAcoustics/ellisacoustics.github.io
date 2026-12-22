@@ -22,6 +22,20 @@
   new MutationObserver(syncChrome).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   syncChrome();
 
+  // Phone menu: opens under the top bar; closes on Escape, on a tap outside, or when the window grows past phone size
+  const menu = document.querySelector('.menu-btn');
+  if (menu) {
+    const nav = menu.closest('nav');
+    const set = (open) => menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    menu.addEventListener('click', () => set(!isOpen()));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !nav.contains(e.target)) set(false); });
+    nav.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) set(false); });
+    matchMedia('(min-width: 640px)').addEventListener('change', () => set(false));
+    addEventListener('pageshow', () => set(false));
+  }
+
   // Pages start loading the moment a link is hovered, pressed or focused, so a click feels instant.
   // Chromium gets a speculation rule (its prefetch survives into the navigation); others a plain prefetch.
   const PAGE = /^\/(index|about|contact|press|listen|privacy|accessibility|credits)?(\.html)?$/;
