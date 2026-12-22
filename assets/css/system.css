@@ -136,6 +136,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .eth-svg .eb > rect { rx: 2px; ry: 2px; }
 .eth-svg .ez { display: none; }                         /* the dashed outlines around each stage */
 .eth-svg .eth-ic { --ic-acc: var(--c); }
+.eth-svg .eth-ic .slice { stroke: none; } .eth-svg .eth-ic .s1 { fill: var(--ac-c); } .eth-svg .eth-ic .s2 { fill: var(--ac-a); } .eth-svg .eth-ic .s3 { fill: var(--ac-d); }   /* sound categories */
 .eth-svg [data-k].on > rect, .eth-svg [data-k].on > path { stroke: var(--accent); }
 .eth-svg .cr { fill-opacity: 1; stroke: none; animation: none; }   /* the contour: three solid viridis steps */
 .ref-list li:target { background: none; border-radius: var(--r); outline: 2px solid transparent; outline-offset: 4px; animation: ref-flash 1.8s var(--ease-out); }
