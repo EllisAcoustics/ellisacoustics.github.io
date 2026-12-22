@@ -196,8 +196,6 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 :root { --lh: 63.6px; }
 @media (max-width: 799px) { :root { --lh: min(47px, (100vw - 112px) * 0.1583); } }
 :root { --lg1: #3C3776; --lg2: #228B8D; --lg3: #8FD14A; --lg4: #FDE725; }
-:root[data-theme="dark"] { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; } }
 .logo-mark .l1 { fill: var(--lg1); } .logo-mark .l2 { fill: var(--lg2); } .logo-mark .l3 { fill: var(--lg3); } .logo-mark .l4 { fill: var(--lg4); }
 .logo-word { fill: var(--ink); }
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }
