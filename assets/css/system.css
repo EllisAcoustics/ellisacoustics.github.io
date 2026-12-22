@@ -52,10 +52,14 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .section.refs > .ref-list { grid-column: -2 / -1; }
 
 /* roman unless it is emphasis in a sentence or the title of a publication */
-.thesis-title, .outputs .venue, .timeline .thesis, .hero-sub .snd, .hero-sub em { font-style: normal; }
+.thesis-title, .outputs .venue, .timeline .thesis, .hero-sub .snd { font-style: normal; }
 
-/* the Home statement: one colour, one weight, no underline drawing */
-.hero-sub .g, .hero-sub span.g, .hero-sub em.g, .hero-sub .t, .hero-sub .t-air, .hero-sub .t-drone { color: inherit; font-weight: inherit; }
+/* the Home statement: one weight, no underline drawing; Net Zero in green, drones in purple, air taxis in turquoise, and “before” in italics */
+.hero-sub .g, .hero-sub .t { font-weight: inherit; }
+.hero-sub span.g { color: var(--nz2); font-weight: inherit; }
+.hero-sub .t-drone { color: var(--s-drone); }
+.hero-sub .t-air { color: var(--s-evtol); }
+.hero-sub em.g { color: inherit; font-style: italic; }
 .hero-sub .snd::after { content: none; }
 
 /* the papers are the work: set them larger than the notes around them */
@@ -180,7 +184,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
    on a full-width column); the paragraph under it runs flush to the same edge. */
 @media screen {
   .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
-  .masthead .role { margin-top: 22px; }
+  .masthead .role { margin-top: 32px; }
   .masthead .hero { margin-top: 32px; }
   .masthead .hero-why { margin-top: 36px; }
   @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
@@ -197,9 +201,13 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }
 nav.topnav .home { gap: 9.7px; }                                   /* the logo's own gap: half a cap-height */
 nav.topnav .home .logo-mark { width: auto; height: 34px; }
-nav.topnav .home .logo-word { width: auto; height: 19.5px; display: none; }
-@media (min-width: 640px) { nav.topnav .home .logo-word { display: block; } }
-/* Home: the heading keeps the size and position the lettering had, cap-height for cap-height */
-.masthead h1 { margin-left: 0; }
-.masthead h1 .name { display: block; padding: 0.12em 0; }
-.masthead h1 .logo-word { display: block; width: auto; height: 0.759em; max-width: 100%; }
+nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
+/* Phones: the logo has the first row of the top bar, the links the second */
+@media screen and (max-width: 559px) {
+  nav.topnav { flex-wrap: wrap; row-gap: 2px; }
+  nav.topnav .links { margin-left: 0; width: 100%; }
+  nav.topnav .links .theme-toggle { margin-left: auto; }
+  .masthead { padding-top: calc(var(--u) * 15.5); }
+}
+/* Home: the logo in the top bar names the page, so its heading is kept for screen readers and for print only */
+@media screen { .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
