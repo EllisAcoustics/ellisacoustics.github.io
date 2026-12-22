@@ -16,6 +16,7 @@
   .foot { position: absolute; left: 73px; right: 72px; top: 530px; display: flex; justify-content: space-between; font-size: 24px; line-height: 32px; color: #B9B9BE; }
   svg { position: absolute; inset: 0; }
   .ink { stroke: #F2F2F3; } .acc { stroke: #57A9D2; } .rule { stroke: #8E8E93; }
+  .fine * { vector-effect: non-scaling-stroke; stroke-width: 3.6px; } .m-bolt { stroke: #ADDE4D; } .m-fan { stroke: #7487C3; }
 </style>
 </head>
 <body>
@@ -24,11 +25,8 @@
 <p class="ask">What does the future<br>sound like?</p>
 <svg viewBox="0 0 1200 630" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path class="rule" d="M72 494H1128" stroke-width="1.5"/>
-  <!-- tree and bench -->
-  <g class="ink" stroke-width="3.6">
-    <circle cx="842" cy="398" r="38"/><path d="M842 494V436"/>
-    <path d="M936 424H1084M922 456H1098M952 424V494M1068 424V494"/>
-  </g>
+  <!-- electric car and air-source heat pump -->
+  <g class="ink fine"><g transform="translate(790 346.5) scale(6.2)"><path d="M3 21V18Q3.3 16.2 6.5 15.8L10 12.3Q11.2 11.3 13 11.3H19Q20.8 11.3 22 12.5L24.5 15.6Q26.5 16 26.7 18V21H24.4A3 3 0 0 0 18.6 21H11.4A3 3 0 0 0 5.6 21Z"/><path class="m-bolt" d="M15.6 13.2L13.8 16.4H16.4L14.6 19.6" stroke-width="1.1"/><circle cx="8.5" cy="21.5" r="2.3"/><path d="M8.5 19.2V23.8" stroke-width="0.9"/><circle cx="21.5" cy="21.5" r="2.3"/><path d="M21.5 19.2V23.8" stroke-width="0.9"/></g><g transform="translate(724.5 153) scale(11)"><rect x="26.9" y="23.2" width="9.6" height="6.4" rx="0.9" stroke-width="0.9"/><path d="M28.3 29.6V31M35.1 29.6V31" stroke-width="0.9"/><circle cx="29.7" cy="26.4" r="2" stroke-width="0.8"/><path class="m-fan" d="M29.7 26.4Q29.7 25.3 30.89 25.57M29.7 26.4Q30.65 26.95 29.83 27.84M29.7 26.4Q28.75 26.95 28.39 25.79" stroke-width="0.7" style="transform-origin:29.7px 26.4px"/><path d="M33.5 25V27.8M34.9 25V27.8" stroke-width="0.6"/></g></g>
   <!-- air taxi: a two-seat cabin under four rotors -->
   <g transform="translate(748 26) scale(5.4)" class="ink" stroke-width="0.8">
     <g opacity="0.45"><ellipse cx="9" cy="8.6" rx="4.6" ry="0.83" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M4.4 8.6H13.6" stroke-width="0.7"/><rect x="8.1" y="8.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
