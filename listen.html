@@ -21,15 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ellisacoustics.github.io/listen">
 <meta property="og:description" content="A private listening test for invited participants.">
-<meta property="og:image" content="https://ellisacoustics.github.io/assets/images/og-card.png?v=11">
+<meta property="og:image" content="https://ellisacoustics.github.io/assets/images/og-card.png?v=12">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ellis Acoustics logo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon-light.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ellisacoustics.github.io/listen">
 <meta property="og:site_name" content="Ellis Acoustics">
@@ -744,17 +743,16 @@
    ellisacoustics.github.io: shared behaviour
    The theme itself is set by a tiny inline script in each page's <head>, so
    the page never flashes the wrong colours. This file adds the switch, keeps
-   the tab icon and browser bar in step with it, and says hello in the console.
+   the browser bar in step with it, and says hello in the console.
    ========================================================================== */
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
 
-  // Tab icon and browser bar follow the theme, including the visitor's own choice from the switch
+  // The browser bar follows the theme, including the visitor's own choice from the switch
   const syncChrome = () => {
     const dark = root.getAttribute('data-theme') === 'dark';
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#0B0B0C' : '#FFFFFF'));
-    document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach((l) => l.setAttribute('href', dark ? 'favicon.svg?v=3' : 'favicon-light.svg?v=3'));
     if (toggle) toggle.setAttribute('aria-checked', dark ? 'true' : 'false');
     // SVG <animate> colour sequences cannot read CSS variables, so they take the theme's viridis steps here
     const cs = getComputedStyle(root);

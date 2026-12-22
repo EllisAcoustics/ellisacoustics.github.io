@@ -2,17 +2,16 @@
    ellisacoustics.github.io: shared behaviour
    The theme itself is set by a tiny inline script in each page's <head>, so
    the page never flashes the wrong colours. This file adds the switch, keeps
-   the tab icon and browser bar in step with it, and says hello in the console.
+   the browser bar in step with it, and says hello in the console.
    ========================================================================== */
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
 
-  // Tab icon and browser bar follow the theme, including the visitor's own choice from the switch
+  // The browser bar follows the theme, including the visitor's own choice from the switch
   const syncChrome = () => {
     const dark = root.getAttribute('data-theme') === 'dark';
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#0B0B0C' : '#FFFFFF'));
-    document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach((l) => l.setAttribute('href', dark ? 'favicon.svg?v=3' : 'favicon-light.svg?v=3'));
     if (toggle) toggle.setAttribute('aria-checked', dark ? 'true' : 'false');
     // SVG <animate> colour sequences cannot read CSS variables, so they take the theme's viridis steps here
     const cs = getComputedStyle(root);
