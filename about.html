@@ -416,7 +416,10 @@
       p.style.setProperty('--dx', Math.round(dx) + 'px');
     };
     const all = () => document.querySelectorAll(SEL).forEach(place);
-    all(); addEventListener('resize', all);
+    all(); addEventListener('resize', all); addEventListener('load', all);
+    // a logo sets the width of its tile, so place the labels again once each one has loaded, and just before one is shown
+    document.querySelectorAll('.org-tile img, .icon-tile img').forEach((i) => i.addEventListener('load', all));
+    ['pointerover', 'focusin'].forEach((t) => document.addEventListener(t, (e) => { const tile = e.target.closest && e.target.closest('.org-tile, .icon-tile'); const p = tile && tile.querySelector('.caption, .tip'); if (p) place(p); }));
   })();
 </script>
 <script data-src="assets/js/site.js">
