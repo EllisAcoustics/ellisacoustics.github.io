@@ -198,12 +198,12 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .logo-mark .l1 { fill: var(--lg1); } .logo-mark .l2 { fill: var(--lg2); } .logo-mark .l3 { fill: var(--lg3); } .logo-mark .l4 { fill: var(--lg4); }
 .logo-word { fill: var(--ink); }
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }
-nav.topnav .home { gap: 9.7px; }                                   /* the logo's own gap: half a cap-height */
-nav.topnav .home .logo-mark { width: auto; height: 34px; }
-nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
+nav.topnav .home { gap: 11.6px; }                                   /* the logo's own gap: half a cap-height */
+nav.topnav .home .logo-mark { width: auto; height: 40.8px; }
+nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
 /* Phones: the logo has the first row of the top bar, the links the second */
-@media screen and (max-width: 559px) {
-  nav.topnav { flex-wrap: wrap; row-gap: 2px; }
+@media screen and (max-width: 639px) {
+  nav.topnav { flex-wrap: wrap; row-gap: 10px; }
   nav.topnav .links { margin-left: 0; width: 100%; }
   nav.topnav .links .theme-toggle { margin-left: auto; }
 }
@@ -232,7 +232,7 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   .itile { padding-top: 0; padding-bottom: 0; }
   .section.photo-row { margin-top: 40px; }                        /* the photograph belongs to the text above it */
 }
-@media screen and (max-width: 559px) { :root { --near: 16px; --sec: 64px; } .masthead { padding-top: 102px; } footer.wrap { margin-top: 10px; } }
+@media screen and (max-width: 639px) { :root { --near: 16px; --sec: 64px; } .masthead { padding-top: 110px; } footer.wrap { margin-top: 10px; } }
 
 /* ---------- One page width, and everything fills it ----------
    900px of content, centred. No block sets a narrower width of its own, so nothing leaves a gap on the right.
