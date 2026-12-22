@@ -311,3 +311,10 @@ nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
 .itile.t-evtol svg .fine * { stroke-width: 1.5px; }
 /* the peak of the predicted contour, yellow as in the logo */
 .eth-svg .cr-dot { fill: #FDE725; }
+/* Desktop: a larger logo, with the page moved down by the same amount so the space under the bar is unchanged */
+@media screen and (min-width: 800px) {
+  nav.topnav .home { gap: 15px; }
+  nav.topnav .home .logo-mark { height: 53px; }
+  nav.topnav .home .logo-word { height: 30.4px; }
+  .masthead { padding-top: 69px; }
+}
