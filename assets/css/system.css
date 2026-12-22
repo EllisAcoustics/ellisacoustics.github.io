@@ -138,7 +138,6 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .eth-svg .eth-ic { --ic-acc: var(--c); }
 .eth-svg .eth-ic .slice { stroke: none; } .eth-svg .eth-ic .s1 { fill: var(--ac-c); } .eth-svg .eth-ic .s2 { fill: var(--ac-a); } .eth-svg .eth-ic .s3 { fill: var(--ac-d); }   /* sound categories */
 .eth-svg [data-k].on > rect, .eth-svg [data-k].on > path { stroke: var(--accent); }
-.eth-svg .cr { fill-opacity: 1; stroke: none; animation: none; }   /* the contour: three solid viridis steps */
 .ref-list li:target { background: none; border-radius: var(--r); outline: 2px solid transparent; outline-offset: 4px; animation: ref-flash 1.8s var(--ease-out); }
 @keyframes ref-flash { from { outline-color: var(--accent); } to { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .ref-list li:target { animation: none; outline-color: var(--accent); } }
@@ -197,7 +196,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 :root { --lh: 63.6px; }
 @media (max-width: 799px) { :root { --lh: min(47px, (100vw - 112px) * 0.1583); } }
 :root { --lg1: #3C3776; --lg2: #2E6F8E; --lg3: #22A884; --lg4: #8FD14A; --lg5: #FDE725; }
-.logo-mark .l1 { fill: var(--lg1); } .logo-mark .l2 { fill: var(--lg2); } .logo-mark .l3 { fill: var(--lg3); } .logo-mark .l4 { fill: var(--lg4); } .logo-mark .l5 { fill: var(--lg5); }
+.logo-mark .l1, .cr .l1 { fill: var(--lg1); } .logo-mark .l2, .cr .l2 { fill: var(--lg2); } .logo-mark .l3, .cr .l3 { fill: var(--lg3); } .logo-mark .l4, .cr .l4 { fill: var(--lg4); } .logo-mark .l5, .cr .l5 { fill: var(--lg5); }   /* .cr: the same contour, on the circumplex */
 .logo-word { fill: var(--ink); }
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }
 nav.topnav .home { gap: calc(var(--lh) * 0.261); }                                   /* the logo's own gap: half a cap-height */
@@ -310,8 +309,6 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
 /* small vehicles inside an icon: drawn at any scale, always with the same thin line */
 .step-icon svg .fine *, .itile svg .fine * { vector-effect: non-scaling-stroke; stroke-width: 1.2px; }
 .itile.t-evtol svg .fine * { stroke-width: 1.5px; }
-/* the peak of the predicted contour, yellow as in the logo */
-.eth-svg .cr-dot { fill: #FDE725; }
 .hero-sub .g, .hero-sub .t { white-space: nowrap; }   /* a coloured term never splits across two lines */
 
 /* The logo's shapes touch the edge of their box; without this, pixel rounding shaves a sliver off on phones */
