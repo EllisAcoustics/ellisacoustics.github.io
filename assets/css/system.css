@@ -113,9 +113,8 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .certs { gap: 20px 40px; }
 .certs li { border: 0; padding: 0; }
 .routes { gap: 4px; }
-.route { border: 0; padding: 0; min-height: 44px; }
+.route { border: 0; padding: 0 16px; min-height: 48px; }   /* every row shares one inset and one height, so the icons line up and the steps are equal */
 .route:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.route.primary { padding: 0 16px; min-height: 56px; margin-bottom: 12px; }
 .route.primary:hover strong { text-decoration: none; }
 .route.primary span { color: inherit; opacity: 1; font-size: clamp(13px, 3.6vw, 15px); }
 .route.c-orcid, :root[data-theme="dark"] .route.c-orcid { color: var(--ink); }
@@ -178,14 +177,14 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .role em { font-style: italic; }
 
 
-.itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.itile.t-aur svg *, .itile.t-scape svg * { stroke-width: 1.36; }   /* 40 units, shown at 44px */
 
 /* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement balances its lines (four, near equal,
    on a full-width column); the paragraph under it runs flush to the same edge. */
 @media screen {
   .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
   .masthead .role { margin-top: 33px; }
-  .masthead .hero { margin-top: 32px; }
+  .masthead .hero { margin-top: 36px; }
   .masthead .hero-why { margin-top: 36px; }
   @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
 }
@@ -209,7 +208,7 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   nav.topnav .links .theme-toggle { margin-left: auto; }
 }
 /* Home: the logo in the top bar names the page, so its heading is kept for screen readers and for print only */
-@media screen { .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media screen { .cv-only { display: none; } .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
    White space comes in two steps only: --near between things that belong together, --sec between sections.
@@ -227,7 +226,6 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   .eth, .eth figcaption { margin-left: 0; }                           /* the diagrams no longer reach back into a heading column */
   .updated { margin: 40px 0 0; }
   .masthead { padding-top: 58px; }                                    /* the first line of every page sits one step under the top bar */
-  .itiles, .org-grid, .icon-grid { justify-items: start; }           /* rows of icons and logos start at the left edge, under their heading */
   .org-grid, #software .icon-grid { padding-bottom: 0; }
   .org-tile { height: 64px; }                                          /* no taller than its logo, so the space above and below matches every other section */
   .icon-grid { row-gap: 44px; }
@@ -254,8 +252,8 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   #lt-gate h2, #lt-who h2, #lt-admin h2 { font-size: 16px; line-height: 24px; }
 }
 @media screen and (min-width: 640px) {
-  .itiles, .icon-grid { grid-template-columns: repeat(6, auto); }
-  .itiles.four { grid-template-columns: repeat(4, auto); }
+  .itiles { grid-template-columns: repeat(6, 44px); }
+  .icon-grid { grid-template-columns: repeat(6, 40px); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }   /* six steps in two rows of three: no title wraps, and the text has room */
   .step p { font-size: 15px; line-height: 23px; }
   #education .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
@@ -264,3 +262,20 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   .about-body p, .gap-lede, .eth-body, .prose p, .prose li { font-size: 19px; line-height: 31px; }
   .lede { font-size: 24px; }
 }
+
+/* ---------- Rows of logos and icons ----------
+   Columns have a fixed width and equal gaps, the first and last meet the page edges, and everything is centred
+   in its column. Rows that sit above one another share the same columns, so their logos share the same centres. */
+@media screen {
+  .itiles, .icon-grid, .org-grid { justify-content: space-between; justify-items: center; }
+  .org-grid { grid-template-columns: 142px 75px 129px; column-gap: 0; }
+  .role { font-size: 20px; line-height: 32px; }
+  .home-town { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 26px; }
+}
+@media screen and (max-width: 639px) {
+  .itiles { grid-template-columns: repeat(3, 44px); }
+  .icon-grid { grid-template-columns: repeat(4, 40px); }
+  .org-grid { grid-template-columns: 112px 60px 102px; }
+  .org-tile img { height: auto !important; max-height: 48px; }
+}
+.note { text-wrap: balance !important; }   /* short notes: two even lines, never one word left over */

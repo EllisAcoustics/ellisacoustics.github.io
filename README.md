@@ -11,7 +11,7 @@
 ![Tracking](https://img.shields.io/badge/cookies_%26_tracking-none-2a9d8f)
 ![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG_2.2_AA-3b528b)
 
-<img src="docs/images/home-light.webp" alt="Home page in light mode: name, thesis title and the research statement" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
+<img src="docs/images/home-light.webp" alt="Home page in light mode: logo and the research statement" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
 
 </div>
 
