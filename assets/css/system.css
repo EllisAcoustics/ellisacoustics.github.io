@@ -178,8 +178,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .role em { font-style: italic; }
 
 
-/* a row of four icons keeps the column width of the row of six above it */
-.itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(760px * 4 / 6); }
+.itiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement balances its lines (four, near equal,
    on a full-width column); the paragraph under it runs flush to the same edge. */
@@ -222,6 +221,7 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   footer.wrap { margin-top: 34px; }                                   /* with the footer's own padding: the same clear space as between sections */
   #method { gap: 24px; }                                              /* icons carry no leading of their own, so they sit a touch lower than text would */
   .outputs li:last-child { padding-bottom: 0; }
+  .outputs li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }   /* the year sits above its paper, like the dates on About */
   .ethos .eth + .eth-body { margin-top: 9px; }
   .section > h2 { margin: 0; }
   .eth, .eth figcaption { margin-left: 0; }                           /* the diagrams no longer reach back into a heading column */
@@ -235,3 +235,32 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   .section.photo-row { margin-top: 40px; }                        /* the photograph belongs to the text above it */
 }
 @media screen and (max-width: 559px) { :root { --near: 16px; --sec: 64px; } .masthead { padding-top: 102px; } footer.wrap { margin-top: 10px; } }
+
+/* ---------- One page width, and everything fills it ----------
+   900px of content, centred. No block sets a narrower width of its own, so nothing leaves a gap on the right.
+   Running text is one size, chosen to stay readable at that width. */
+@media screen {
+  .wrap { max-width: calc(900px + 2 * var(--gutter)); }
+  .hero, .lede, .role, .note, .about-body, .photo, .prose, .gap-lede, .eth-body, .body, .ref-list, .routes, .press, .press-lede, .step p,
+  .certs, .timeline .detail, .timeline .thesis, .itiles, .icon-grid, .org-grid, .lt-panel, .lt-note, .lt-instr, .lt-form { max-width: none; }
+  .lede, .role, .about-body p, .gap-lede, .eth-body, .prose p, .prose li, .note, .outputs p { text-wrap: wrap; }
+  .photo img { width: 100%; height: auto; }
+  .eth-v { margin-inline: auto; }
+  .itiles, .icon-grid { justify-content: space-between; }
+  .lt-form .lt-row input { flex: 1 1 240px; max-width: none; }
+  /* the listening test follows the same spacing and heading size as every other page */
+  .lt { padding-bottom: 0; }
+  #lt-gate, #lt-who, #lt-admin { margin-top: var(--sec); padding: 0; }
+  #lt-gate h2, #lt-who h2, #lt-admin h2 { font-size: 16px; line-height: 24px; }
+}
+@media screen and (min-width: 640px) {
+  .itiles, .icon-grid { grid-template-columns: repeat(6, auto); }
+  .itiles.four { grid-template-columns: repeat(4, auto); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }   /* six steps in two rows of three: no title wraps, and the text has room */
+  .step p { font-size: 15px; line-height: 23px; }
+  #education .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}
+@media screen and (min-width: 1000px) {
+  .about-body p, .gap-lede, .eth-body, .prose p, .prose li { font-size: 19px; line-height: 31px; }
+  .lede { font-size: 24px; }
+}
