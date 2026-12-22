@@ -8,6 +8,7 @@
 <style>
   @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; }
   @font-face { font-family: "Sourcerer"; src: url("../assets/fonts/sourcerer-regular.woff") format("woff"); font-weight: 400; }
+  :root { --paper: #0B0B0C; }
   html, body { margin: 0; }
   body { width: 1200px; height: 630px; background: #0B0B0C; color: #F2F2F3; font-family: "Inter", Arial, sans-serif; position: relative; overflow: hidden; }
   .logo { position: absolute; left: 72px; top: 62px; width: 600px; } .logo svg { position: static; display: block; width: 100%; height: auto; }
@@ -16,7 +17,7 @@
   .foot { position: absolute; left: 73px; right: 72px; top: 530px; display: flex; justify-content: space-between; font-size: 24px; line-height: 32px; color: #B9B9BE; }
   svg { position: absolute; inset: 0; }
   .ink { stroke: #F2F2F3; } .acc { stroke: #57A9D2; } .rule { stroke: #8E8E93; }
-  .fine * { vector-effect: non-scaling-stroke; stroke-width: 3.6px; } .m-bolt { stroke: #ADDE4D; } .m-fan { stroke: #7487C3; }
+  .fine * { vector-effect: non-scaling-stroke; stroke-width: 3.6px; } .m-rotor { stroke: #13B5CF; } .m-bolt { stroke: #ADDE4D; } .m-fan { stroke: #7487C3; }
 </style>
 </head>
 <body>
@@ -27,33 +28,9 @@
   <path class="rule" d="M72 494H1128" stroke-width="1.5"/>
   <!-- electric car and air-source heat pump -->
   <g class="ink fine"><g transform="translate(790 346.5) scale(6.2)"><path d="M3 21V18Q3.3 16.2 6.5 15.8L10 12.3Q11.2 11.3 13 11.3H19Q20.8 11.3 22 12.5L24.5 15.6Q26.5 16 26.7 18V21H24.4A3 3 0 0 0 18.6 21H11.4A3 3 0 0 0 5.6 21Z"/><path class="m-bolt" d="M15.6 13.2L13.8 16.4H16.4L14.6 19.6" stroke-width="1.1"/><circle cx="8.5" cy="21.5" r="2.3"/><path d="M8.5 19.2V23.8" stroke-width="0.9"/><circle cx="21.5" cy="21.5" r="2.3"/><path d="M21.5 19.2V23.8" stroke-width="0.9"/></g><g transform="translate(724.5 153) scale(11)"><rect x="26.9" y="23.2" width="9.6" height="6.4" rx="0.9" stroke-width="0.9"/><path d="M28.3 29.6V31M35.1 29.6V31" stroke-width="0.9"/><circle cx="29.7" cy="26.4" r="2" stroke-width="0.8"/><path class="m-fan" d="M29.7 26.4Q29.7 25.3 30.89 25.57M29.7 26.4Q30.65 26.95 29.83 27.84M29.7 26.4Q28.75 26.95 28.39 25.79" stroke-width="0.7" style="transform-origin:29.7px 26.4px"/><path d="M33.5 25V27.8M34.9 25V27.8" stroke-width="0.6"/></g></g>
-  <!-- air taxi: a two-seat cabin under four rotors -->
-  <g transform="translate(748 26) scale(5.4)" class="ink" stroke-width="0.8">
-    <g opacity="0.45"><ellipse cx="9" cy="8.6" rx="4.6" ry="0.83" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M4.4 8.6H13.6" stroke-width="0.7"/><rect x="8.1" y="8.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
-    <g opacity="0.45"><ellipse cx="31" cy="8.6" rx="4.6" ry="0.83" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M26.4 8.6H35.6" stroke-width="0.7"/><rect x="30.1" y="8.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
-    <path d="M15.6 14.6L9 10.4M25.6 14.6L31 10.4" stroke-width="0.6" opacity="0.45"/>
-    <path d="M12.6 20.4C12.6 15.6 15.8 12.9 20.6 12.9C25.6 12.9 28.6 15.8 28.6 20.2C28.6 23.7 26.1 25.3 20.6 25.3C15.1 25.3 12.6 23.8 12.6 20.4Z" fill="#0B0B0C"/>
-    <path d="M21.4 13.7C25.2 14 27.4 16.6 27.7 19.9H21.4Z" stroke-width="0.5"/>
-    <path d="M17.4 13.6V24.8M13.2 21.6H28.2" stroke-width="0.4"/>
-    <path d="M14.4 16L5 11.6M26.8 16L35 11.6"/>
-    <g><ellipse cx="5" cy="9.6" rx="4.8" ry="0.86" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M0.2 9.6H9.8" stroke-width="0.8"/><rect x="4.1" y="9.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
-    <g><ellipse cx="35" cy="9.6" rx="4.8" ry="0.86" stroke-width="0.35" stroke-dasharray="0.8 0.8"/><path class="acc" d="M30.2 9.6H39.8" stroke-width="0.8"/><rect x="34.1" y="9.85" width="1.8" height="1.6" rx="0.45" stroke-width="0.55"/></g>
-    <path d="M16.2 25L14.8 29.4M25 25L26.4 29.4" stroke-width="0.6"/>
-    <path d="M11.2 29.4H19.4M22.2 29.4H30.4"/>
-  </g>
-  <!-- delivery drone carrying a parcel -->
-  <g transform="translate(962 196) scale(4)" class="ink" stroke-width="0.8">
-    <path class="acc" d="M0.4 6.6H9.6M30.4 6.6H39.6" stroke-width="0.9"/>
-    <path d="M5 7V9.2M35 7V9.2" stroke-width="0.6"/>
-    <rect x="3.6" y="9.2" width="2.8" height="1.8" rx="0.4"/><rect x="33.6" y="9.2" width="2.8" height="1.8" rx="0.4"/>
-    <path d="M6.4 10.1H14.2M25.8 10.1H33.6" stroke-width="0.7"/>
-    <rect x="14.2" y="8" width="11.6" height="4.6" rx="1.6"/>
-    <path d="M16.2 12.6L13.6 18M23.8 12.6L26.4 18M11.8 18H15.4M24.6 18H28.2" stroke-width="0.7"/>
-    <path d="M18 12.6L16.4 21M22 12.6L23.6 21" stroke-width="0.5"/>
-    <rect x="14.6" y="21" width="10.8" height="8.6" rx="0.6" fill="#0B0B0C"/>
-    <path d="M20 21V29.6" stroke-width="0.5"/>
-  </g>
+  <!-- eVTOL and drone: the same drawings as the Research Scope and Contact icons -->
+  <g class="ink fine"><g transform="translate(750 72) scale(5.4) translate(-7.6 -7.2)"><ellipse cx="31" cy="8.5" rx="10" ry="1.3" stroke-width="1.07" opacity="0.5"/><path class="m-rotor" d="M21 8.5H41" stroke-width="1.60"/><path d="M31 9.1V11.5" stroke-width="1.60"/><circle cx="31" cy="8.5" r="0.85" fill="currentColor" stroke="none"/><path d="M7.6 8.8H10.6L15.2 13.6C18.4 13.4 21.4 13.3 24 13.2C25 11.9 26.5 11.5 29 11.5H33C34.6 11.5 35.6 12.1 36.4 13.2C39.4 13.5 41.9 15.6 42.7 17.9C43.2 19.4 42 20.2 39.9 20.2H26.6C23 20.2 18 17.4 14.6 16L10.4 14.6Z"/><path d="M13.9 16.1L10.7 18.1H13.5L16.1 16.9" stroke-width="1.47"/><rect x="29" y="14.4" width="3.6" height="2.4" rx="0.7" stroke-width="1.20"/><path d="M34.1 14.4H36.6L39 16.8H34.1Z" stroke-width="1.20"/><path d="M27.4 20.2L25.9 22.6M38.2 20.2V22.7" stroke-width="1.47"/><circle cx="25.6" cy="23.9" r="1.25" stroke-width="1.47"/><circle cx="38.2" cy="23.85" r="1.1" stroke-width="1.47"/><g><path d="M11.5 12.6L11.5 11.35M11.5 12.6L12.58 13.22M11.5 12.6L10.42 13.22" stroke-width="1.20"/></g></g><g transform="translate(980 214) scale(5.3) translate(-2.5 -7.7)"><ellipse cx="7" cy="9" rx="5" ry="1.3" stroke-width="1.38" opacity="0.5"/><ellipse cx="25" cy="9" rx="5" ry="1.3" stroke-width="1.38" opacity="0.5"/><path class="m-rotor" d="M2.5 9H11.5" stroke-width="2.5"/><path class="m-rotor r2" d="M20.5 9H29.5" stroke-width="2.5"/><path d="M7 9.6V12.5M25 9.6V12.5M7 12.5H25"/><rect x="12" y="11" width="8" height="4.6" rx="1.8" fill="var(--paper)"/><path d="M13.4 15.6L11.6 19.4M18.6 15.6L20.4 19.4M10.2 19.4H13M19 19.4H21.8"/></g></g>
 </svg>
-<p class="foot"><span>Drones and air taxis</span><span>ellisacoustics.github.io</span></p>
+<p class="foot"><span>ellisacoustics.github.io</span></p>
 </body>
 </html>
