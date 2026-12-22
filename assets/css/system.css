@@ -296,13 +296,13 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.5735); dis
 @media screen {
   .itiles, .icon-grid, .org-grid { justify-content: space-between; justify-items: center; }
   .org-grid { grid-template-columns: 142px 75px 129px; column-gap: 0; }
-  .icon-grid { grid-template-columns: repeat(4, 40px); }              /* twelve: three rows of four at every width */
+  .icon-grid { grid-template-columns: 142px 75px 129px; column-gap: 0; }   /* four rows of three, on the same centres as the logos above */
   .role { font-size: 20px; line-height: 32px; }
   .home-town { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 26px; }
 }
 @media screen and (max-width: 639px) {
   .itiles { grid-template-columns: repeat(3, 44px); }
-  .org-grid { grid-template-columns: 112px 60px 102px; }
+  .org-grid, .icon-grid { grid-template-columns: 112px 60px 102px; }
   .org-tile img { height: auto !important; max-height: 48px; }
 }
 .note { text-wrap: balance !important; }   /* short notes: two even lines, never one word left over */
