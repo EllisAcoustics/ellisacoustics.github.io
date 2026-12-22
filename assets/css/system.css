@@ -179,10 +179,9 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 
 .itile.t-aur svg *, .itile.t-scape svg * { stroke-width: 1.36; }   /* 40 units, shown at 44px */
 
-/* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement balances its lines (four, near equal,
-   on a full-width column); the paragraph under it runs flush to the same edge. */
+/* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement fills the column like running text; the paragraph under it runs flush to the same edge. */
 @media screen {
-  .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
+  .masthead .hero-sub { text-wrap: wrap; font-size: max(22px, calc(100cqi / 21.43 - 4px)); }
   .masthead .role { margin-top: 33px; }
   .masthead .hero { margin-top: 36px; }
   .masthead .hero-why { margin-top: 36px; }
@@ -192,15 +191,19 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 /* ---------- The Ellis Acoustics logo ----------
    The mark is a contour from the soundscape circumplex, in four viridis steps; the name is set in Outfit and
    drawn as outlines, so no extra font loads. Master files: design/logo/. */
+/* --lh is the height of the mark; the lettering, the gap and the space under the bar all follow it. On phones it is
+   as large as the space beside the menu button allows. */
+:root { --lh: 63.6px; }
+@media (max-width: 799px) { :root { --lh: min(49px, (100vw - 112px) * 0.1639); } }
 :root { --lg1: #3C3776; --lg2: #228B8D; --lg3: #8FD14A; --lg4: #FDE725; }
 :root[data-theme="dark"] { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --lg1: #2E6F8E; --lg2: #22A884; --lg3: #A2DA3F; } }
 .logo-mark .l1 { fill: var(--lg1); } .logo-mark .l2 { fill: var(--lg2); } .logo-mark .l3 { fill: var(--lg3); } .logo-mark .l4 { fill: var(--lg4); }
 .logo-word { fill: var(--ink); }
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }
-nav.topnav .home { gap: 11.6px; }                                   /* the logo's own gap: half a cap-height */
-nav.topnav .home .logo-mark { width: auto; height: 40.8px; }
-nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
+nav.topnav .home { gap: calc(var(--lh) * 0.284); }                                   /* the logo's own gap: half a cap-height */
+nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
+nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.5735); display: block; }
 .menu-btn, .tt-label { display: none; }
 /* Phones: a menu button on the left, the logo in the middle, nothing on the right. The links open below the bar.
    Without JavaScript the links simply stay on a second row. */
@@ -211,7 +214,7 @@ nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
 }
 @media screen and (max-width: 639px) and (scripting: enabled) {
   nav.topnav { justify-content: center; }
-  .menu-btn { position: absolute; left: -10px; top: 0; display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .menu-btn { position: absolute; left: -10px; top: max(0px, (var(--lh) - 44px) / 2); display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .menu-btn span { display: block; width: 24px; height: 2px; background: currentColor; transition: transform var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease); }
   .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -231,7 +234,6 @@ nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
   nav.topnav .links .theme-toggle .tt-knob, :root[data-theme="dark"] nav.topnav .links .theme-toggle .tt-knob { position: relative; top: -2px; width: 20px; height: 20px; }
   nav.topnav .links .theme-toggle svg { inset: 0; }
 }
-@media screen and (max-width: 359px) { nav.topnav .home { gap: 9.7px; } nav.topnav .home .logo-mark { height: 34px; } nav.topnav .home .logo-word { height: 19.5px; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
 /* Home: the logo in the top bar names the page, so its heading is kept for screen readers and for print only */
 @media screen { .cv-only { display: none; } .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
@@ -251,7 +253,7 @@ nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
   .section > h2 { margin: 0; }
   .eth, .eth figcaption { margin-left: 0; }                           /* the diagrams no longer reach back into a heading column */
   .updated { margin: 40px 0 0; }
-  .masthead { padding-top: 58px; }                                    /* the first line of every page sits one step under the top bar */
+  .masthead { padding-top: calc(16px + max(42px, var(--lh))); }                                    /* the first line of every page sits one step under the top bar */
   .org-grid, #software .icon-grid { padding-bottom: 0; }
   .org-tile { height: 64px; }                                          /* no taller than its logo, so the space above and below matches every other section */
   .icon-grid { row-gap: 44px; }
@@ -311,10 +313,4 @@ nav.topnav .home .logo-word { width: auto; height: 23.4px; display: block; }
 .itile.t-evtol svg .fine * { stroke-width: 1.5px; }
 /* the peak of the predicted contour, yellow as in the logo */
 .eth-svg .cr-dot { fill: #FDE725; }
-/* Desktop: a larger logo, with the page moved down by the same amount so the space under the bar is unchanged */
-@media screen and (min-width: 800px) {
-  nav.topnav .home { gap: 15px; }
-  nav.topnav .home .logo-mark { height: 53px; }
-  nav.topnav .home .logo-word { height: 30.4px; }
-  .masthead { padding-top: 69px; }
-}
+.hero-sub .g, .hero-sub .t { white-space: nowrap; }   /* a coloured term never splits across two lines */
