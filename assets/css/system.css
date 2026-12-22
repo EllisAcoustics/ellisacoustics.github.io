@@ -59,6 +59,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .hero-sub span.g { color: var(--nz2); font-weight: inherit; }
 .hero-sub .t-drone { color: var(--s-drone); }
 .hero-sub .t-air { color: var(--s-evtol); }
+.hero-sub .snd { color: var(--accent); }   /* “sounds”: the blue of the Contact button */
 .hero-sub em.g { color: inherit; font-style: italic; }
 .hero-sub .snd::after { content: none; }
 
@@ -184,7 +185,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
    on a full-width column); the paragraph under it runs flush to the same edge. */
 @media screen {
   .masthead .hero-sub { text-wrap: balance; font-size: max(26px, calc(100cqi / 21.43)); }
-  .masthead .role { margin-top: 32px; }
+  .masthead .role { margin-top: 33px; }
   .masthead .hero { margin-top: 32px; }
   .masthead .hero-why { margin-top: 36px; }
   @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
@@ -207,7 +208,30 @@ nav.topnav .home .logo-word { width: auto; height: 19.5px; display: block; }
   nav.topnav { flex-wrap: wrap; row-gap: 2px; }
   nav.topnav .links { margin-left: 0; width: 100%; }
   nav.topnav .links .theme-toggle { margin-left: auto; }
-  .masthead { padding-top: calc(var(--u) * 15.5); }
 }
 /* Home: the logo in the top bar names the page, so its heading is kept for screen readers and for print only */
 @media screen { .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+/* ---------- One layout for every section on every page: the heading sits above its content ----------
+   White space comes in two steps only: --near between things that belong together, --sec between sections.
+   Screen only: the printed CV keeps its own two-column layout. */
+@media screen {
+  :root { --near: 20px; --sec: 88px; }
+  .section, .section.nohead, .section.refs, #method { grid-template-columns: minmax(0, 1fr); gap: var(--near); padding: 0; margin: var(--sec) 0 0; }
+  .masthead { padding-bottom: 0; }
+  footer.wrap { margin-top: 34px; }                                   /* with the footer's own padding: the same clear space as between sections */
+  #method { gap: 24px; }                                              /* icons carry no leading of their own, so they sit a touch lower than text would */
+  .outputs li:last-child { padding-bottom: 0; }
+  .ethos .eth + .eth-body { margin-top: 9px; }
+  .section > h2 { margin: 0; }
+  .eth, .eth figcaption { margin-left: 0; }                           /* the diagrams no longer reach back into a heading column */
+  .updated { margin: 40px 0 0; }
+  .masthead { padding-top: 58px; }                                    /* the first line of every page sits one step under the top bar */
+  .itiles, .org-grid, .icon-grid { justify-items: start; }           /* rows of icons and logos start at the left edge, under their heading */
+  .org-grid, #software .icon-grid { padding-bottom: 0; }
+  .org-tile { height: 64px; }                                          /* no taller than its logo, so the space above and below matches every other section */
+  .icon-grid { row-gap: 44px; }
+  .itile { padding-top: 0; padding-bottom: 0; }
+  .section.photo-row { margin-top: 40px; }                        /* the photograph belongs to the text above it */
+}
+@media screen and (max-width: 559px) { :root { --near: 16px; --sec: 64px; } .masthead { padding-top: 102px; } footer.wrap { margin-top: 10px; } }
