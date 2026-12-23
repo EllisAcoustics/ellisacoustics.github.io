@@ -157,7 +157,7 @@
      The text keeps the site's 900px column; the vertiport has the rest of the window. */
   body { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
   .land {
-    --h1: clamp(44px, min(5.4vw, 8.6vh), 104px); --say: max(4.95 * var(--h1), 372px); --drop: 30px;
+    --h1: clamp(44px, min(5.4vw, 8.6vh), 104px); --say: max(4.95 * var(--h1), min(472px, 48vw)); --drop: 30px;
     display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [text-start] minmax(0, 900px) [text-end] minmax(var(--gutter), 1fr) [full-end];
     grid-template-rows: minmax(min-content, 1fr) auto;
   }
@@ -167,7 +167,8 @@
   .land h1 { font-size: var(--h1); line-height: 1.02; font-weight: 400; letter-spacing: -.035em; }
   .land h1 span { display: block; white-space: nowrap; margin-left: -.01em; }
   .land h1 span:last-child { margin-left: -.037em; }   /* each line starts exactly on the text's left edge */
-  .land .intro { margin: 0; padding: 22px 0 34px; font-size: 17px; line-height: 27px; color: var(--ink-2); text-wrap: pretty; }
+  .land .intro { margin: 0; padding: 22px 0 34px; font-size: 17px; line-height: 26px; color: var(--ink-2); text-wrap: pretty; }
+  .land .why { padding-bottom: 0; } .land .why + .intro { padding-top: 12px; }      /* why it matters, then who I am */
 
   /* ---------- The vertiport ----------
      Drawn from one small 3D scene (design/aircraft), so the pads, shadows and propellers all share a viewpoint. Each thing
@@ -263,15 +264,16 @@
   .go p a { position: relative; z-index: 1; }
 
   @media (max-width: 799px), (max-width: 1100px) and (orientation: portrait) {
-    .land { --h1: clamp(38px, 11.5vw, 76px); --drop: 0px; grid-template-rows: auto auto auto auto; align-content: start; }
+    .land { --h1: clamp(38px, 11.5vw, 76px); --drop: 0px; grid-template-rows: repeat(5, auto); align-content: start; }
     .say { display: contents; }
     .land h1 { grid-column: text; grid-row: 1; position: relative; z-index: 2; margin: 30px 0 0 -.01em; line-height: 1.06; }
     .land h1 span, .land h1 span:last-child { display: inline; white-space: normal; margin-left: 0; }
     .stage { grid-row: 2; height: calc((100vw - 2 * var(--gutter)) / 1.7058 + 28px); margin-top: 18px; }
     .port { --x0: var(--gutter); --x1: var(--gutter); --top: 8px; --foot: 20px; }
     .hold { grid-row: 2; }
-    .land .intro { grid-column: text; grid-row: 3; padding: 26px 0 0; font-size: 19px; line-height: 30px; color: var(--ink); }
-    .go { grid-row: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; padding-top: 36px; }
+    .land .intro { grid-column: text; grid-row: 4; padding: 0; font-size: 18px; line-height: 28px; color: var(--ink); }
+    .land .why { grid-row: 3; padding-top: 26px; } .land .why + .intro { padding-top: 14px; }
+    .go { grid-row: 5; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; padding-top: 36px; }
     .go li::before { display: none; }
     .go p { font-size: 16px; line-height: 25px; text-wrap: pretty; }   /* full width on phones: lines fill the column */
   }
@@ -343,6 +345,7 @@
   <button class="hold" type="button" aria-label="Pause the animation" hidden><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="13.5"/><path class="stop" d="M11.3 10v8M16.7 10v8"/><path class="go-on" d="M11.6 9.6v8.8l7-4.4z"/></svg></button>
   <div class="say">
     <h1 data-nobal><span>What does </span><span>the future </span><span>sound like?</span></h1>
+    <p class="intro why">Electric aircraft are being rolled out across the globe: air&nbsp;taxi trials in Texas and Guangzhou, medical deliveries in London and Rwanda, food deliveries in Dublin and Helsinki. Human response to their noise is not yet fully understood, leaving policymakers and consultants unprepared.</p>
     <p class="intro">I’m Max Ellis, a Defra-sponsored researcher at Salford Acoustics. I&nbsp;study how people respond to new electric vehicles&nbsp;– including drones and air taxis&nbsp;– then train A.I. on the results to build prediction tools.</p>
   </div>
   <ul class="go">
