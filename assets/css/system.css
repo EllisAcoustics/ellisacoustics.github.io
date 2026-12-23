@@ -205,16 +205,15 @@ nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
 nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); display: block; transform: translateY(calc(var(--lh) * -0.0464)); }   /* lower case carries its weight low, so it sits a touch high */
 .menu-btn, .tt-label { display: none; }
 @media screen and (max-width: 899px) { nav.topnav .links { gap: 20px; } }
-/* Phones and small tablets: a menu button on the left, the logo in the middle, nothing on the right. The links open below the bar.
+/* Phones and small tablets: the logo on the left, a menu button on the right. The links open below the bar.
    Without JavaScript the links simply stay on a second row. */
 @media screen and (max-width: 767px) {
   nav.topnav { flex-wrap: wrap; row-gap: 10px; z-index: 50; }
-  nav.topnav .home { margin-inline: auto; }
+  nav.topnav .home { margin-inline: 0 auto; }
   nav.topnav .links { margin-left: 0; width: 100%; }
 }
 @media screen and (max-width: 767px) and (scripting: enabled) {
-  nav.topnav { justify-content: center; }
-  .menu-btn { position: absolute; left: -10px; top: max(0px, (var(--lh) - 44px) / 2); display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .menu-btn { position: absolute; right: -10px; top: max(0px, (var(--lh) - 44px) / 2); display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .menu-btn span { display: block; width: 24px; height: 2px; background: currentColor; transition: transform var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease); }
   .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -231,7 +230,7 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   }
   nav.topnav .links a[aria-current="page"], nav.topnav .links a[href$="contact"][aria-current="page"] { color: var(--accent); }
   .tt-label { display: block; order: -1; margin: 0 auto 0 0; }
-  nav.topnav .links .theme-toggle .tt-knob, :root[data-theme="dark"] nav.topnav .links .theme-toggle .tt-knob { position: relative; top: -2px; width: 20px; height: 20px; }
+  nav.topnav .links .theme-toggle .tt-knob, :root[data-theme="dark"] nav.topnav .links .theme-toggle .tt-knob { position: relative; top: -2px; left: -2px; width: 20px; height: 20px; }   /* on the menu button's centre line */
   nav.topnav .links .theme-toggle svg { inset: 0; }
 }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
