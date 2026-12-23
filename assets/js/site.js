@@ -25,7 +25,7 @@
   addEventListener('afterprint', () => { if (shown) root.setAttribute('data-theme', shown); });
   syncChrome();
 
-  // Phone menu: opens under the top bar; closes on Escape, on a tap outside, or when the window grows past phone size
+  // Menu: opens under the top bar; closes on Escape, on a click outside, or when the window crosses phone size
   const menu = document.querySelector('.menu-btn');
   if (menu) {
     const nav = menu.closest('nav');

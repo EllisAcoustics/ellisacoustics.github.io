@@ -5,7 +5,7 @@
 The CV is written separately from the website. So that the two don't drift apart, this also compares
 them: any job, date, degree, course, program, paper or contact detail on the site that the CV
 doesn't have is listed at the end."""
-import datetime, html, os, re, sys, tempfile
+import html, os, re, sys, tempfile
 
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -82,10 +82,8 @@ def differences(cv):
 def main():
     with open(os.path.join(ROOT, 'tools', 'cv.html'), encoding='utf8') as f:
         source = f.read()
-    today = datetime.date.today().strftime('%B %Y')
     with tempfile.TemporaryDirectory() as folder:
         page_html = (source.replace("/* @fonts: make_cv.py puts the CV's fonts here */", font_faces(folder))
-                     .replace('{{date}}', today)
                      .replace('src="../', f'src="file://{ROOT}/'))
         path = os.path.join(folder, 'cv.html')
         with open(path, 'w', encoding='utf8') as f:
@@ -102,12 +100,12 @@ def main():
         import pypdf
         writer = pypdf.PdfWriter(clone_from=OUT)
         writer.add_metadata({'/Title': 'Max Ellis: Curriculum Vitae', '/Author': 'Max Ellis',
-                             '/Subject': 'Academic CV: psychoacoustics, drone and air taxi noise, machine learning'})
+                             '/Subject': 'Academic CV: psychoacoustics, UAV and eVTOL noise, machine learning'})
         writer.write(OUT)
         pages = len(writer.pages)
     except ImportError:
         pages = '?'
-    print(f'cv/Max-Ellis-CV.pdf: {pages} pages, {os.path.getsize(OUT) // 1024} KB, dated {today}')
+    print(f'cv/Max-Ellis-CV.pdf: {pages} pages, {os.path.getsize(OUT) // 1024} KB')
     missing = differences(source)
     if missing:
         print('On the site but not in the CV:')

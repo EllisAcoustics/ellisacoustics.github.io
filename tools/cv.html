@@ -7,11 +7,7 @@
 <title>Max Ellis: Curriculum Vitae</title>
 <style>
   /* @fonts: make_cv.py puts the CV's fonts here */
-  @page {
-    size: A4; margin: 15mm 18mm 16mm;
-    @bottom-left  { content: "Max Ellis, curriculum vitae, {{date}}"; font: 400 7.6pt/1 "CV Sans"; color: #5A5A60; }
-    @bottom-right { content: counter(page) " of " counter(pages); font: 400 7.6pt/1 "CV Sans"; color: #5A5A60; }
-  }
+  @page { size: A4; margin: 15mm 18mm 14mm; }
   :root { --ink: #0B0B0C; --ink-2: #4A4A4F; --rule: #C9C9CE; --accent: #2E6F8E; --brand: #3C3776; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -68,14 +64,49 @@
 
 <section>
   <h2>Research profile</h2>
-  <p>Defra-sponsored researcher at Salford Acoustics, studying how people respond to new electric vehicles, including drones and air taxis, then training A.I. on the results to build prediction tools. Teaches at three UK universities and is a member of NASA’s Unmanned Aircraft Systems Noise Working Group.</p>
-  <p class="gap"><b>Research interests:</b> psychoacoustics, soundscape perception, drone and air taxi noise, auralization, machine listening, perception-driven engineering.</p>
+  <p>Defra-sponsored researcher at Salford Acoustics, studying how people respond to new electric vehicles, including drones and air taxis, then training A.I. on the results to build prediction tools. Lecturing across three UK universities and NASA Working Group Member.</p>
+  <p class="gap"><b>Research interests:</b> psychoacoustics, soundscape perception, UAV and eVTOL noise, auralization, machine listening, perception-driven engineering.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <article>
+    <h3>Doctoral Researcher in Psychoacoustics</h3><p class="when">2025 – Present</p>
+    <p class="where">University of Salford Acoustics Innovation Institute</p>
+    <ul class="do">
+      <li>Recreating future soundscapes in ambisonics, with drones and eVTOL aircraft added to real recordings.</li>
+      <li>Running jury tests in which participants rate annoyance across different ambiences and contexts.</li>
+      <li>Training machine learning models on those ratings to learn which acoustic, operational and contextual factors drive annoyance, and to predict it for scenarios that do not exist yet.</li>
+      <li>Developing two prediction models, AAMbience and OverHEAR, for open-source release.</li>
+      <li>Collaborating with HEAD Acoustics GmbH on sound quality metrics for aircraft noise.</li>
+    </ul>
+  </article>
+  <article>
+    <h3>Specialist Consultant (PhD Placement)</h3><p class="when">Aug 2026 – Oct 2026</p>
+    <p class="where">Noise Consultants Ltd. (part of Logika Group)</p>
+    <ul class="do"><li>Validated open-source noise measurements against Defra’s noise maps for infrastructure assessment.</li><li>Ran an airport expansion field campaign comparing physical and perceptual dominance of aircraft noise.</li></ul>
+  </article>
+  <article>
+    <h3>Visiting Lecturer in Music Technology</h3><p class="when">Sep 2026 – May 2027</p>
+    <p class="where">University of the West of Scotland</p>
+    <ul class="do"><li>Co-supervisor on SCQF Level 10 Music Technology Major Project (Dissertation module) for students undertaking projects in Soundscapes and Perception Studies.</li></ul>
+  </article>
+  <article>
+    <h3>Associate Lecturer in Computer Science</h3><p class="when">Mar 2026 – Present</p>
+    <p class="where">St Mary’s University, Twickenham</p>
+    <ul class="do"><li>Teaching, marking and moderation across the online MSc Computer Science suite.</li><li>Module reviewer and author.</li></ul>
+  </article>
+  <article>
+    <h3>Teaching Assistant in Applied Acoustics</h3><p class="when">Jan 2026 – Present</p>
+    <p class="where">University of Salford</p>
+    <ul class="do"><li>Lab demonstrator for Environmental Noise Measurement and Modelling (BEng/MSc), including the practical assessment at Manchester Airport.</li></ul>
+  </article>
 </section>
 
 <section>
   <h2>Education</h2>
   <article>
-    <h3>PhD Acoustics and Audio Engineering</h3><p class="when">2025 – 2029</p>
+    <h3>PhD Acoustics and Audio Engineering</h3><p class="when">2025 – 2028</p>
     <p class="where">University of Salford Acoustics Innovation Institute, Year 3</p>
     <p>Thesis: <cite>Psychoacoustic Assessment of Advanced Air Mobility and Autonomous Modelling of Complex Soundscapes</cite></p>
     <p>Supervisors: Prof. Antonio J. Torija Martínez and Dr Zuzanna Podwińska</p>
@@ -98,65 +129,25 @@
 </section>
 
 <section>
-  <h2>Research experience</h2>
-  <article>
-    <h3>Doctoral Researcher in Psychoacoustics</h3><p class="when">2025 – Present</p>
-    <p class="where">University of Salford Acoustics Innovation Institute</p>
-    <ul class="do">
-      <li>Recreating future soundscapes in ambisonics, with drones and eVTOL aircraft added to real recordings.</li>
-      <li>Running jury tests in which participants rate annoyance across different ambiences and contexts.</li>
-      <li>Training machine learning models on those ratings to learn which acoustic, operational and contextual factors drive annoyance, and to predict it for scenarios that do not exist yet.</li>
-      <li>Developing two prediction models, AAMbience and OverHEAR, for open-source release.</li>
-      <li>Collaborating with HEAD Acoustics GmbH on sound quality metrics for aircraft noise.</li>
-    </ul>
-  </article>
-</section>
-
-<section>
-  <h2>Publications and presentations</h2>
+  <h2>Publications</h2>
   <p class="pub">Lobato, T., Kamper-Schley, T., Sottek, R., Green, M. C., <b>Ellis, M. W.</b> and Torija, A. J. (2026). Comparing a general sound quality metric for aircraft noise using a pre-trained neural network model to traditional psychoacoustics. <cite>Quiet Drones 2026</cite>, Delft. <a class="link" href="https://doi.org/10.17866/rd.salford.34893057">doi.org/10.17866/rd.salford.34893057</a></p>
   <p class="pub"><b>Ellis, M. W.</b>, Green, M. C., Lotinga, M. J. B. and Torija, A. J. (2025). Comparison of deep learning and psychoacoustic models to predict UAV noise impact in soundscapes. <cite>Forum Acusticum EuroNoise 2025, 11th Convention of the European Acoustics Association</cite>, Málaga, pp. 2121–2127. Presented 24 June 2025. <a class="link" href="https://doi.org/10.61782/fa.2025.0235">doi.org/10.61782/fa.2025.0235</a>. Expanded from the MSc thesis above.</p>
 </section>
 
 <section>
-  <h2>Teaching experience</h2>
-  <article>
-    <h3>Visiting Lecturer in Music Technology</h3><p class="when">Sep 2026 – May 2027</p>
-    <p class="where">University of the West of Scotland</p>
-    <ul class="do"><li>Co-supervisor on SCQF Level 10 Music Technology Major Project (Dissertation module) for students undertaking projects in Soundscapes and Perception Studies.</li></ul>
-  </article>
-  <article>
-    <h3>Associate Lecturer in Computer Science</h3><p class="when">Mar 2026 – Present</p>
-    <p class="where">St Mary’s University, Twickenham</p>
-    <ul class="do"><li>Teaching, marking and moderation across the online MSc Computer Science suite.</li><li>Module reviewer and author.</li></ul>
-  </article>
-  <article>
-    <h3>Teaching Assistant in Applied Acoustics</h3><p class="when">Jan 2026 – Present</p>
-    <p class="where">University of Salford</p>
-    <ul class="do"><li>Lab demonstrator for Environmental Noise Measurement and Modelling (BEng/MSc), including the practical assessment at Manchester Airport.</li></ul>
-  </article>
-</section>
-
-<section>
-  <h2>Industry experience</h2>
-  <article>
-    <h3>Specialist Consultant (PhD Placement)</h3><p class="when">Aug 2026 – Oct 2026</p>
-    <p class="where">Noise Consultants Ltd. (part of Logika Group)</p>
-    <ul class="do"><li>Validated open-source noise measurements against Defra’s noise maps for infrastructure assessment.</li><li>Ran an airport expansion field campaign comparing physical and perceptual dominance of aircraft noise.</li></ul>
-  </article>
-</section>
-
-<section>
   <h2>Funding and awards</h2>
-  <article class="row"><p><b>PhD studentship</b>, Defra, EPSRC Centre for Doctoral Training in Sustainable Sound Futures</p><p class="when">2025 – 2029</p></article>
+  <article class="row"><p><b>PhD studentship</b>, Defra, EPSRC Centre for Doctoral Training in Sustainable Sound Futures</p><p class="when">2025 – 2028</p></article>
   <article class="row"><p><b>BSc Level 8 Court Medal</b>, University of the West of Scotland, for the highest GPA in the cohort</p><p class="when">2021</p></article>
 </section>
 
 <section>
-  <h2>Professional memberships and service</h2>
+  <h2>Memberships</h2>
   <article class="row"><p><b>NASA</b>, Unmanned Aircraft Systems Noise Working Group (UNWG), Member</p><p class="when">2026 – Present</p></article>
   <article class="row"><p><b>Institute of Acoustics</b>, Scottish Branch Committee Member, Early Careers Representative</p><p class="when">2026 – Present</p></article>
   <article class="row"><p><b>Noise Network Plus</b>, A.I. and Digital Working Group, Member</p><p class="when">2025 – Present</p></article>
+  <article class="row"><p><b>Institute of Acoustics</b>, Associate Member (AMIOA)</p></article>
+  <article class="row"><p><b>Audio Engineering Society</b>, Member (MAES), and <b>Acoustical Society of America</b>, Member (MASA)</p></article>
+  <article class="row"><p><b>Advance HE</b>, Associate Fellow of the Higher Education Academy (AFHEA)</p></article>
 </section>
 
 <section>
