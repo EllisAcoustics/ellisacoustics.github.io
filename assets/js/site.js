@@ -11,7 +11,7 @@
   // The browser bar follows the theme, including the visitor's own choice from the switch
   const syncChrome = () => {
     const dark = root.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#0B0B0C' : '#FFFFFF'));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', root.classList.contains('menu-open') ? '#2E6F8E' : dark ? '#0B0B0C' : '#FFFFFF'));
     if (toggle) toggle.setAttribute('aria-checked', dark ? 'true' : 'false');
     // SVG <animate> colour sequences cannot read CSS variables, so they take the theme's viridis steps here
     const cs = getComputedStyle(root);
@@ -25,17 +25,30 @@
   addEventListener('afterprint', () => { if (shown) root.setAttribute('data-theme', shown); });
   syncChrome();
 
-  // Menu: opens under the top bar; closes on Escape, on a click outside, or when the window crosses phone size
+  // Menu: five sheets in the logo's colours drop over the page, then the links rise into place. It closes on Escape, on
+  // the strip of page left showing at the bottom, or by following a link; meanwhile the page behind can't be reached.
   const menu = document.querySelector('.menu-btn');
   if (menu) {
-    const nav = menu.closest('nav');
-    const set = (open) => menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const nav = menu.closest('nav'), links = nav.querySelector('.links');
+    const drop = document.createElement('div'); drop.className = 'drop'; drop.setAttribute('aria-hidden', 'true');
+    drop.innerHTML = [['#FDE725', 0], ['#8FD14A', .08], ['#22A884', .145], ['#3C3776', .345], ['#2E6F8E', .48]].map(([c, d]) => `<i style="--s:${c};--d:${d}s"></i>`).join('');
+    nav.insertBefore(drop, links);
+    links.querySelectorAll('.set').forEach((set, g) => set.querySelectorAll('.set-h, a, button').forEach((e, i) => { e.classList.add('up'); e.style.setProperty('--i', i + g * 2); }));
+    const behind = [...document.querySelectorAll('main, footer, .skip')];
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    const set = (open) => {
+      if (open === isOpen()) return;
+      root.style.scrollbarGutter = open && innerWidth > root.clientWidth ? 'stable' : '';      // nothing shifts when the scroll bar goes
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('open', open); root.classList.toggle('menu-open', open);
+      behind.forEach((e) => { e.inert = open; });
+      if (open) links.scrollTop = 0;
+      syncChrome();
+    };
     menu.addEventListener('click', () => set(!isOpen()));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
-    document.addEventListener('pointerdown', (e) => { if (isOpen() && !nav.contains(e.target)) set(false); });
-    nav.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) set(false); });
-    matchMedia('(min-width: 768px)').addEventListener('change', () => set(false));
+    drop.addEventListener('click', (e) => { if (e.target === drop) set(false); });
+    links.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.download || a.protocol === 'mailto:' || a.pathname === location.pathname)) set(false); });
     addEventListener('pageshow', () => set(false));
   }
 
