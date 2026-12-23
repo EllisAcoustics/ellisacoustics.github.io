@@ -11,7 +11,7 @@
 ![Tracking](https://img.shields.io/badge/cookies_%26_tracking-none-2a9d8f)
 ![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG_2.2_AA-3b528b)
 
-<img src="docs/images/home-light.webp" alt="Home page in light mode: the question What does the future sound like, a large contour rising over a horizon line, and four places to go next" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
+<img src="docs/images/home-light.webp" alt="Home page in light mode: the question What does the future sound like, an air taxi and a drone above their landing pads, and four places to go next" width="49%"> <img src="docs/images/home-dark.webp" alt="The same page in dark mode" width="49%">
 
 </div>
 
@@ -23,7 +23,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 
 | Page | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Landing page: one question, who Max is and where to go next. Opens from a thin line that grows to fill the screen |
+| [`index.html`](index.html) | Landing page: one question, who Max is and where to go next. It opens with the question put together piece by piece around a small window, which then grows into the page |
 | [`research.html`](research.html) | Research statement, method, interactive diagrams, publications, references |
 | [`about.html`](about.html) | Background, experience, education, collaborations, memberships, software, certificates |
 | [`listen.html`](listen.html) | Password-protected listening test; ratings stay in the browser until exported as CSV |
