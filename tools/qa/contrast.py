@@ -48,7 +48,7 @@ def names(pg):
     return out
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for f in ['index.html','about.html','contact.html','press.html','listen.html','privacy.html','accessibility.html','credits.html']:
+    for f in ['index.html','research.html','about.html','contact.html','press.html','listen.html','privacy.html','accessibility.html','credits.html']:
         for scheme in ('light','dark'):
             pg=b.new_page(viewport={'width':1280,'height':900},color_scheme=scheme,reduced_motion='reduce')
             pg.goto('http://localhost:8765/'+f); pg.wait_for_timeout(500)

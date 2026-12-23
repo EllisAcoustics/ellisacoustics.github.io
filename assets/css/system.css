@@ -189,28 +189,29 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 }
 
 /* ---------- The Ellis Acoustics logo ----------
-   The mark is a contour from the soundscape circumplex, in four viridis steps; the name is set in Outfit and
+   The mark is a contour from the soundscape circumplex, in five viridis steps; the name is set in Outfit and
    drawn as outlines, so no extra font loads. Master files: design/logo/. */
 /* --lh is the height of the mark; the lettering, the gap and the space under the bar all follow it. On phones it is
    as large as the space beside the menu button allows. */
 :root { --lh: 63.6px; }
-@media (max-width: 799px) { :root { --lh: min(47px, (100vw - 112px) * 0.1583); } }
+@media (max-width: 899px) { :root { --lh: min(47px, (100vw - 112px) * 0.1583); } }
 :root { --lg1: #3C3776; --lg2: #2E6F8E; --lg3: #22A884; --lg4: #8FD14A; --lg5: #FDE725; }
 .logo-mark .l1, .cr .l1 { fill: var(--lg1); } .logo-mark .l2, .cr .l2 { fill: var(--lg2); } .logo-mark .l3, .cr .l3 { fill: var(--lg3); } .logo-mark .l4, .cr .l4 { fill: var(--lg4); } .logo-mark .l5, .cr .l5 { fill: var(--lg5); }   /* .cr: the same contour, on the circumplex */
 .logo-word { fill: var(--ink); }
-@media (forced-colors: active) { .logo-word { fill: CanvasText; } }
+@media (forced-colors: active) { .logo-word { fill: CanvasText; } }   /* drawings keep their own colours, which already follow light and dark; lines drawn in the text colour take the visitor's */
 nav.topnav .home { gap: calc(var(--lh) * 0.261); }                                   /* the logo's own gap: half a cap-height */
 nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
 nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); display: block; transform: translateY(calc(var(--lh) * -0.0464)); }   /* lower case carries its weight low, so it sits a touch high */
 .menu-btn, .tt-label { display: none; }
-/* Phones: a menu button on the left, the logo in the middle, nothing on the right. The links open below the bar.
+@media screen and (max-width: 899px) { nav.topnav .links { gap: 20px; } }
+/* Phones and small tablets: a menu button on the left, the logo in the middle, nothing on the right. The links open below the bar.
    Without JavaScript the links simply stay on a second row. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 767px) {
   nav.topnav { flex-wrap: wrap; row-gap: 10px; z-index: 50; }
   nav.topnav .home { margin-inline: auto; }
   nav.topnav .links { margin-left: 0; width: 100%; }
 }
-@media screen and (max-width: 639px) and (scripting: enabled) {
+@media screen and (max-width: 767px) and (scripting: enabled) {
   nav.topnav { justify-content: center; }
   .menu-btn { position: absolute; left: -10px; top: max(0px, (var(--lh) - 44px) / 2); display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .menu-btn span { display: block; width: 24px; height: 2px; background: currentColor; transition: transform var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease); }
@@ -233,7 +234,7 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   nav.topnav .links .theme-toggle svg { inset: 0; }
 }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
-/* Home: the logo in the top bar names the page, so its heading is kept for screen readers and for print only */
+/* About: the page opens with the PhD line, so its heading is kept for screen readers only. .cv-only is for the printed CV */
 @media screen { .cv-only { display: none; } .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
@@ -304,7 +305,7 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   .org-tile img { height: auto !important; max-height: 48px; }
 }
 .note { text-wrap: balance !important; }   /* short notes: two even lines, never one word left over */
-@media screen and (max-width: 639px) and (scripting: none) { .masthead { padding-top: 110px; } }
+@media screen and (max-width: 767px) and (scripting: none) { .masthead { padding-top: 110px; } }
 @media screen { .masthead:not(:has(.hero)) + main > .section:first-child { margin-top: 36px; } }   /* a page's introduction and its first section belong together */
 /* small vehicles inside an icon: drawn at any scale, always with the same thin line */
 .step-icon svg .fine *, .itile svg .fine * { vector-effect: non-scaling-stroke; stroke-width: 1.2px; }

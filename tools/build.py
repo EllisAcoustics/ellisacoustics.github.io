@@ -24,14 +24,14 @@ except ImportError:
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-PAGES = ['index', 'about', 'contact', 'press', 'listen', 'privacy', 'accessibility', 'credits', '404']
+PAGES = ['index', 'research', 'about', 'contact', 'press', 'listen', 'privacy', 'accessibility', 'credits', '404']
 FACES = {  # face key -> (source file, weight, style)
     'regular': ('assets/fonts/sourcerer-regular.woff', 400, 'normal'),
     'italic': ('assets/fonts/sourcerer-italic.woff', 400, 'italic'),
     'bold': ('assets/fonts/sourcerer-bold.woff', 700, 'normal'),
 }
 # Faces each page sets in the serif (found by checking computed styles on every element)
-USES = {'index': ['regular', 'italic', 'bold']}
+USES = {'research': ['regular', 'italic', 'bold']}
 OUT = 'assets/fonts/sub'
 # Sans and mono, shared by every page: (key, source, family, style, preload)
 SHARED = [

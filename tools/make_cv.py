@@ -1,8 +1,8 @@
 """Build cv/Max-Ellis-CV.pdf from the site's print layout.
 
-The CV is the home page (header, research, publications) followed by the CV
+The CV is the research page (header, research, publications) followed by the CV
 sections that live on the About page, so editing either page updates the CV.
-Run from the repo root after editing index.html or about.html:
+Run from the repo root after editing research.html or about.html:
     python3 -m http.server 8765 &   # then
     python3 tools/make_cv.py
 The page is rendered in light mode with reduced motion, so the intro, drone and
@@ -22,12 +22,12 @@ async def main():
             .map((id) => document.getElementById(id).outerHTML)""")
         await ab.close()
         pg = await ctx.new_page()
-        await pg.goto('http://localhost:8765/index.html')
+        await pg.goto('http://localhost:8765/research.html')
         await pg.evaluate("""(parts) => document.getElementById('publications')
             .insertAdjacentHTML('afterend', parts.join('\\n'))""", parts)
         await pg.evaluate("document.documentElement.setAttribute('data-theme','light')")
-        # the site is headed Ellis Acoustics; the CV carries the person's name
-        await pg.evaluate("document.querySelector('h1 .name').textContent = 'Max Ellis'")
+        # the page is headed Research; the CV carries the person's name
+        await pg.evaluate("document.querySelector('h1').textContent = 'Max Ellis'")
         await pg.wait_for_timeout(600)
         await pg.emulate_media(media='print')
         await pg.pdf(path='cv/Max-Ellis-CV.pdf', format='A4', print_background=True,

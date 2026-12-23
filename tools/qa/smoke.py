@@ -3,7 +3,7 @@ on console errors, failed requests or horizontal overflow.
 Needs the site served on :8765 (make serve).  Run: python3 tools/qa/smoke.py"""
 import json, sys
 from playwright.sync_api import sync_playwright
-PAGES=['index.html','about.html','contact.html','press.html','listen.html','privacy.html','accessibility.html','credits.html']
+PAGES=['index.html','research.html','about.html','contact.html','press.html','listen.html','privacy.html','accessibility.html','credits.html']
 WIDTHS=[320,360,390,768,1024,1440,1920]
 OVF=r"""() => {
   const W = document.documentElement.clientWidth, out = [];

@@ -31,13 +31,13 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
     document.addEventListener('pointerdown', (e) => { if (isOpen() && !nav.contains(e.target)) set(false); });
     nav.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) set(false); });
-    matchMedia('(min-width: 640px)').addEventListener('change', () => set(false));
+    matchMedia('(min-width: 768px)').addEventListener('change', () => set(false));
     addEventListener('pageshow', () => set(false));
   }
 
   // Pages start loading the moment a link is hovered, pressed or focused, so a click feels instant.
   // Chromium gets a speculation rule (its prefetch survives into the navigation); others a plain prefetch.
-  const PAGE = /^\/(index|about|contact|press|listen|privacy|accessibility|credits)?(\.html)?$/;
+  const PAGE = /^\/(index|research|about|contact|press|listen|privacy|accessibility|credits)?(\.html)?$/;
   let spec = false;
   try { spec = HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'); } catch (e) {}
   const warmed = new Set([location.pathname.replace(/\.html$/, '')]);

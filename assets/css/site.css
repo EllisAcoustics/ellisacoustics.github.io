@@ -108,7 +108,6 @@ p, li, figcaption, dd, dt, blockquote, td, th, summary, label { text-wrap: prett
 /* ---------- Windows high-contrast and other forced-colour modes ----------
    The system picks every colour; keep shapes, borders and states visible. */
 @media (forced-colors: active) {
-  svg { forced-color-adjust: auto; }
   .theme-toggle, .sw, .copy, .seg button, .ab button, .route, .btn, .social, .certs li, .card, .pk, .player, .play { border: 1px solid ButtonText; }
   .theme-toggle .tt-knob { background: ButtonText; box-shadow: none; }
   .theme-toggle svg { color: ButtonFace; }
