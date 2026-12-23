@@ -284,13 +284,11 @@
      then sound like? Each new piece slides in from the edge of the screen while the others shift to make room, and every
      move is along one line only. Then the window grows until it is the page, and the question comes back whole. */
   .field { display: none; }
-  html.opening { --field: #3C3776; --ease: cubic-bezier(.65, 0, .35, 1); --go: 3.12s; --open: 1.08s; --vh: 100svh; --ww: 30.5vw; --wh: calc(.795 * var(--vh)); --f: 6.1vw; --s: clamp(13px, 1.12vw, 22px); overflow: hidden; background: var(--field); }
+  html.opening { --field: #3C3776; --ease: cubic-bezier(.65, 0, .35, 1); --go: 3.12s; --open: 1.08s; --vh: 100svh; --ww: 30.5vw; --wh: calc(.795 * var(--vh)); --f: 6.1vw; overflow: hidden; background: var(--field); }
   html.opening body { background: var(--field); }
   html.opening .field { display: block; position: fixed; inset: 0; height: var(--vh); overflow: hidden; color: #fff; }
   .field .w { position: absolute; left: 0; top: 0; margin-top: -.5em; font-size: var(--f); line-height: 1; letter-spacing: -.035em; white-space: nowrap; animation: slide 3s .12s both; will-change: transform; }
-  .field .loop::after { content: attr(data-t); position: absolute; top: 0; left: 100vw; }      /* its twin, one screen away: as a label leaves one edge, the twin comes in at the other */
-  .w1 { --w: 4.38em; } .w2 { --w: 3.85em; } .w3 { --w: 4.5em; } .s1 { --w: 3.4em; } .s2 { --w: 4.1em; } .s3 { --w: 5.9em; } .s4 { --w: 10.4em; }      /* until they are measured */
-  .field .s { font-size: var(--s); letter-spacing: 0; }
+  .w1 { --w: 4.38em; } .w2 { --w: 3.85em; } .w3 { --w: 4.5em; }      /* until they are measured */
   @keyframes slide {
     0% { transform: translate(var(--x0), var(--y0)); animation-timing-function: var(--ease); }
     26% { transform: translate(var(--x1), var(--y1)); }
@@ -304,10 +302,6 @@
   .w1 { --x0: 104vw; --y0: calc(.38 * var(--vh));         --x1: var(--right); --y1: var(--y0);  --x2: var(--left); --y2: var(--y0);        --x3: var(--left); --y3: calc(.24 * var(--vh)); }
   .w2 { --x0: 130vw; --y0: calc(.38 * var(--vh));         --x1: 130vw; --y1: var(--y0);         --x2: var(--right); --y2: var(--y0);       --x3: var(--right); --y3: calc(.52 * var(--vh)); }
   .w3 { --x0: -36vw; --y0: calc(.78 * var(--vh));         --x1: -36vw; --y1: var(--y0);         --x2: -36vw; --y2: var(--y0);              --x3: 1.6vw; --y3: var(--y0); }
-  .s1 { --x0: 1.6vw; --y0: calc(.32 * var(--vh));         --x1: 1.6vw; --y1: calc(.085 * var(--vh));  --x2: -9vw; --y2: var(--y1);         --x3: 1.6vw; --y3: var(--y1); }
-  .s2 { --x0: -14vw; --y0: calc(.64 * var(--vh));         --x1: var(--left); --y1: var(--y0);   --x2: var(--right); --y2: var(--y0);       --x3: var(--left); --y3: var(--y0); }
-  .s3 { --x0: 16vw; --y0: calc(.86 * var(--vh));          --x1: -16vw; --y1: var(--y0);         --x2: 19vw; --y2: var(--y0);               --x3: -16vw; --y3: var(--y0); }
-  .s4 { --x0: var(--right); --y0: calc(-.04 * var(--vh)); --x1: var(--right); --y1: calc(.15 * var(--vh));  --x2: var(--left); --y2: var(--y1);  --x3: var(--right); --y3: var(--y1); }
 
   /* The window: a rounded hole in the field, grown until the whole page shows */
   html.opening .sheet { animation: window var(--open) cubic-bezier(.73, 0, .56, .79) var(--go) both; }
@@ -326,15 +320,11 @@
 
   /* Tall screens: the words go above and below the window instead of beside it */
   @media (max-width: 799px), (max-width: 1100px) and (orientation: portrait) {
-    html.opening { --ww: 58vw; --wh: calc(.45 * var(--vh)); --f: min(13.6vw, 8.6svh); --s: clamp(11px, 3.4vw, 21px); }
+    html.opening { --ww: 58vw; --wh: calc(.45 * var(--vh)); --f: min(13.6vw, 8.6svh); }
     .field .w { --edge: calc(96vw - var(--w)); }      /* up against the right edge */
     .w1 { --x0: 104vw; --y0: calc(.195 * var(--vh));  --x1: var(--edge); --y1: var(--y0);          --x2: var(--edge); --y2: calc(.1 * var(--vh));  --x3: 4vw; --y3: var(--y2); }
     .w2 { --x0: -96vw; --y0: calc(.195 * var(--vh));  --x1: -96vw; --y1: var(--y0);                --x2: 4vw; --y2: var(--y0);                  --x3: var(--edge); --y3: var(--y0); }
     .w3 { --x0: -70vw; --y0: calc(.805 * var(--vh));  --x1: -70vw; --y1: var(--y0);                --x2: -70vw; --y2: var(--y0);                --x3: 4vw; --y3: var(--y0); }
-    .s1 { --x0: 4vw; --y0: calc(.66 * var(--vh));     --x1: 4vw; --y1: calc(.32 * var(--vh));      --x2: 4vw; --y2: calc(.6 * var(--vh));       --x3: 4vw; --y3: var(--y1); }
-    .s2 { --x0: var(--edge); --y0: calc(.36 * var(--vh)); --x1: var(--edge); --y1: calc(.68 * var(--vh)); --x2: var(--edge); --y2: calc(.4 * var(--vh)); --x3: var(--edge); --y3: var(--y1); }
-    .s3 { --x0: 40vw; --y0: calc(.032 * var(--vh));   --x1: 4vw; --y1: var(--y0);                  --x2: var(--edge); --y2: var(--y0);          --x3: 4vw; --y3: var(--y0); }
-    .s4 { --x0: 52vw; --y0: calc(.925 * var(--vh));   --x1: 4vw; --y1: var(--y0);                  --x2: var(--edge); --y2: var(--y0);          --x3: 4vw; --y3: var(--y0); }
   }
   @media (prefers-reduced-motion: reduce) { .go li::before { transition: none; } }
   html.waiting *, html.waiting *::before, html.waiting *::after { animation-play-state: paused !important; }      /* opened in a background tab: it waits to be looked at */
@@ -352,10 +342,6 @@
   <span class="w w1">What does</span>
   <span class="w w2">the future</span>
   <span class="w w3">sound like?</span>
-  <span class="w s s1 loop" data-t="Drones">Drones</span>
-  <span class="w s s2">Air Taxis</span>
-  <span class="w s s3 loop" data-t="Electric Cars">Electric Cars</span>
-  <span class="w s s4">Air Source Heat Pumps</span>
 </div>
 
 <div class="sheet">
