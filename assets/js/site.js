@@ -19,6 +19,10 @@
   };
   if (toggle) toggle.addEventListener('click', () => window.__setTheme && window.__setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
   new MutationObserver(syncChrome).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // Paper is white: a page printed from dark mode prints in light mode
+  let shown;
+  addEventListener('beforeprint', () => { shown = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light'); syncChrome(); });
+  addEventListener('afterprint', () => { if (shown) root.setAttribute('data-theme', shown); });
   syncChrome();
 
   // Phone menu: opens under the top bar; closes on Escape, on a tap outside, or when the window grows past phone size
@@ -211,7 +215,7 @@
   // For the developers who open the console
   try {
     console.log(
-      '%c▁▂▃▅▇█▇▅▃▂▁▂▃▅▇▅▃▂▁  Max Ellis · psychoacoustics\n%cHand-built: no frameworks, no trackers, no cookies. The CV PDF is printed from these pages.\nLooking for someone who can hear the future? ellisacoustics.github.io/contact',
+      '%c▁▂▃▅▇█▇▅▃▂▁▂▃▅▇▅▃▂▁  Max Ellis · psychoacoustics\n%cHand-built: no frameworks, no trackers, no cookies.\nLooking for someone who can hear the future? ellisacoustics.github.io/contact',
       'font: 600 13px ui-monospace, monospace; color: #3FAE3A',
       'font: 12px ui-monospace, monospace; color: inherit'
     );

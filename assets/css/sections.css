@@ -1,5 +1,5 @@
 /* Shared components: publications, timelines, logo grids, software tiles, certifications.
- Used by index.html and about.html (and so by the CV, which prints both). */
+ Used by research.html and about.html. */
 /* ---------- Certifications ---------- */
 .certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1.5); max-width: 760px; }
 @media (min-width: 640px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -101,7 +101,6 @@ img.on-dark { display: none !important; }
 .timeline .where.org img.on-dark { display: none; }
 :root[data-theme="dark"] .timeline .where.org img.on-light { display: none; }
 :root[data-theme="dark"] .timeline .where.org img.on-dark { display: block; }
-@media print { .timeline .where.org img, .org-sep { display: none; } .timeline .where.org { display: block; margin: 0; } }
 .sub-strip { margin-top: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 2); }
 .sub-strip + .tl-head { margin-top: calc(var(--u) * 4); }
 .timeline .meta { margin-top: var(--u); }
@@ -144,7 +143,6 @@ img.on-dark { display: none !important; }
   transform: translate(calc(-50% + var(--dx, 0px)), 4px); opacity: 0; pointer-events: none;
 }
 .org-tile:hover .caption, .org-tile:focus-visible .caption, .org-tile.tap-hover .caption { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px)), 0); }
-@media print { .org-grid { display: none; } }
 
 
 /* Grades: the same grey as the detail lines */

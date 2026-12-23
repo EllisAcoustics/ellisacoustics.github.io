@@ -7,7 +7,7 @@ serve:          ## Preview the site on http://localhost:$(PORT)
 	python3 -m http.server $(PORT)
 build:          ## Inline CSS/JS and subset fonts into every page
 	python3 tools/build.py
-cv:             ## Regenerate cv/Max-Ellis-CV.pdf (site must be served)
+cv:             ## Typeset cv/Max-Ellis-CV.pdf from tools/cv.html and check it against the site
 	python3 tools/make_cv.py
 card:           ## Regenerate the link-preview card from tools/og-card.html (site must be served)
 	python3 tools/make_card.py

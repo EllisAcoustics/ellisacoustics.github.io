@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!-- The CV itself. Edit this file, then run `make cv` to typeset it as cv/Max-Ellis-CV.pdf.
+     make_cv.py also compares it with the About and Research pages and lists anything that no longer matches. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Max Ellis: Curriculum Vitae</title>
+<style>
+  /* @fonts: make_cv.py puts the CV's fonts here */
+  @page {
+    size: A4; margin: 15mm 18mm 16mm;
+    @bottom-left  { content: "Max Ellis, curriculum vitae, {{date}}"; font: 400 7.6pt/1 "CV Sans"; color: #5A5A60; }
+    @bottom-right { content: counter(page) " of " counter(pages); font: 400 7.6pt/1 "CV Sans"; color: #5A5A60; }
+  }
+  :root { --ink: #0B0B0C; --ink-2: #4A4A4F; --rule: #C9C9CE; --accent: #2E6F8E; --brand: #3C3776; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 10pt/13.6pt "CV Serif"; color: var(--ink); font-kerning: normal; font-variant-numeric: lining-nums; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Heading */
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  h1 { font: 600 31pt/31pt "CV Display"; letter-spacing: -0.022em; margin-left: -0.055em; }
+  .post { margin-top: 5pt; font-size: 11.5pt; line-height: 16pt; }
+  .mark { height: 58pt; width: auto; display: block; align-self: start; margin-top: 3.2pt; }   /* from the top of the name to the foot of the last line beside it */
+  .contact { margin-top: 10pt; padding: 7.5pt 0; border-top: .6pt solid var(--ink); border-bottom: .6pt solid var(--rule);
+    display: grid; grid-template-columns: auto auto auto; justify-content: space-between; row-gap: 1pt; list-style: none; font: 400 8.2pt/13pt "CV Sans"; }
+  .contact b { font-weight: 400; color: var(--ink-2); margin-right: 1.2mm; }
+  .profile { margin-top: 10pt; font-size: 9.9pt; line-height: 14.6pt; }
+
+  /* Sections: the heading always sits above its content */
+  section { margin-top: 14pt; }
+  h2 { font: 600 11pt/14pt "CV Sans"; color: var(--brand); padding-bottom: 3pt; border-bottom: .6pt solid var(--rule); margin-bottom: 6pt; break-after: avoid; }
+  article { display: grid; grid-template-columns: 1fr auto; column-gap: 5mm; break-inside: avoid; }
+  article + article { margin-top: 7pt; }
+  h3 { font: 600 10pt/13.6pt "CV Serif"; }
+  .when { font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: right; white-space: nowrap; }
+  article:not(.row) > :not(h3, .when) { grid-column: 1 / -1; }
+  .where { color: var(--ink-2); }
+  dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 3mm; }
+  dt { color: var(--ink-2); } dd { min-width: 0; }
+  b { font-weight: 600; } .gap { margin-top: 4pt; } .place { color: var(--ink-2); }
+  .row + .row { margin-top: 2pt; } .pub { padding-left: 5mm; text-indent: -5mm; } .pub + .pub { margin-top: 5pt; }
+  ul.do { list-style: none; margin-top: 1.5pt; }
+  ul.do li { padding-left: 3.6mm; position: relative; }
+  ul.do li::before { content: "–"; position: absolute; left: 0; color: var(--ink-2); }
+  cite { font-style: italic; }
+  .link { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Max Ellis</h1>
+    <p class="post">PhD Candidate in Psychoacoustics, University of Salford</p>
+    <p class="place">Glasgow | Manchester</p>
+  </div>
+  <img class="mark" src="../design/logo/ellis-acoustics-mark-on-light.svg" alt="">
+</header>
+<ul class="contact">
+  <li><b>Email</b> <a href="mailto:M.Ellis6@edu.salford.ac.uk">M.Ellis6@edu.salford.ac.uk</a></li>
+  <li><b>Phone</b> <a href="tel:+447522413292">+44 (0) 7522 413292</a></li>
+  <li><b>Website</b> <a href="https://ellisacoustics.github.io">ellisacoustics.github.io</a></li>
+  <li><b>ORCID</b> <a href="https://orcid.org/0009-0007-5909-854X">0009-0007-5909-854X</a></li>
+  <li><b>LinkedIn</b> <a href="https://www.linkedin.com/in/psychoacoustic/">linkedin.com/in/psychoacoustic</a></li>
+  <li><b>GitHub</b> <a href="https://github.com/ellisacoustics">github.com/ellisacoustics</a></li>
+</ul>
+
+<section>
+  <h2>Research profile</h2>
+  <p>Defra-sponsored researcher at Salford Acoustics, studying how people respond to new electric vehicles, including drones and air taxis, then training A.I. on the results to build prediction tools. Teaches at three UK universities and is a member of NASA’s Unmanned Aircraft Systems Noise Working Group.</p>
+  <p class="gap"><b>Research interests:</b> psychoacoustics, soundscape perception, drone and air taxi noise, auralization, machine listening, perception-driven engineering.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <article>
+    <h3>PhD Acoustics and Audio Engineering</h3><p class="when">2025 – 2029</p>
+    <p class="where">University of Salford Acoustics Innovation Institute, Year 3</p>
+    <p>Thesis: <cite>Psychoacoustic Assessment of Advanced Air Mobility and Autonomous Modelling of Complex Soundscapes</cite></p>
+    <p>Supervisors: Prof. Antonio J. Torija Martínez and Dr Zuzanna Podwińska</p>
+    <p>Defra supervisors: Hilary Notley and Dr Ruth Waite</p>
+  </article>
+  <article>
+    <h3>MSc Computer Science with Artificial Intelligence</h3><p class="when">2023 – 2024</p>
+    <p class="where">Abertay University, Distinction</p>
+    <p>Thesis: <cite>Psychoacoustic Annoyance Models and Deep Learning for Prediction of UAV Noise Affect</cite></p>
+  </article>
+  <article>
+    <h3>BDes (Hons) Sound for Moving Image</h3><p class="when">2021 – 2023</p>
+    <p class="where">University of Glasgow, 2nd Class Honours, Upper-Division (2:1)</p>
+    <p>Dissertation: <cite>Capabilities of Generative AI Tools for Music Production</cite></p>
+  </article>
+  <article>
+    <h3>DipHE Music Technology</h3><p class="when">2019 – 2021</p>
+    <p class="where">University of the West of Scotland, Distinction</p>
+  </article>
+</section>
+
+<section>
+  <h2>Research experience</h2>
+  <article>
+    <h3>Doctoral Researcher in Psychoacoustics</h3><p class="when">2025 – Present</p>
+    <p class="where">University of Salford Acoustics Innovation Institute</p>
+    <ul class="do">
+      <li>Recreating future soundscapes in ambisonics, with drones and eVTOL aircraft added to real recordings.</li>
+      <li>Running jury tests in which participants rate annoyance across different ambiences and contexts.</li>
+      <li>Training machine learning models on those ratings to learn which acoustic, operational and contextual factors drive annoyance, and to predict it for scenarios that do not exist yet.</li>
+      <li>Developing two prediction models, AAMbience and OverHEAR, for open-source release.</li>
+      <li>Collaborating with HEAD Acoustics GmbH on sound quality metrics for aircraft noise.</li>
+    </ul>
+  </article>
+</section>
+
+<section>
+  <h2>Publications and presentations</h2>
+  <p class="pub">Lobato, T., Kamper-Schley, T., Sottek, R., Green, M. C., <b>Ellis, M. W.</b> and Torija, A. J. (2026). Comparing a general sound quality metric for aircraft noise using a pre-trained neural network model to traditional psychoacoustics. <cite>Quiet Drones 2026</cite>, Delft. <a class="link" href="https://doi.org/10.17866/rd.salford.34893057">doi.org/10.17866/rd.salford.34893057</a></p>
+  <p class="pub"><b>Ellis, M. W.</b>, Green, M. C., Lotinga, M. J. B. and Torija, A. J. (2025). Comparison of deep learning and psychoacoustic models to predict UAV noise impact in soundscapes. <cite>Forum Acusticum EuroNoise 2025, 11th Convention of the European Acoustics Association</cite>, Málaga, pp. 2121–2127. Presented 24 June 2025. <a class="link" href="https://doi.org/10.61782/fa.2025.0235">doi.org/10.61782/fa.2025.0235</a>. Expanded from the MSc thesis above.</p>
+</section>
+
+<section>
+  <h2>Teaching experience</h2>
+  <article>
+    <h3>Visiting Lecturer in Music Technology</h3><p class="when">Sep 2026 – May 2027</p>
+    <p class="where">University of the West of Scotland</p>
+    <ul class="do"><li>Co-supervisor on SCQF Level 10 Music Technology Major Project (Dissertation module) for students undertaking projects in Soundscapes and Perception Studies.</li></ul>
+  </article>
+  <article>
+    <h3>Associate Lecturer in Computer Science</h3><p class="when">Mar 2026 – Present</p>
+    <p class="where">St Mary’s University, Twickenham</p>
+    <ul class="do"><li>Teaching, marking and moderation across the online MSc Computer Science suite.</li><li>Module reviewer and author.</li></ul>
+  </article>
+  <article>
+    <h3>Teaching Assistant in Applied Acoustics</h3><p class="when">Jan 2026 – Present</p>
+    <p class="where">University of Salford</p>
+    <ul class="do"><li>Lab demonstrator for Environmental Noise Measurement and Modelling (BEng/MSc), including the practical assessment at Manchester Airport.</li></ul>
+  </article>
+</section>
+
+<section>
+  <h2>Industry experience</h2>
+  <article>
+    <h3>Specialist Consultant (PhD Placement)</h3><p class="when">Aug 2026 – Oct 2026</p>
+    <p class="where">Noise Consultants Ltd. (part of Logika Group)</p>
+    <ul class="do"><li>Validated open-source noise measurements against Defra’s noise maps for infrastructure assessment.</li><li>Ran an airport expansion field campaign comparing physical and perceptual dominance of aircraft noise.</li></ul>
+  </article>
+</section>
+
+<section>
+  <h2>Funding and awards</h2>
+  <article class="row"><p><b>PhD studentship</b>, Defra, EPSRC Centre for Doctoral Training in Sustainable Sound Futures</p><p class="when">2025 – 2029</p></article>
+  <article class="row"><p><b>BSc Level 8 Court Medal</b>, University of the West of Scotland, for the highest GPA in the cohort</p><p class="when">2021</p></article>
+</section>
+
+<section>
+  <h2>Professional memberships and service</h2>
+  <article class="row"><p><b>NASA</b>, Unmanned Aircraft Systems Noise Working Group (UNWG), Member</p><p class="when">2026 – Present</p></article>
+  <article class="row"><p><b>Institute of Acoustics</b>, Scottish Branch Committee Member, Early Careers Representative</p><p class="when">2026 – Present</p></article>
+  <article class="row"><p><b>Noise Network Plus</b>, A.I. and Digital Working Group, Member</p><p class="when">2025 – Present</p></article>
+</section>
+
+<section>
+  <h2>Technical skills</h2>
+  <dl>
+    <dt>Programming and machine learning</dt><dd>Python, R, MATLAB, PyTorch, TensorFlow</dd>
+    <dt>Acoustics and sound quality</dt><dd>ArtemiS SUITE, SQAT, ambisonics, field measurement, jury testing</dd>
+    <dt>Audio</dt><dd>Max/MSP, REAPER, Ableton Live</dd>
+    <dt>Mapping and writing</dt><dd>QGIS, Feature Manipulation Engine (FME), LaTeX (Overleaf)</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Training</h2>
+  <article class="row"><p><b><a href="https://ellisacoustics.github.io/assets/badges/assa-auralization-2026.pdf">Auralization</a></b>, Autumn School Series in Acoustics (ASSA), Eindhoven University of Technology</p><p class="when">2026</p></article>
+  <article class="row"><p><b><a href="https://coursera.org/verify/O91N91BH5BXS">Advanced R Programming</a></b> and <b><a href="https://www.coursera.org/account/accomplishments/specialization/FKHIR8C5KYGJ">GPU Programming</a></b>, Johns Hopkins University</p><p class="when">2026</p></article>
+  <article class="row"><p><b><a href="https://coursera.org/verify/specialization/NPFL1XP0PA99">Mathematics for Machine Learning</a></b>, Imperial College London</p><p class="when">2026</p></article>
+  <article class="row"><p><b><a href="https://ellisacoustics.github.io/assets/badges/orbit-responsible-research-and-innovation.jpg">Responsible Research and Innovation</a></b>, ORBITRRI</p><p class="when">2026</p></article>
+  <article class="row"><p><b><a href="https://www.coursera.org/account/accomplishments/specialization/W1KKXJOZYH7B">Digital Signal Processing</a></b>, EPFL</p><p class="when">2025</p></article>
+  <article class="row"><p><b><a href="https://ellisacoustics.github.io/assets/badges/google-transformer-models-and-bert.png">Transformer Models and BERT Model</a></b>, Google</p><p class="when">2025</p></article>
+  <article class="row"><p><b><a href="https://www.coursera.org/account/accomplishments/verify/5NAVIU4IMJIY">Trustworthy Generative AI</a></b>, Vanderbilt University</p><p class="when">2025</p></article>
+  <article class="row"><p><b><a href="https://ellisacoustics.github.io/assets/badges/eaa-summer-school-ai-in-acoustics-2025.jpg">Applications of AI in Acoustics</a></b>, European Acoustics Association summer school, Málaga</p><p class="when">2025</p></article>
+  <article class="row"><p><b><a href="https://coursera.org/verify/M70W08P4Y44D">Ethics of Artificial Intelligence</a></b>, Politecnico di Milano</p><p class="when">2025</p></article>
+  <article class="row"><p><b><a href="https://coursera.org/verify/HZG8ASK3WT9J">Advanced Prompt Engineering</a></b>, Vanderbilt University</p><p class="when">2024</p></article>
+  <article class="row"><p><b><a href="https://ellisacoustics.github.io/assets/badges/lsib-pgcert-ai-in-noise-pollution-control.jpg">AI for Noise Pollution Control</a></b>, LSIB</p><p class="when">2024</p></article>
+</section>
+</body>
+</html>

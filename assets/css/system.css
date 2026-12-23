@@ -34,7 +34,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 /* sans where monospace used to label things; figures line up in columns */
 .foot, .subfoot .legal, .date, .meta, .certs .cred, .certs .cred-id, .certs .where, .caption, .icon-tile .tip,
 .timeline .grade, .photo figcaption, .route span, .press-photo figcaption span, .pk h3 span, .updated,
-.eth-hint, .eth-note .refs-h, .contact, .section > h2 small, .print-only,
+.eth-hint, .eth-note .refs-h, .contact, .section > h2 small,
 .lt-status, .lt-ticks, .lt-count, .lt-tab, .lt-vol output,
 .cite, .cite-sep, .ref-list .ref-n {
   font-family: var(--sans); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums;
@@ -235,8 +235,6 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   nav.topnav .links .theme-toggle svg { inset: 0; }
 }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
-/* Lines kept for the printed CV only */
-@media screen { .cv-only { display: none; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
    White space comes in two steps only: --near between things that belong together, --sec between sections.
@@ -315,3 +313,13 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
 
 /* The logo's shapes touch the edge of their box; without this, pixel rounding shaves a sliver off on phones */
 .logo-mark, .logo-word { overflow: visible; }
+
+/* ---------- On paper: every page prints as it looks in light mode, without the menu (site.js switches the theme) ---------- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .topnav, .skip, .theme-toggle, .eth-hint, body > footer { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  h1, h2, h3 { break-after: avoid; }
+  figure, .eth-scroll, .timeline > li, .certs > li, .outputs li, .org-grid, .icon-grid, .step { break-inside: avoid; }
+  .eth-svg { max-height: 225mm; }
+}

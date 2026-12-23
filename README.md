@@ -25,7 +25,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 | --- | --- |
 | [`index.html`](index.html) | Landing page: one question, who Max is and where to go next. Opens from a thin line that grows to fill the screen |
 | [`research.html`](research.html) | Research statement, method, interactive diagrams, publications, references |
-| [`about.html`](about.html) | Full CV: experience, education, collaborations, memberships, software, certificates |
+| [`about.html`](about.html) | Background, experience, education, collaborations, memberships, software, certificates |
 | [`listen.html`](listen.html) | Password-protected listening test; ratings stay in the browser until exported as CSV |
 | [`press.html`](press.html) | Press and media resources |
 | [`contact.html`](contact.html) | Contact routes and the topics Max can speak on |
@@ -55,14 +55,15 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 │   ├── images/                 Photographs and the social-share card
 │   ├── lt/                     Encrypted listening-test audio
 │   └── logos/                  Organisation and software marks (light and dark)
-├── cv/                         Generated CV PDF, linked from the site and from external profiles
+├── cv/                         The CV as a PDF, typeset from tools/cv.html
 ├── papers/                     Open-access copy of the publication
 ├── design/logo/                The Ellis Acoustics logo: horizontal, stacked, mark and one-colour versions (SVG)
 ├── design/originals/           Unmodified source artwork that the logos were derived from
 ├── docs/                       Asset licences and README screenshots
 ├── tools/
 │   ├── build.py                Inlines CSS/JS and subsets fonts into each page
-│   ├── make_cv.py              Renders the CV PDF from the live pages
+│   ├── cv.html                 The CV itself: a two-page A4 document, written separately from the website
+│   ├── make_cv.py              Typesets the CV and lists anything on the site that it is missing
 │   ├── make_card.py            Renders the link-preview card (assets/images/og-card.png)
 │   └── qa/                     HTML lint, browser smoke test, contrast audit
 ├── favicon*, apple-touch-icon.png, robots.txt, sitemap.xml
@@ -77,7 +78,7 @@ for the build, CV and browser checks. Viewing the site needs nothing but a brows
 ```bash
 make serve    # preview at http://localhost:8765
 make build    # re-inline CSS/JS and re-subset fonts after editing assets/css or assets/js
-make cv       # regenerate cv/Max-Ellis-CV.pdf after changing CV text (needs `make serve` running)
+make cv       # typeset cv/Max-Ellis-CV.pdf from tools/cv.html, and check it against the site
 make card     # regenerate the link-preview card from tools/og-card.html (needs `make serve` running)
 make check    # HTML lint, browser smoke test and contrast audit (needs `make serve` running)
 ```
