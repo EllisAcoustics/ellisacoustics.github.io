@@ -89,10 +89,10 @@ YAW, SP = 30, .44                       # the camera: turned 30 degrees, looking
 P = proj(YAW, SP); c, s = math.cos(math.radians(YAW)), math.sin(math.radians(YAW)); CP = math.sqrt(1 - SP * SP)
 GROUND = '%.4f %.4f %.4f %.4f' % (c, -s * SP, s, c * SP)          # lays a flat drawing on the ground
 CRAFT = {                               # where each aircraft lands, which way it points, and its height in the air and on its wheels
-    'taxi':  dict(at=(0, 0), heading=165, air=5.0, down=1.61, S=170, size=(17, 12), pad=7.5, mark=35),
+    'taxi':  dict(at=(0, 0), heading=165, air=5.0, down=1.61, S=170, size=(17, 12), pad=7.5, mark=55),
     'drone': dict(at=(7.15, 9.35), heading=188, air=4.4, down=1.305, S=260, size=(9, 7), pad=3.05, mark=55),
 }
-                                        # mark: the H on each pad, about 40 degrees round from its aircraft (165 - 90 - 40 = 35)
+                                        # mark: the angle of the cross and H, the same on both pads
 FILES = {'taxi': 'air-taxi.svg', 'drone': 'delivery-drone.svg'}
 
 def spin(kind, x, y):
