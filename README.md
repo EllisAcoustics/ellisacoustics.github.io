@@ -58,6 +58,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 ├── cv/                         The CV as a PDF, typeset from tools/cv.html
 ├── papers/                     Open-access copy of the publication
 ├── design/logo/                The Ellis Acoustics logo: horizontal, stacked, mark and one-colour versions (SVG)
+├── design/aircraft/            The 3D model behind the landing page’s air taxi and drone, and the script that draws them
 ├── design/originals/           Unmodified source artwork that the logos were derived from
 ├── docs/                       Asset licences and README screenshots
 ├── tools/
