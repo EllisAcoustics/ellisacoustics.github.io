@@ -182,8 +182,9 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 /* Home masthead: even lines and one vertical gap (43px of clear space between each block's ink). The statement fills the column like running text; the paragraph under it runs flush to the same edge. */
 @media screen {
   .masthead .hero-sub { text-wrap: wrap; font-size: max(22px, calc(100cqi / 21.43 - 4px)); }
-  .masthead .role { margin-top: 33px; }
-  .masthead .hero { margin-top: 36px; }
+  .masthead .role { margin-top: 22px; }      /* these two put the first line at the same height under the title as on every other page */
+  .masthead .hero { margin-top: 25px; }
+  @media (max-width: 639px) { .masthead .role { margin-top: 21px; } .masthead .hero { margin-top: 26px; } }
   .masthead .hero-why { margin-top: 36px; }
   @media (min-width: 1000px) { .masthead .hero-why { font-size: 19.4px; line-height: 32px; text-align: justify; text-wrap: wrap; } }   /* 19.4px: the size at which every line fills the 900px column on its own, so nothing is stretched */
 }
@@ -234,8 +235,8 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   nav.topnav .links .theme-toggle svg { inset: 0; }
 }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
-/* About: the page opens with the PhD line, so its heading is kept for screen readers only. .cv-only is for the printed CV */
-@media screen { .cv-only { display: none; } .masthead h1.site-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+/* Lines kept for the printed CV only */
+@media screen { .cv-only { display: none; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
    White space comes in two steps only: --near between things that belong together, --sec between sections.
