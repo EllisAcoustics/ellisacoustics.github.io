@@ -40,15 +40,31 @@
   const tint = (page) => { const c = COLOURS[GROUND[page] ?? 1]; root.style.setProperty('--ground', c); bars.forEach((m) => { m.content = c; }); };
   const untint = () => bars.forEach((m) => { m.content = root.dataset.theme === 'dark' ? '#0B0B0C' : '#FFFFFF'; });
 
-  /* ---------- Leaving: the next page's colour covers this one, then the next one is asked for ---------- */
+  /* ---------- Fetching: the browser keeps what it is given for ten minutes, so a page fetched here opens at once ---------- */
+  const had = new Map();      // address: { at, page: a promise that is kept once all of it is here }
+  window.__fetch = (href) => {
+    const url = href.split('#')[0], old = had.get(url); if (old && Date.now() - old.at < 540000) return old.page;
+    const stop = new AbortController(), one = { at: Date.now(), stop, page: null };
+    one.page = fetch(url, { signal: stop.signal, priority: 'low' }).then((r) => { if (!r.ok) throw 0; return r.text(); }).then(() => { one.done = true; return true; }).catch(() => { had.delete(url); return false; });
+    had.set(url, one); return one.page;
+  };
+
+  /* ---------- Leaving: the next page's colour covers this one, but only once the next page is here. If it is slow to come,
+     this page stays in view and the browser shows that it is loading, instead of a blank colour ---------- */
   addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
     if (a.origin !== location.origin || a.target || a.download || a.hash || a.dataset.section || a.pathname === location.pathname || /\.\w+$/.test(a.pathname)) return;
-    e.preventDefault();
-    tint(name(a.pathname)); root.classList.add('leaving');
-    setTimeout(() => { location.href = a.href; }, 170);
-    setTimeout(() => { root.classList.remove('leaving'); untint(); }, 5000);      // offline: the page comes back
+    e.preventDefault(); let gone = false;
+    const go = (here) => {
+      if (gone) return; gone = true;
+      if (!here) { const f = had.get(a.href); if (f && !f.done) f.stop.abort(); location.href = a.href; return; }
+      root.style.setProperty('--y', scrollY + 'px'); root.style.setProperty('--tall', innerHeight + 'px');
+      tint(name(a.pathname)); root.classList.add('leaving');
+      setTimeout(() => { location.href = a.href; }, 170);
+      setTimeout(() => { root.classList.remove('leaving'); untint(); }, 5000);      // offline: the page comes back
+    };
+    window.__fetch(a.href).then(go); setTimeout(() => go(false), 160);
   });
   addEventListener('pageshow', (e) => { if (e.persisted) { root.classList.remove('leaving', 'arriving', 'to-home', 'landing'); untint(); } });
 
@@ -61,7 +77,7 @@
   const box = document.createElement('div'); box.className = 'pass'; box.setAttribute('aria-hidden', 'true');
   // five layers, over the two drops that meet on Contact
   box.innerHTML = `${HOME ? '' : '<i></i>'}<svg viewBox="0 0 95.77 86.87">${COLOURS.slice(1, 3).concat(COLOURS).map((c) => `<path fill="${c}"/>`).join('')}</svg>`;
-  tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
+  box.style.height = innerHeight + 'px'; tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
   const svg = box.lastChild, drops = [...svg.children], fills = drops.splice(2);
   const MOVE = 560;      // milliseconds: how long it travels to its corner
 

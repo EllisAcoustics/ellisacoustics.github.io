@@ -39,6 +39,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
   keyboard-operable controls, and every animation respects `prefers-reduced-motion`.
 - **One set of text styles.** Sizes, weights and colours of text are set in `assets/css/type.css` and nowhere else: titles and
   names in black or white, everything that is read in grey, links in blue. `tools/qa/type.py` checks every word on every page.
+- **The whole screen of a phone.** Safari colours the strips behind the clock and its own buttons itself; `tools/qa/strips.py`
+  follows its rule through every animation, so they always match and fade with the page.
 - **Colour-blind safe.** All data colours come from the viridis family.
 - **Private by default.** No cookies, analytics or third-party hosts. The light/dark choice and any
   listening-test progress are kept in `localStorage` on the visitor's device.

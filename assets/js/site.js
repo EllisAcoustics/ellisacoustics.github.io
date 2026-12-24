@@ -33,7 +33,13 @@
     const nav = menu.closest('nav'), links = nav.querySelector('.links');
     const drop = document.createElement('div'); drop.className = 'drop'; drop.setAttribute('aria-hidden', 'true');
     drop.innerHTML = [['#FDE725', 0], ['#8FD14A', .08], ['#22A884', .145], ['#3C3776', .345], ['#2E6F8E', .48]].map(([c, d]) => `<i style="--s:${c};--d:${d}s"></i>`).join('');
-    nav.insertBefore(drop, links);
+    drop.hidden = true; nav.parentNode.insertBefore(drop, nav);
+    // The sheets lie over the window wherever the page is scrolled to, and go away once they have lifted
+    let away; const past = () => parseFloat(getComputedStyle(root).getPropertyValue('--past')) || 0;
+    const cover = () => {
+      clearTimeout(away); drop.hidden = false; drop.style.top = drop.style.left = '0px'; drop.style.height = innerHeight + 2 * past() + 'px';
+      const r = drop.getBoundingClientRect(); drop.style.top = -r.top - past() + 'px'; drop.style.left = -r.left + 'px';
+    };
     links.querySelectorAll('.set').forEach((set, g) => set.querySelectorAll('.set-h, a, button').forEach((e, i) => { e.classList.add('up'); e.style.setProperty('--i', i + g * 2); }));
     const behind = [...document.querySelectorAll('main, footer, .skip')];
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
@@ -41,7 +47,8 @@
       if (open === isOpen()) return;
       root.style.setProperty('--bar-w', open ? innerWidth - root.clientWidth + 'px' : '0px');      // nothing shifts when the scroll bar goes
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-      nav.classList.toggle('open', open); root.classList.toggle('menu-open', open);
+      if (open) { cover(); drop.offsetHeight; } else away = setTimeout(() => { drop.hidden = true; }, 520);
+      nav.classList.toggle('open', open); drop.classList.toggle('open', open); root.classList.toggle('menu-open', open);
       behind.forEach((e) => { e.inert = open; });
       if (open) links.scrollTop = 0;
       syncChrome();
@@ -49,7 +56,7 @@
     menu.addEventListener('click', () => set(!isOpen()));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
     links.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.download || a.protocol === 'mailto:' || a.pathname === location.pathname)) set(false); });
-    addEventListener('pageshow', () => set(false));
+    addEventListener('pageshow', () => set(false)); addEventListener('resize', () => { if (isOpen()) cover(); });
   }
 
   // The bar: once the top of the page is out of sight, scrolling back up brings the navigation down with you, showing the
@@ -101,31 +108,16 @@
     bar.addEventListener('focusin', (e) => { if (bar.classList.contains('bar') && e.target.matches(':focus-visible')) bar.classList.add('show'); });
   }
 
-  // Pages start loading the moment a link is hovered, pressed or focused, so a click feels instant.
-  // Chromium gets a speculation rule (its prefetch survives into the navigation); others a plain prefetch.
+  // Pages start loading the moment a link is hovered, pressed or focused; and once this page has settled, so do the pages in
+  // the menu, one after another. By the time a link is followed its page is usually here (fetching: assets/js/pass.js).
   const PAGE = /^\/(index|research|about|contact|press|listen|privacy|accessibility|credits)?(\.html)?$/;
-  let spec = false;
-  try { spec = HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'); } catch (e) {}
-  const warmed = new Set([location.pathname.replace(/\.html$/, '')]);
-  const warm = (e) => {
-    const a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.origin !== location.origin || !PAGE.test(a.pathname)) return;
-    const path = a.pathname.replace(/\.html$/, '');
-    if (warmed.has(path)) return;
-    warmed.add(path);
-    const url = a.origin + a.pathname;
-    if (spec) {
-      const rule = document.createElement('script');
-      rule.type = 'speculationrules';
-      rule.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [url] }] });
-      document.head.appendChild(rule);
-    } else {
-      const link = document.createElement('link');
-      link.rel = 'prefetch'; link.href = url;
-      document.head.appendChild(link);
-    }
-  };
-  ['pointerover', 'touchstart', 'focusin'].forEach((t) => document.addEventListener(t, warm, { passive: true, capture: true }));
+  const warm = (a) => { if (a && window.__fetch && a.origin === location.origin && PAGE.test(a.pathname) && a.pathname !== location.pathname) return window.__fetch(a.href); };
+  ['pointerover', 'touchstart', 'focusin'].forEach((t) => document.addEventListener(t, (e) => warm(e.target.closest && e.target.closest('a[href]')), { passive: true, capture: true }));
+  const net = navigator.connection || {};
+  if (page !== 'listen' && !net.saveData && !/2g/.test(net.effectiveType || '')) {      // never beside the listening test's own sounds, or on a connection that is being spared
+    const rest = async () => { for (const a of document.querySelectorAll('.topnav .home, .topnav .links .main a')) await warm(a); };
+    addEventListener('load', () => setTimeout(rest, 1200));
+  }
 
   // Even line lengths: no wrapped line of text is shorter than 80% of the longest line in its block
   // (in a paragraph of more than six lines, its last line). CSS text-wrap: balance does most of this;

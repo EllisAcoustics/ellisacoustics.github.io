@@ -191,6 +191,24 @@ nav.topnav .home { gap: calc(var(--lh) * 0.261); }                              
 nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
 nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * .261); top: 50%; width: auto; height: calc(var(--lh) * 0.6116); display: block; margin-top: calc(var(--lh) * -0.3522); visibility: hidden; opacity: 0; transform: translateX(-10px); }   /* the name shows only over the open menu; lower case carries its weight low, so it sits a touch high */
 .menu-btn { display: none; }
+/* ---------- The strips above and below the page ----------
+   On an iPhone, Safari fills the strip behind the clock and the one behind its own buttons with one flat colour: that of the
+   first full-screen layer that is fixed to the window or, when there is none, the background of <body>. So:
+     - the page's own colour is a layer (body::before), and the background of <body> does nothing but colour the strips;
+     - whatever fills the window sets it, and it always fades, in step with what is moving;
+     - no layer that fills the window is fixed: each is placed over the window, and reaches past its edges on phones (--past),
+       because some versions of Safari show the page itself behind their buttons.
+   tools/qa/strips.py checks all three through every animation. */
+:root { --past: 0px; } @media (hover: none) { :root { --past: 220px; } }
+@media screen {
+  body { position: relative; min-height: 100vh; background: var(--paper); transition: background-color .3s ease-out; }
+  body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
+  html.menu-open body { background: #2E6F8E; transition: background-color .4s ease-in-out .16s; }      /* as the last sheet comes down */
+  html.leaving body { background: var(--ground); transition: background-color .17s ease-out; }
+  html.arriving body { background: var(--ground); transition: none; }
+  html.arriving.landing body { background: var(--paper); transition: background-color .46s ease-in-out .1s; }
+}
+
 /* The logo on the left, a menu button on the right, at every size. Pressing it drops five sheets from the top in the logo's
    colours, one after another; the last is the menu, and its links slide up into place in turn. The button's two lines
    become one. Closing lifts everything together. Without JavaScript the links are simply always there. */
@@ -209,10 +227,9 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   nav.open .menu-btn { color: #fff; } nav.topnav.open .home .logo-word { fill: #fff; visibility: visible; opacity: 1; transform: none; transition: opacity .4s .55s, transform .6s var(--ease-out) .55s; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
 
   /* the sheets, added by site.js: yellow, light green, green, purple, then the blue the links sit on */
-  .drop { position: fixed; inset: 0; z-index: 1; overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
-  .drop i { position: absolute; inset: 0; background: var(--s); transform: translateY(-102%); transition: transform .5s var(--drop); }
-  nav.open .drop { visibility: visible; transition-delay: 0s; }
-  nav.open .drop i { transform: none; transition: transform .75s var(--drop) var(--d); }
+  .drop { position: absolute; z-index: 49; width: 100vw; overflow: hidden; pointer-events: none; }      /* placed over the window, and past its edges, by the script */
+  .drop { --drop: cubic-bezier(.6, 0, .15, 1); } .drop i { position: absolute; inset: 0; background: var(--s); transform: translateY(-102%); transition: transform .5s var(--drop); }
+  .drop.open { pointer-events: auto; } .drop.open i { transform: none; transition: transform .75s var(--drop) var(--d); }
 
   nav.topnav .links { position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + clamp(16px, 5vh, 56px)); width: auto; margin: 0; display: block; max-height: calc(100vh - 170px); max-height: calc(100svh - 130px); overflow: hidden auto; scrollbar-width: none; visibility: hidden; opacity: 0; transition: opacity .15s, visibility 0s .15s; }
   nav.topnav .links::-webkit-scrollbar { display: none; }
@@ -242,7 +259,7 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   .links .up { opacity: 0; }
   nav.open .links .up { animation: menu-up .6s cubic-bezier(.2, .7, .2, 1) calc(.8s + var(--i) * .055s) both; }
   @keyframes menu-up { from { opacity: 0; transform: translateY(.9em); } to { opacity: 1; transform: none; } }
-  html.menu-open { overflow: hidden; background: #2E6F8E; } html.menu-open body { padding-right: var(--bar-w, 0); }
+  html.menu-open { overflow: hidden; } html.menu-open body { padding-right: var(--bar-w, 0); }
 
   /* ---------- The bar ----------
      Once the top of a page has been scrolled away, scrolling back up brings the contour and the menu button down on a bar,
@@ -275,24 +292,24 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
 @media screen { [data-bar] { scroll-margin-top: 84px; } }
 
 /* ---------- Between pages (assets/js/pass.js): the contour takes shape on one of its own colours (--ground), then goes to its corner ---------- */
-html.leaving body::after { content: ""; position: fixed; inset: 0; z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
-.pass { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+html.leaving body::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--y, 0px) - var(--past)); height: calc(var(--tall, 100vh) + 2 * var(--past)); z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
+.pass { position: absolute; left: 0; right: 0; top: 0; height: 100vh; z-index: 1000; pointer-events: none; }
 .pass svg { position: absolute; left: 50%; top: 46%; width: clamp(140px, 24vmin, 230px); height: auto; margin: calc(clamp(140px, 24vmin, 230px) * -.4535) 0 0 calc(clamp(140px, 24vmin, 230px) * -.5); overflow: visible; transform-origin: 0 0; will-change: transform; }
 html.arriving .topnav .logo-mark { visibility: hidden; }
 /* the colour lifts off like a sheet, and the page moves up behind it */
-.pass i { position: absolute; inset: 0; background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
+.pass i { position: absolute; inset: 0 0 calc(-1 * var(--past)); background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
 @keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
 html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise .78s cubic-bezier(.2, .7, .2, 1) .08s both; }
 @keyframes rise { from { translate: 0 13vh; } }
 /* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line */
-html.to-home, html.to-home body { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
+html.to-home body::before { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
 html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) both; }
 html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) both; }
 html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) calc(.46s + var(--l, 0) * .08s) both; } html.to-home .land h1 span:nth-child(2) { --l: 1; } html.to-home .land h1 span:nth-child(3) { --l: 2; } html.to-home .land .intro { --l: 3; } html.to-home .land .why + .intro { --l: 4; }
 @keyframes drop-in { from { clip-path: inset(0 0 100% 0 round 0 0 60px 60px); } 90% { clip-path: inset(0 0 calc(100% - 99vh) 0 round 0 0 44px 44px); } to { clip-path: inset(0 0 calc(100% - 100vh) 0 round 0 0 0 0); } }
 @keyframes sink { from { transform: translateY(-34vh); } } @keyframes rise-in { from { opacity: 0; transform: translateY(.7em); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
-@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop, .drop i, nav.open .drop i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
