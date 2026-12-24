@@ -77,14 +77,13 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .certs .cred:hover, .note a:hover, .about-body a:hover, .press-photo figcaption a:hover, .affil a:hover { color: var(--ink); text-decoration-thickness: 1px; }
 
 /* ---------- The main action ---------- */
-.btn, .route.primary, .topnav .links a[href$="contact"] {
+.btn, .route.primary {
   background: var(--accent); color: var(--on-accent); border-radius: var(--r); font-weight: 600; text-decoration: none;
   transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
 }
-.btn:hover, .route.primary:hover, .topnav .links a[href$="contact"]:hover,
-.topnav .links a[href$="contact"][aria-current="page"] { background: var(--ink); color: var(--paper); text-decoration: none; }
-.btn:active, .route.primary:active, .topnav .links a[href$="contact"]:active, .lt-btn:active:not(:disabled) { transform: translateY(1px); }
-.topnav .links a[href$="contact"] { padding: 8px 14px; }
+.btn:hover, .route.primary:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.btn:active, .route.primary:active, .lt-btn:active:not(:disabled) { transform: translateY(1px); }
+@media (scripting: none) { .topnav .links a[href$="contact"], .topnav .links a[href$="contact"]:hover { padding: 8px 14px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; } }      /* only when the links stand in the top bar, without the menu */
 /* everything else that used to be an outlined button is a plain link */
 .btn-quiet, .btn-quiet:hover { background: none; border: 0; padding: 0; min-height: 44px; color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .btn-quiet:hover { color: var(--ink); }
@@ -353,7 +352,6 @@ html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s c
 /* Running text and figures */
 .ruled.words { padding-bottom: 44px; } .ruled.words > h2:not(.visually-hidden) { margin-bottom: 26px; }
 .ruled .photo { margin-top: 40px; }
-.ruled.refs { padding-top: 32px; }
 /* Three to a row. Entries in a row share their lines, so names, dates and text start level */
 .ruled > .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @supports (grid-template-rows: subgrid) { .ruled > .posts > li, .ruled > .marks > li, .ruled > .courses > li { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: start; } .ruled > .marks > li, .ruled > .courses > li { grid-row: span 3; } }
