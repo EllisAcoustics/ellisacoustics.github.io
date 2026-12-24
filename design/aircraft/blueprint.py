@@ -41,6 +41,14 @@ def layer(name, box, move, inside, extra=''):
             f'width:{num(w / FW * 100)}%;--x:{num(dx / w * 100)}%;--y:{num(dy / h * 100)}%{extra}">{inside}</svg>')
 
 
+def guide(x, top, foot, i):
+    """The dashed line a propeller comes down along, from where it starts to its hub. The page slides the box down with the propeller and
+    the line up inside it by as much, so the line stands still while the propeller uses it up; nothing is redrawn."""
+    X0, Y0, FW, FH = layer.frame; w, h = .3, foot - top
+    return (f'<i class="ax" style="left:{num((x - w / 2 - X0) / FW * 100)}%;top:{num((top + layer.down - Y0) / FH * 100)}%;width:{num(w / FW * 100)}%;height:{num(h / FH * 100)}%;--i:{i}">'
+            f'<svg viewBox="0 0 {num(w * 250)} {num(h * 250)}" focusable="false"><path d="M{num(w * 125)} {num(h * 250)}V0"/></svg></i>')
+
+
 def edges(mask, pad=.07):
     ys, xs = np.where(mask)
     return (xs.min() - CX) / S - pad, (ys.min() - CY) / S - pad, (xs.max() + 1 - CX) / S + pad, (ys.max() + 1 - CY) / S + pad
@@ -73,7 +81,7 @@ def drawing():
     rotors, axes = [], []
     for i, (hx, hy, hz, r) in enumerate(scene.HUBS['taxi']):
         x, y = on_screen(hx, hy, hz)[:2]; up = 4.15 if i < 4 else 3.1; rise = on_screen(0, 0, up)[1]
-        axes.append(f'<path d="M{num(x * 250)} {num(y * 250 + 60)}V{num((y + rise) * 250 - 90)}"/>')
+        axes.append(guide(x, y + rise, y + .24, i))
         ground = ' '.join(num(float(q) * r * 2.5) for q in scene.GROUND.split()); turned = (20, 50, 95, 5, 70, 35)[i]
         rotors.append((y, layer('rotor', (x - r - .05, y - r * scene.SP - .09, x + r + .05, y + r * scene.SP + .09), (0, 0, up),
                                 f'<g transform="matrix({ground} {num(x * 250)} {num(y * 250)})"><circle class="sweep" r="100"/>'
@@ -88,4 +96,4 @@ def build(port):
     axes, parts = drawing()
     grid = ''.join(f'M{x} -40V40' for x in range(-30, 40, 2)) + ''.join(f'M-40 {y}H50' for y in range(-30, 40, 2))
     return (f'<div class="port plan"><div><svg class="sheet-lines" viewBox="{pads[1]}" focusable="false"><path class="grid" d="{grid}"/><g class="drawn">{pads[2]}</g></svg>'
-            f'<svg class="axes" viewBox="{pads[1]}" focusable="false"><g transform="translate(0 {num(layer.down)}) scale(.004)">{axes}</g></svg>{parts}</div></div>')
+            f'{axes}{parts}</div></div>')
