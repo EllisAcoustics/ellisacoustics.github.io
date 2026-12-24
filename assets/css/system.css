@@ -305,11 +305,12 @@ html.arriving .topnav .logo-mark { visibility: hidden; transition: none; }
 @keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
 html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise .78s cubic-bezier(.2, .7, .2, 1) .08s both; }
 @keyframes rise { from { translate: 0 13vh; } }
-/* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line */
+/* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line.
+   Each part is let go as soon as it has arrived (backwards, not both), so nothing is redrawn a hair differently at the very end */
 html.to-home body::before { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
-html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) both; }
-html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) both; }
-html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) calc(.46s + var(--l, 0) * .08s) both; } html.to-home .land h1 span:nth-child(2) { --l: 1; } html.to-home .land h1 span:nth-child(3) { --l: 2; } html.to-home .land .intro { --l: 3; } html.to-home .land .why + .intro { --l: 4; }
+html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) backwards; }
+html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) backwards; }
+html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) calc(.46s + var(--l, 0) * .08s) backwards; } html.to-home .land h1 span:nth-child(2) { --l: 1; } html.to-home .land h1 span:nth-child(3) { --l: 2; } html.to-home .land .intro { --l: 3; } html.to-home .land .why + .intro { --l: 4; }
 @keyframes drop-in { from { clip-path: inset(0 0 100% 0 round 0 0 60px 60px); } 90% { clip-path: inset(0 0 calc(100% - 99vh) 0 round 0 0 44px 44px); } to { clip-path: inset(0 0 calc(100% - 100vh) 0 round 0 0 0 0); } }
 @keyframes sink { from { transform: translateY(-34vh); } } @keyframes rise-in { from { opacity: 0; transform: translateY(.7em); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }

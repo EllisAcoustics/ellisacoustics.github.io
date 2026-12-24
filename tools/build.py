@@ -45,6 +45,10 @@ SHARED_EXTRA = set('–—‘’“”…·×→←↗↘↑↓°±²³µ€£©
 FALLBACK = ('  @font-face { font-family: "Inter fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), '
             'local("Arimo"), local("Helvetica"); size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.5%; '
             'line-gap-override: 0%; }')
+# The same for the serif: Times stretched to Sourcerer's size, on the pages that use it
+SERIF_FALLBACK = ('  @font-face { font-family: "Sourcerer fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), '
+                  'local("Liberation Serif"), local("Tinos"); size-adjust: 111.1%; ascent-override: 72%; descent-override: 18%; '
+                  'line-gap-override: 0%; }')
 
 
 def page_chars(src):
@@ -214,6 +218,7 @@ def main():
                 pre.append(f'<link rel="preload" href="{root}{OUT}/{name}" as="font" type="font/woff2" crossorigin>')
         faces = USES.get(page, [])
         if faces:
+            ff.append(SERIF_FALLBACK)
             live = serif_chars(page)
             pchars = page_chars(s)
             for face in faces:

@@ -160,7 +160,8 @@ const layout = async (browser) => {
 const otherEngines = async () => {
   for (const [label, engine] of [['Firefox', firefox], ['WebKit', webkit]]) {
     const browser = await engine.launch(), page = await open(browser);
-    for (const name of PAGES) { await page.setViewportSize({ width: 390, height: 844 }); await page.go(name); for (const w of [390, 820, 1440]) { await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(220); (await page.evaluate(LAYOUT, {})).concat(name === 'about' ? await page.evaluate(EVEN) : []).forEach((x) => bad(`${name} at ${w} in ${label}`, x)); } }
+    for (const name of PAGES) { for (const w of [390, 820, 1440]) { await page.setViewportSize({ width: w, height: 900 }); await page.go(name, 220);      // opened afresh: Safari doesn't choose a larger picture when a window grows
+      (await page.evaluate(LAYOUT, {})).concat(name === 'about' ? await page.evaluate(EVEN) : []).forEach((x) => bad(`${name} at ${w} in ${label}`, x)); } }
     if (label === 'WebKit') await listen(browser, label); await browser.close();
   }
 };
@@ -360,7 +361,7 @@ const listen = async (browser, engine = 'Chromium') => {
 
   // Enter in the description, a double click on Next
   await page.focus('#other'); await page.keyboard.press('Enter'); await page.waitForTimeout(150); await say('Enter in the description', '#count', /^1 of/);
-  const box = await page.locator('#next').boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); for (let i = 0; i < 2; i++) { await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(90); }
+  await page.locator('#next').scrollIntoViewIfNeeded(); const box = await page.locator('#next').boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); for (let i = 0; i < 2; i++) { await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(90); }
   await page.waitForTimeout(700); await say('a double click on Next', '#count', /^2 of/); if ((await page.inputValue('[name=annoy]')) !== '5' || (await dot())) bad(where, 'a double click on Next sets a scale on the next trial');
 
   // reload half-way, start again, another person
