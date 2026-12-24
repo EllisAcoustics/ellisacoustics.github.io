@@ -184,6 +184,7 @@ def main():
         s = inline_css(s, 'assets/css/site.css')
         s = inline_css(s, 'assets/css/sections.css')
         s = inline_css(s, 'assets/css/system.css')   # the design system: last, so it has the final say
+        s = inline_js(s, 'assets/js/pass.js')
         s = inline_js(s, 'assets/js/site.js')
         open(fn, 'w', encoding='utf-8').write(s)
         texts[page] = s

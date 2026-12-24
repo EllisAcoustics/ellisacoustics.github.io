@@ -50,7 +50,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 ├── assets/
 │   ├── css/                    site.css (tokens, layout), sections.css (CV components) and
 │   │                           system.css (the design system: loaded last, decides how everything looks)
-│   ├── js/site.js              Theme switch, heading balancer, shared behaviour
+│   ├── js/site.js              Menu, scroll-up bar, theme choices, heading balancer
+│   ├── js/pass.js              The contour between pages
 │   ├── fonts/                  Sourcerer source fonts and per-page WOFF2 subsets (generated)
 │   ├── images/                 Photographs and the social-share card
 │   ├── lt/                     Encrypted listening-test audio

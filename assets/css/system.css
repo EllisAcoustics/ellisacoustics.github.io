@@ -146,23 +146,13 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 /* ---------- Icons: one line weight, 1.5px on screen, whatever size the drawing is ---------- */
 .step-icon svg * { stroke-width: 1.25; }                       /* drawn on 40 units, shown 48px wide */
 .itile svg * { stroke-width: 1.09; }                           /* 32 units, shown at 44px */
-.route svg *, .theme-toggle svg * { stroke-width: 1.8; }       /* 24 units, shown at 20px */
-.eth-svg .eth-ico * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }   /* figures scale with the page; the lines in their icons do not */
-.theme-toggle .sun circle, .theme-toggle .moon path { fill: none; }
-.theme-toggle .moon path { stroke: currentColor; stroke-linejoin: round; }
+.route svg * { stroke-width: 1.8; }       /* 24 units, shown at 20px */
+.eth-svg .eth-ico * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
 .section.nohead > :first-child { grid-column: -2 / -1; }       /* a section with no heading keeps its place in the text column */
 
 /* ---------- Nothing moves unless the visitor did something ---------- */
-.steps, .step, .step > *, .step .node { animation: none !important; }   /* no reveal on scroll */
-
-/* ---------- Light / dark: a plain button showing the sun or the moon ---------- */
-.theme-toggle, :root[data-theme="dark"] .theme-toggle { width: 44px; height: 44px; margin-left: 0; border: 0; border-radius: var(--r); background: none; }
-.theme-toggle::before { content: none; }
-.theme-toggle .tt-knob, :root[data-theme="dark"] .theme-toggle .tt-knob { position: static; width: 44px; height: 44px; border-radius: 0; background: none; box-shadow: none; transform: none; }
-.theme-toggle svg { width: 20px; height: 20px; }
-.theme-toggle .sun, .theme-toggle .moon { color: var(--ink); }
-.theme-toggle:hover { background: var(--hairline); }
-@media (max-width: 379px) { .theme-toggle { width: 40px; } .theme-toggle .tt-knob, :root[data-theme="dark"] .theme-toggle .tt-knob { width: 40px; transform: none; } }
+.steps, .step, .step > *, .step .node { animation: none !important; }
+@media (max-width: 379px) { }
 
 /* ---------- Listening test: the same shapes as the rest of the site ---------- */
 .lt-btn, .lt input[type="password"], .lt input[type="text"], .lt-player, .lt-grid, .lt-meter, .lt-fill, .lt-switch, .lt-switch .knob, .lt-switch .knob::after { border-radius: var(--r); }
@@ -175,7 +165,6 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 
 /* the thesis title is a title: italic, like the papers */
 .role em { font-style: italic; }
-
 
 .itile.t-aur svg *, .itile.t-scape svg * { stroke-width: 1.36; }   /* 40 units, shown at 44px */
 
@@ -202,12 +191,12 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 @media (forced-colors: active) { .logo-word { fill: CanvasText; } }   /* drawings keep their own colours, which already follow light and dark; lines drawn in the text colour take the visitor's */
 nav.topnav .home { gap: calc(var(--lh) * 0.261); }                                   /* the logo's own gap: half a cap-height */
 nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
-nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); display: block; transform: translateY(calc(var(--lh) * -0.0464)); }   /* lower case carries its weight low, so it sits a touch high */
-.menu-btn, .tt-label { display: none; }
+nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * .261); top: 50%; width: auto; height: calc(var(--lh) * 0.6116); display: block; margin-top: calc(var(--lh) * -0.3522); visibility: hidden; opacity: 0; transform: translateX(-10px); }   /* the name shows only over the open menu; lower case carries its weight low, so it sits a touch high */
+.menu-btn { display: none; }
 /* The logo on the left, a menu button on the right, at every size. Pressing it drops five sheets from the top in the logo's
    colours, one after another; the last is the menu, and its links slide up into place in turn. The button's two lines
    become one. Closing lifts everything together. Without JavaScript the links are simply always there. */
-.set, .set-l { display: contents; } .set-h, .links .more { display: none; }
+.set, .set-l { display: contents; } .set-h, .links .more, .links .display { display: none; }
 @media screen and (max-width: 767px) {
   nav.topnav { flex-wrap: wrap; row-gap: 10px; } nav.topnav .home { margin-inline: 0 auto; }
   nav.topnav .links { margin-left: 0; width: 100%; }
@@ -218,39 +207,93 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   .menu-btn { position: absolute; z-index: 3; right: -8px; top: max(0px, (var(--lh) - 44px) / 2); display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .menu-btn span { display: block; width: 28px; height: 2px; background: currentColor; transition: transform .35s var(--drop); }
   .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px); } .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px); }
-  .menu-btn, .logo-word { transition: color .3s, fill .3s; }
-  nav.open .menu-btn { color: #fff; } nav.open .logo-word { fill: #fff; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
+  .menu-btn { transition: color .3s, top .35s var(--ease-out); }
+  nav.open .menu-btn { color: #fff; } nav.topnav.open .home .logo-word { fill: #fff; visibility: visible; opacity: 1; transform: none; transition: opacity .4s .55s, transform .6s var(--ease-out) .55s; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
 
   /* the sheets, added by site.js: yellow, light green, green, purple, then the blue the links sit on */
   .drop { position: fixed; inset: 0; z-index: 1; overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
-  .drop::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .5s; }
-  .drop i { position: absolute; inset: 0 0 10px; background: var(--s); transform: translateY(-102%); transition: transform .5s var(--drop); }
-  .drop i:last-child { bottom: 20px; }
-  nav.open .drop { visibility: visible; transition-delay: 0s; } nav.open .drop::before { opacity: .6; }
+  .drop i { position: absolute; inset: 0; background: var(--s); transform: translateY(-102%); transition: transform .5s var(--drop); }
+  nav.open .drop { visibility: visible; transition-delay: 0s; }
   nav.open .drop i { transform: none; transition: transform .75s var(--drop) var(--d); }
 
-  nav.topnav .links { position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + clamp(16px, 5vh, 56px)); width: auto; margin: 0; display: block; max-height: calc(100vh - 170px); max-height: calc(100svh - 170px); overflow: hidden auto; visibility: hidden; opacity: 0; transition: opacity .15s, visibility 0s .15s; }
+  nav.topnav .links { position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + clamp(16px, 5vh, 56px)); width: auto; margin: 0; display: block; max-height: calc(100vh - 170px); max-height: calc(100svh - 130px); overflow: hidden auto; scrollbar-width: none; visibility: hidden; opacity: 0; transition: opacity .15s, visibility 0s .15s; }
+  nav.topnav .links::-webkit-scrollbar { display: none; }
   nav.open .links { visibility: visible; opacity: 1; transition-delay: 0s; }
-  .set { display: grid; grid-template-columns: 34.5% minmax(0, 1fr); align-items: start; } .set + .set { margin-top: clamp(18px, 3.4vh, 36px); }
+  .set, .links .display { display: grid; grid-template-columns: 34.5% minmax(0, 1fr); align-items: start; } .set + .set { margin-top: clamp(18px, 3.4vh, 36px); }
   .set-l { display: grid; justify-items: start; } .links .more { display: block; }
   .set-h { display: block; margin: 0; color: #fff; font: 400 14px/26px var(--sans); }
-  nav.topnav .links a, nav.topnav .links a[href$="contact"], nav.topnav .links a[href$="contact"][aria-current="page"], nav.topnav .links .theme-toggle, :root[data-theme="dark"] nav.topnav .links .theme-toggle {
-    display: flex; align-items: center; gap: 10px; width: auto; height: auto; min-height: 26px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font: 400 17px/26px var(--sans); letter-spacing: -.01em; text-align: left; text-decoration: none; transform: none;
+  nav.topnav .links a, nav.topnav .links a[href$="contact"], nav.topnav .links a[href$="contact"][aria-current="page"], nav.topnav .links .mode {
+    position: relative; display: flex; align-items: center; gap: 10px; width: auto; cursor: pointer; height: auto; min-height: 26px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font: 400 17px/26px var(--sans); letter-spacing: -.01em; text-align: left; text-decoration: none; transform: none;
   }
   nav.topnav .links .main a, nav.topnav .links .main a[href$="contact"], nav.topnav .links .main a[href$="contact"][aria-current="page"] { font: 500 clamp(36px, min(11vw, 7.6vh), 68px)/1.14 var(--sans); letter-spacing: -.035em; margin-left: -.05em; }
   .set.main .set-h { padding-top: .5em; }
   nav.topnav .links .main a[aria-current="page"], nav.topnav .links .main a[href$="contact"][aria-current="page"] { color: #0B0B0C; } nav.topnav .links .more[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  nav.topnav .links a:hover, nav.topnav .links .main a[href$="contact"]:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-  .tt-label { display: block; order: -1; } nav.topnav .links .theme-toggle svg { inset: 0; color: #fff; }
-  nav.topnav .links .theme-toggle .tt-knob, :root[data-theme="dark"] nav.topnav .links .theme-toggle .tt-knob { position: relative; width: 20px; height: 20px; }
-  @media (pointer: coarse) { nav.topnav .links .set:not(.main) a, nav.topnav .links .theme-toggle, :root[data-theme="dark"] nav.topnav .links .theme-toggle { min-height: 30px; } }
+  nav.topnav .links a:is(:hover, [aria-current="page"], [href$="contact"]):not(.more[aria-current]) { text-decoration: none; }
+  /* pointing at a link: a line draws in from the left, thick while it moves and thin once it is there; leaving, it runs out to the right */
+  .links .up::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1), height .12s; }
+  .links .main .up::after { left: .05em; bottom: .05em; height: 4px; }
+  .links .set-h::after { content: none; }
+  @media (hover: hover) {
+    .links .up:hover::after { height: 1px; transform: none; transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1), height .2s .3s; }
+    .links .main .up:hover::after { height: 1.5px; }
+  }
+  .links .up:focus-visible::after { content: none; }
+  .tick { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; visibility: hidden; } [aria-pressed="true"] > .tick { visibility: visible; }
+  @media (pointer: coarse) { nav.topnav .links .set:not(.main) a, nav.topnav .links .mode { min-height: 30px; } }
 
   .links .up { opacity: 0; }
   nav.open .links .up { animation: menu-up .6s cubic-bezier(.2, .7, .2, 1) calc(.8s + var(--i) * .055s) both; }
   @keyframes menu-up { from { opacity: 0; transform: translateY(.9em); } to { opacity: 1; transform: none; } }
-  html.menu-open { overflow: hidden; background: #2E6F8E; }
+  html.menu-open { overflow: hidden; background: #2E6F8E; } html.menu-open body { padding-right: var(--bar-w, 0); }
+
+  /* ---------- The bar ----------
+     Once the top of a page has been scrolled away, scrolling back up brings the contour and the menu button down on a bar,
+     each on the line it stands on at the top of the page, with the section you are in and the page that comes next.
+     It is the same navigation, not a copy: at the top it simply settles back into the page. */
+  nav.topnav { --inset: 26px; transition: top .4s var(--ease-out); }
+  nav.topnav::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(-1 * var(--inset)); border-radius: 99px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  nav.topnav .logo-mark { transition: height .4s var(--ease-out); }
+  .where-am, .up-next { display: none; }
+  nav.topnav.bar { --lh: 38px; position: fixed; top: -96px; left: 50%; right: auto; width: min(900px, 100% - 2 * var(--gutter)); margin-left: calc(-1 * min(450px, 50% - var(--gutter))); height: 60px; flex-wrap: nowrap; gap: 0; }
+  nav.topnav.bar.show { top: 12px; } nav.topnav.bar::before { opacity: 1; } nav.topnav.bar.open::before { opacity: 0; transition: none; }
+  nav.topnav.bar .home { margin: 0; } nav.topnav.bar .menu-btn { top: calc(50% - 22px); }
+  .bar .where-am { position: relative; z-index: 1; display: flex; align-items: center; min-width: 0; margin: 0 16px 0 24px; } .bar .up-next { position: relative; z-index: 1; display: block; flex: none; margin: 0 58px 0 auto; }
+  .bar.open .where-am, .bar.open .up-next { visibility: hidden; }
+  .where-am button, .where-am > span, .up-next { padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/44px var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .where-am button { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; } .where-am button > span { overflow: hidden; text-overflow: ellipsis; }
+  .where-am button svg { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .25s var(--ease-out); } .where-am button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .where-am .short { display: none; }
+  .where-am ul { position: absolute; left: -18px; top: calc(100% + 14px); min-width: 250px; margin: 0; padding: 10px 0; list-style: none; border-radius: 18px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); } .where-am ul[hidden] { display: none; }
+  .where-am li a { display: block; padding: 0 18px; color: var(--ink); font: 400 16px/38px var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .where-am li a[aria-current] { font-weight: 600; } @media (hover: hover) { .where-am li a:hover { color: var(--accent); } .up-next:hover .ne { transform: translate(2px, -2px); } }
+  @media (max-width: 767px) {
+    nav.topnav { --inset: 10px; } nav.topnav.bar { height: 56px; } nav.topnav.bar.show { top: 8px; }
+    .bar .where-am { margin: 0 12px 0 14px; } .bar .up-next { margin-right: 50px; } .where-am ul { left: -10px; }
+    .where-am .short { display: inline; } .where-am .long:has(+ .short) { display: none; }
+  }
 }
-@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, .logo-word, .drop, .drop::before, .drop i, nav.open .drop i, nav.topnav .links { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
+:root { --bar: #ECECEF; } :root[data-theme="dark"] { --bar: #212124; } @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bar: #212124; } }
+@media screen { [data-bar] { scroll-margin-top: 84px; } }
+
+/* ---------- Between pages (assets/js/pass.js): the contour takes shape on the empty page, then goes to its corner ---------- */
+html.leaving body::after { content: ""; position: fixed; inset: 0; z-index: 999; background: var(--paper); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
+.pass { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+.pass svg { position: absolute; left: 50%; top: 46%; width: clamp(140px, 24vmin, 230px); height: auto; margin: calc(clamp(140px, 24vmin, 230px) * -.4535) 0 0 calc(clamp(140px, 24vmin, 230px) * -.5); overflow: visible; transform-origin: 0 0; will-change: transform; }
+html.arriving .topnav .logo-mark { visibility: hidden; }
+html.arriving:not(.to-home) :is(main, footer, .menu-btn), html.arriving:not(.to-home) .masthead > :not(.topnav) { opacity: 0; }
+html.landing:not(.to-home) :is(main, footer, .menu-btn), html.landing:not(.to-home) .masthead > :not(.topnav) { opacity: 1; animation: rise .6s cubic-bezier(.2, .7, .2, 1) .3s both; }
+html.landing:not(.to-home) .menu-btn { animation-name: clear; }
+@keyframes rise { from { opacity: 0; translate: 0 13vh; } }
+/* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line */
+html.leaving.going-home body::after { background: #2E6F8E; }
+html.to-home, html.to-home body { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
+html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) both; }
+html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) both; }
+html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) calc(.46s + var(--l, 0) * .08s) both; } html.to-home .land h1 span:nth-child(2) { --l: 1; } html.to-home .land h1 span:nth-child(3) { --l: 2; } html.to-home .land .intro { --l: 3; } html.to-home .land .why + .intro { --l: 4; }
+@keyframes drop-in { from { clip-path: inset(0 0 100% 0 round 0 0 60px 60px); } 90% { clip-path: inset(0 0 calc(100% - 99vh) 0 round 0 0 44px 44px); } to { clip-path: inset(0 0 calc(100% - 100vh) 0 round 0 0 0 0); } }
+@keyframes sink { from { transform: translateY(-34vh); } } @keyframes rise-in { from { opacity: 0; transform: translateY(.7em); } }
+@media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop, .drop i, nav.open .drop i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
@@ -258,10 +301,9 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
    Screen only: the printed CV keeps its own two-column layout. */
 @media screen {
   :root { --near: 20px; --sec: 88px; }
-  .section, .section.nohead, .section.refs, #method { grid-template-columns: minmax(0, 1fr); gap: var(--near); padding: 0; margin: var(--sec) 0 0; }
+  .section, .section.nohead, .section.refs { grid-template-columns: minmax(0, 1fr); gap: var(--near); padding: 0; margin: var(--sec) 0 0; }
   .masthead { padding-bottom: 0; }
   footer.wrap { margin-top: 34px; }                                   /* with the footer's own padding: the same clear space as between sections */
-  #method { gap: 24px; }                                              /* icons carry no leading of their own, so they sit a touch lower than text would */
   .outputs li:last-child { padding-bottom: 0; }
   .outputs li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }   /* the year sits above its paper, like the dates on About */
   .ethos .eth + .eth-body { margin-top: 9px; }
@@ -277,23 +319,23 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
 }
 @media screen and (max-width: 639px) { :root { --near: 16px; --sec: 64px; }  footer.wrap { margin-top: 10px; } }
 
-/* ---------- Ruled sections: the places to go on the home page, and everything on Contact ----------
+/* ---------- Ruled sections: Explore on the home page, and every section of Research, About and Contact ----------
    A line across the screen, then a large heading and its entries. An entry is a thin rule, a name and, where there is one, a
    line of text. Where entries have a drawing, it stands in a column of its own on the left. Distances run from capital height
    to baseline: 14px under a rule, 28px between name and text, 47px before the next rule. */
 .ruled { position: relative; padding: 36px 0 0; } .ruled.drawn { padding-left: calc(100% / 6); }
 .ruled::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; height: 1px; margin-left: -50vw; background: var(--ink); }
 .ruled > h2 { margin: 0 0 46px -.04em; color: var(--ink); font-size: var(--big, 40px); line-height: 1; font-weight: 600; letter-spacing: -.035em; }
-.ruled > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
-.ruled li { position: relative; border-top: 1px solid var(--ink); padding: 9px 0 42px; }
+.ruled > :where(ul, ol:not(.ref-list)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.ruled > :where(ul, ol:not(.ref-list)) > li { position: relative; border-top: 1px solid var(--ink); padding: 9px 0 42px; }
 .ruled h3, .ruled .nm { display: block; margin: 0; color: var(--ink); font-size: 19px; line-height: 23px; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
-.ruled a { text-decoration: none; } .ruled h3 a { color: var(--ink); } .ruled li p a { font-weight: 500; white-space: nowrap; }
+:where(.ruled > ul, .ruled > ol:not(.ref-list)) a, .ruled .meta a, .ruled .cred { text-decoration: none; } .ruled h3 a { color: var(--ink); } .ruled > :where(ul, ol:not(.ref-list)) > li p a, .ruled .meta a, .ruled .cred { font-weight: 500; white-space: nowrap; }
 .ne { width: .56em; height: .56em; margin-left: .3em; vertical-align: .08em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.75; transition: transform var(--dur-1) var(--ease-out); }      /* the sign of a link: an arrow at 45 degrees, half past one on a clock */
-.ruled li p .ne { stroke-width: 1.6; margin-left: .22em; }
+.ruled p .ne, .ruled .meta .ne, .ruled .cred .ne { stroke-width: 1.6; margin-left: .22em; }
 @media (prefers-reduced-motion: no-preference) { .ruled a:hover .ne { transform: translate(2px, -2px); } }
 .ruled .way { display: block; width: fit-content; max-width: 100%; text-decoration: none; pointer-events: none; }      /* only the words are the link, never the space beside or between them */
 .ruled .way > span { width: fit-content; max-width: 100%; pointer-events: auto; cursor: pointer; }
-.ruled li p, .ruled .way .val { display: block; margin: 19px 0 0; color: var(--ink); font-size: 16.4px; line-height: 21.4px; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.ruled > :where(ul, ol:not(.ref-list)) > li > p, .ruled .way .val { display: block; margin: 19px 0 0; color: var(--ink); font-size: 16.4px; line-height: 21.4px; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
 @media (pointer: coarse) { .ruled h3 a { padding: 8px 0; } .ruled .way > span { padding: 8px 0; margin: -8px 0; } .ruled .way > .val { margin-top: 3px; } }      /* a little taller for a finger, never wider than the word */
 .ruled.drawn > ul { column-gap: 72px; }
 .ruled .whole { grid-column: 1 / -1; }
@@ -301,10 +343,41 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
 .ruled .fig svg { display: block; width: 44px; height: 44px; overflow: visible; }
 .ruled .fig.small svg { width: 28px; height: 28px; } .ruled .fig.small svg * { stroke-width: 1.286; }      /* 24 units, shown at 28px: the same line as the rest */
 @media (max-width: 599px) {
-  .ruled { padding-top: 20px; } .ruled.drawn { padding-left: 15.6vw; } .ruled > ul { grid-template-columns: minmax(0, 1fr); }
+  .ruled { padding-top: 20px; } .ruled.drawn { padding-left: 15.6vw; } .ruled > :where(ul, ol:not(.ref-list)) { grid-template-columns: minmax(0, 1fr); }
   .ruled .fig { left: -15.6vw; }
 }
 @media (forced-colors: active) { .ruled::before { background: CanvasText; } }
+
+/* On a page of its own */
+.wrap > .ruled { --big: clamp(28px, 6.8vw, 40px); margin-top: 44px; } .wrap > .ruled + .ruled { margin-top: 20px; }
+/* Running text and figures */
+.ruled.words { padding-bottom: 44px; } .ruled.words > h2:not(.visually-hidden) { margin-bottom: 26px; }
+.ruled .photo { margin-top: 40px; }
+.ruled.refs { padding-top: 32px; }
+/* Three to a row. Entries in a row share their lines, so names, dates and text start level */
+.ruled > .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@supports (grid-template-rows: subgrid) { .ruled > .posts > li, .ruled > .marks > li, .ruled > .courses > li { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: start; } .ruled > .marks > li, .ruled > .courses > li { grid-row: span 3; } }
+/* An entry with a drawing: the drawing on the left, the words beside it */
+.ruled > .icons > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 20px; padding-top: 14px; } .ruled .icons h3 { padding-top: 9px; } .ruled > .icons > li > p { margin-top: 10px; }
+.ruled .icons .fig { position: static; grid-row: 1 / span 2; width: 48px; height: 44px; margin: 0; align-self: start; color: var(--ink); } .ruled .icons .fig svg { width: 48px; height: 41px; }
+/* Posts and degrees: whose it is, what it was, when, then the detail */
+.posts .org, .marks .mk { order: -1; display: flex; align-items: center; height: 72px; margin: 0 0 6px !important; } .marks .mk { margin-bottom: 10px !important; }
+.ruled .posts .date { order: 1; margin-top: 6px; color: var(--ink-2); font-size: 15px; line-height: 21px; font-variant-numeric: tabular-nums; }
+.posts > li > :is(.where, .grade, .honour, .detail) { order: 2; } .ruled > .posts > li > :is(.grade, .honour) { margin-top: 0; font-weight: 400; } .ruled > .posts > li > .grade { color: var(--ink-2); }
+.posts .detail { margin: 16px 0 0; padding: 0; list-style: none; font-size: 16.4px; line-height: 21.4px; letter-spacing: -.01em; } .posts .detail li { position: relative; padding-left: 16px; text-wrap: pretty; } .posts .detail li + li { margin-top: 8px; } .posts .detail li::before { content: "–"; position: absolute; left: 0; color: var(--ink-2); }
+@media (min-width: 760px) { .ruled > .posts > .whole { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; grid-row: auto; column-gap: 28px; } .posts > .whole > * { grid-column: 1; } .posts > .whole > .detail { grid-column: 2 / -1; grid-row: 1 / span 3; margin-top: 0; } }
+/* Software */
+.ruled > .tools > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; align-items: center; justify-items: start; padding: 18px 0 26px; } .tools > li > :first-child { justify-self: center; margin: 0 !important; } .ruled .tools .nm { font-size: 17px; line-height: 21px; }
+/* Courses */
+.ruled > .courses > li { padding-bottom: 34px; } .ruled > .courses > li > .where { margin-top: 12px; } .ruled .cred { justify-self: start; margin-top: 8px; color: var(--accent); font-size: 16.4px; line-height: 21.4px; letter-spacing: -.01em; }
+/* Papers */
+.ruled > .pubs { grid-template-columns: minmax(0, 1fr); } .ruled > .pubs > li { padding: 11px 0 40px; row-gap: 14px; }
+@media screen { .ruled .pubs h3 { font: 700 21px/28px var(--serif); letter-spacing: 0; } .ruled .pubs .date { font-size: 15px; } .ruled .pubs .authors { margin-top: 12px; } .ruled .pubs .venue { margin-top: 4px; } .ruled .pubs .meta { margin-top: 12px; } }
+@media screen and (min-width: 880px) { .ruled .pubs h3 { font-size: 23px; line-height: 31px; } }
+@media (max-width: 759px) { .ruled > .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ruled > .three:not(.tools) { grid-template-columns: minmax(0, 1fr); } .ruled > .tools { column-gap: 20px; } .ruled > .tools > li { column-gap: 12px; } .ruled .tools .nm { font-size: 15.5px; } .ruled.words { padding-bottom: 32px; } }
+/* Where a diagram begins and ends */
+.eth-svg .term rect { fill: var(--ink); stroke: none; } .eth-svg .term text { fill: var(--paper); font: 600 12.5px var(--sans); }
 
 /* ---------- One page width, and everything fills it ----------
    900px of content, centred. No block sets a narrower width of its own, so nothing leaves a gap on the right.
@@ -327,7 +400,6 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
   .itiles { grid-template-columns: repeat(6, 44px); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }   /* six steps in two rows of three: no title wraps, and the text has room */
   .step p { font-size: 15px; line-height: 23px; }
-  #education .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 }
 @media screen and (min-width: 1000px) {
   .about-body p, .gap-lede, .eth-body, .prose p, .prose li { font-size: 19px; line-height: 31px; }
@@ -363,7 +435,7 @@ nav.topnav .home .logo-word { width: auto; height: calc(var(--lh) * 0.6116); dis
 /* ---------- On paper: every page prints as it looks in light mode, without the menu (site.js switches the theme) ---------- */
 @media print {
   @page { size: A4; margin: 14mm; }
-  .topnav, .skip, .theme-toggle, .eth-hint, body > footer { display: none !important; }
+  .topnav, .skip, .eth-hint, body > footer { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   h1, h2, h3 { break-after: avoid; }
   figure, .eth-scroll, .timeline > li, .certs > li, .outputs li, .org-grid, .icon-grid, .step { break-inside: avoid; }

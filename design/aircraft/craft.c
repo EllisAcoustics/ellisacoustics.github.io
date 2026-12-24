@@ -50,7 +50,7 @@ static int paint(int m,v3 p){                                     // windows and
     float belt=-.1f+.16f*(1-sst(-.2f,2.2f,p.x)), top=p.x>.82f?mixf(.62f,1.2f,sst(.82f,1.5f,p.x)):mixf(.5f,.62f,sst(-1.f,.8f,p.x));
     if(p.x>-1.05f&&p.x<2.9f&&p.z>belt&&p.z<top&&p.z<.93f){int pillar=fabsf(p.x-.82f)<.05f||fabsf(p.x+.12f)<.045f||(p.x>1.f&&ay<.05f);float round=(p.x<-.8f)?hypotf(p.x+.8f,(p.z-.33f)*.9f):0;if(!pillar&&round<.26f)return GLASS;return m;}
     if(ay>4.75f&&ay<5.3f&&p.z>1.0f&&p.x<.62f&&p.x>-.62f)return ACC;}
-  if(WHICH&&m==BOX){if(p.z>-.92f&&p.z<-.76f)return MARK;}
+  if(WHICH&&m==BOX&&p.y<-.5f){float u=fabsf(p.x),v=fabsf(p.z+.78f);if((u<.115f&&v<.33f)||(u<.33f&&v<.115f))return MARK;}      // a plus on the side that faces the viewer
   return m;}
 int main(int c,char**a){WHICH=!strcmp(a[1],"drone");int W=atoi(a[2]),H=atoi(a[3]);float S=atof(a[4]),cx=atof(a[5]),cy=atof(a[6]),head=atof(a[7])*M_PI/180,yaw=atof(a[8])*M_PI/180,sp=atof(a[9]),bank=atof(a[10])*M_PI/180;float cp=sqrtf(1-sp*sp);
   v3 R=V(cosf(yaw),sinf(yaw),0),D=V(-sinf(yaw)*sp,cosf(yaw)*sp,-cp),N=V(-sinf(yaw)*cp,cosf(yaw)*cp,sp);v3 L=V(-.52f,.36f,.78f);L=mul(L,1/len(L));

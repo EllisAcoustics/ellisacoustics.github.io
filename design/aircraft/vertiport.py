@@ -33,7 +33,7 @@ def proj(yaw, sp):
     return lambda x, y, z=0: (x * c + y * s, -x * s * sp + y * c * sp - z * cp)
 
 
-PART = {1: 'h', 2: 'g', 3: 'a', 4: 'k', 5: 'b', 6: 'w'}          # hull, glass, accent, dark parts, the case, its stripe
+PART = {1: 'h', 2: 'g', 3: 'a', 4: 'k', 5: 'b', 6: 'w'}          # hull, glass, accent, dark parts, the case, its plus
 # each propeller: forward, to the right, up, and its radius
 HUBS = {'taxi': [(.93, y, z, r) for y, z, r in ((3.05, 1.78, 1.36), (-3.05, 1.78, 1.36), (5.9, 1.86, 1.36), (-5.9, 1.86, 1.36))] + [(-3.98, 1.95, 2.54, 1.12), (-3.98, -1.95, 2.54, 1.12)],
         'drone': [(x, y, .64, 1.3) for x in (1.75, -1.75) for y in (1.53, -1.53)]}
@@ -89,10 +89,10 @@ YAW, SP = 30, .44                       # the camera: turned 30 degrees, looking
 P = proj(YAW, SP); c, s = math.cos(math.radians(YAW)), math.sin(math.radians(YAW)); CP = math.sqrt(1 - SP * SP)
 GROUND = '%.4f %.4f %.4f %.4f' % (c, -s * SP, s, c * SP)          # lays a flat drawing on the ground
 CRAFT = {                               # where each aircraft lands, which way it points, and its height in the air and on its wheels
-    'taxi':  dict(at=(0, 0), heading=165, air=5.0, down=1.61, S=170, size=(17, 12), pad=7.5, mark=55),
+    'taxi':  dict(at=(0, 0), heading=165, air=5.0, down=1.61, S=170, size=(17, 12), pad=7.5, mark=57),
     'drone': dict(at=(7.15, 9.35), heading=188, air=4.4, down=1.305, S=260, size=(9, 7), pad=3.05, mark=55),
 }
-                                        # mark: the angle of the cross and H, the same on both pads
+                                        # mark: the angle of the cross and H; the larger pad's is turned 2 degrees more, which looks level with the other
 FILES = {'taxi': 'air-taxi.svg', 'drone': 'delivery-drone.svg'}
 
 def spin(kind, x, y):

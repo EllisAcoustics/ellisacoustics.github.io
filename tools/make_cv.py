@@ -72,7 +72,7 @@ def differences(cv):
     software = about[about.index('id="software"'):]
     for name in re.findall(r'<li[^>]*>\s*<(?:img|svg)[^>]*?(?:alt|aria-label)="([^"]+)"', software[:software.index('</section>')]):
         need('Software', html.unescape(name))
-    for doi in re.findall(r'doi:(10\.[^<\s]+)</a>', research[research.index('id="publications"'):research.index('id="references"')]):
+    for doi in re.findall(r'doi:(10\.[^<\s]+)<', research[research.index('id="publications"'):research.index('id="references"')]):
         need('Paper', doi)
     for detail in re.findall(r'href="(?:mailto:|https://orcid\.org/)([^"]+)"', contact) + re.findall(r'>(\+44[^<]+)<', contact):
         need('Contact', words(detail))
