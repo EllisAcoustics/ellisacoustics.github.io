@@ -98,6 +98,10 @@ img.colour { filter: none !important; }
 img.on-dark { display: none !important; }
 :root[data-theme="dark"] img.on-light { display: none !important; }
 :root[data-theme="dark"] img.on-dark { display: block !important; }
+@media (prefers-color-scheme: dark) {      /* the same without JavaScript */
+  :root:not([data-theme]) img.on-light { display: none !important; } :root:not([data-theme]) img.on-dark { display: block !important; }
+  :root:not([data-theme]) img.colour.dark-ink { filter: invert(1) hue-rotate(180deg) !important; } :root:not([data-theme]) img.colour.dark-bright { filter: brightness(2.1) saturate(0.9) !important; }
+}
 .timeline .where.org img.on-dark { display: none; }
 :root[data-theme="dark"] .timeline .where.org img.on-light { display: none; }
 :root[data-theme="dark"] .timeline .where.org img.on-dark { display: block; }

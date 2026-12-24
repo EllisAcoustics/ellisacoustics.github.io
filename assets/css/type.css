@@ -45,7 +45,8 @@
 :root:root :is(.ruled > :is(ul, ol):not(.ref-list) > li > p, .ruled .way .val, .posts .detail, .posts .detail li, .eth-note p) { font: 400 var(--t-detail) var(--sans); letter-spacing: -.01em; color: var(--ink-2); }
 :root:root .ruled .pubs .authors { font: 400 var(--t-detail) var(--serif); color: var(--ink-2); } :root:root .ruled .pubs .authors strong { font-weight: 700; color: var(--ink); }
 
-:root:root :is(.date, .ruled .posts .date, .ruled .pubs .date, figcaption, figcaption span, .updated, .foot, .foot-row span, .foot-links a, .ref-list li, .ref-list .ref-n, .pk h3 span, .eth-note .refs li, .eth-note .refs li span, .eth-hint) { font: 400 var(--t-small) var(--sans); letter-spacing: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+:root:root :is(.date, .ruled .posts .date, .ruled .pubs .date, figcaption, figcaption span, .updated, .foot, .foot-row span, .foot-links a, .ref-list li, .ref-list .ref-n, .pk h3 span, .eth-note .refs li, .eth-note .refs li span, .eth-hint) { font: 400 var(--t-small) var(--sans); letter-spacing: 0; color: var(--ink-2); font-variant-numeric: normal; }
+:root:root :is(.date, .ruled .posts .date, .ruled .pubs .date, .ref-list .ref-n) { font-variant-numeric: tabular-nums; }      /* only figures that line up in columns: in Inter it widens the hyphen too */
 :root:root .ref-list li i { font-style: italic; }
 :root:root .ruled .pubs .venue { font: 400 var(--t-small) var(--serif); color: var(--ink-2); }
 :root:root .prose code { font-size: .88em; line-height: inherit; }

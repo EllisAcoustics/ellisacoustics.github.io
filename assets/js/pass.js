@@ -36,9 +36,11 @@
   const name = (path) => HOMES.test(path) ? 'index' : (path.match(/(\w+)(\.html)?\/?$/) || [])[1], PAGE = name(location.pathname);
   const COLOURS = ['#3C3776', '#2E6F8E', '#22A884', '#8FD14A', '#FDE725'];      // the contour's layers, from the outside in
   const GROUND = { research: 0, index: 1, about: 2, listen: 3, contact: 4, press: 0, privacy: 2, accessibility: 3, credits: 4 };
-  const bars = [...document.querySelectorAll('meta[name="theme-color"]')];      // a phone's browser bar takes the colour too
-  const tint = (page) => { const c = COLOURS[GROUND[page] ?? 1]; root.style.setProperty('--ground', c); bars.forEach((m) => { m.content = c; }); };
-  const untint = () => bars.forEach((m) => { m.content = root.dataset.theme === 'dark' ? '#0B0B0C' : '#FFFFFF'; });
+  // A phone's browser bar takes the colour of whatever fills the window: this colour, the menu's blue, or the page
+  const bars = [...document.querySelectorAll('meta[name="theme-color"]')]; let ground = null;
+  const paint = window.__paint = () => { const c = ground || (root.classList.contains('menu-open') ? '#2E6F8E' : root.dataset.theme === 'dark' ? '#0B0B0C' : '#FFFFFF'); bars.forEach((m) => { m.content = c; }); };
+  const tint = (page) => { ground = COLOURS[GROUND[page] ?? 1]; root.style.setProperty('--ground', ground); paint(); };
+  const untint = () => { ground = null; paint(); };
 
   /* ---------- Fetching: the browser keeps what it is given for ten minutes, so a page fetched here opens at once ---------- */
   const had = new Map();      // address: { at, page: a promise that is kept once all of it is here }
@@ -51,22 +53,26 @@
 
   /* ---------- Leaving: the next page's colour covers this one, but only once the next page is here. If it is slow to come,
      this page stays in view and the browser shows that it is loading, instead of a blank colour ---------- */
+  let trip = null;      // the page being gone to
+  const stay = () => { if (!trip) return; trip.timers.forEach(clearTimeout); trip = null; if (root.classList.contains('leaving')) { root.classList.remove('leaving'); untint(); } };
   addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
     if (a.origin !== location.origin || a.target || a.download || a.hash || a.dataset.section || a.pathname === location.pathname || /\.\w+$/.test(a.pathname)) return;
-    e.preventDefault(); let gone = false;
+    e.preventDefault(); if (trip && trip.href === a.href) return;      // pressed twice: already on its way
+    stay(); const t = trip = { href: a.href, timers: [] }, later = (f, ms) => t.timers.push(setTimeout(f, ms));      // changed their mind: only the last link pressed counts
     const go = (here) => {
-      if (gone) return; gone = true;
-      if (!here) { const f = had.get(a.href); if (f && !f.done) f.stop.abort(); location.href = a.href; return; }
-      root.style.setProperty('--y', scrollY + 'px'); root.style.setProperty('--tall', innerHeight + 'px');
+      if (trip !== t || t.gone) return; t.gone = true;
+      if (!here) { const f = had.get(t.href); if (f && !f.done) f.stop.abort(); trip = null; location.href = t.href; return; }
       tint(name(a.pathname)); root.classList.add('leaving');
-      setTimeout(() => { location.href = a.href; }, 170);
-      setTimeout(() => { root.classList.remove('leaving'); untint(); }, 5000);      // offline: the page comes back
+      later(() => { location.href = t.href; }, 170);
+      later(stay, 2700);      // it never came after all: this page comes back
     };
-    window.__fetch(a.href).then(go); setTimeout(() => go(false), 160);
+    window.__fetch(t.href).then(go); later(() => go(false), 160);
   });
-  addEventListener('pageshow', (e) => { if (e.persisted) { root.classList.remove('leaving', 'arriving', 'to-home', 'landing'); untint(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') stay(); });      // Escape stops the browser loading the next page, so this one comes back
+  // The browser may keep this page and show it again on the way back: it is put away as it should be found
+  addEventListener('pagehide', stay); addEventListener('pageshow', (e) => { if (e.persisted) stay(); });
 
   /* ---------- Arriving ---------- */
   let type = 'navigate';
@@ -76,15 +82,14 @@
 
   const box = document.createElement('div'); box.className = 'pass'; box.setAttribute('aria-hidden', 'true');
   // five layers, over the two drops that meet on Contact
-  box.innerHTML = `${HOME ? '' : '<i></i>'}<svg viewBox="0 0 95.77 86.87">${COLOURS.slice(1, 3).concat(COLOURS).map((c) => `<path fill="${c}"/>`).join('')}</svg>`;
-  box.style.height = innerHeight + 'px'; tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
-  const svg = box.lastChild, drops = [...svg.children], fills = drops.splice(2);
-  const MOVE = 560;      // milliseconds: how long it travels to its corner
-
+  box.innerHTML = `${HOME ? '' : '<i></i>'}<b></b><svg viewBox="0 0 95.77 86.87">${COLOURS.slice(1, 3).concat(COLOURS).map((c) => `<path fill="${c}"/>`).join('')}</svg>`;
+  tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
+  const svg = box.lastChild, spot = svg.previousSibling, drops = [...svg.children], fills = drops.splice(2);
   const out = (x) => 1 - Math.pow(1 - x, 3), clamp = (x) => Math.max(0, Math.min(1, x)), part = (t, from, long) => clamp((t - from) / long);
   const spring = (x) => out(x) * (1 + .22 * Math.sin(Math.PI * x) * (1 - x));
   const set = (p, o) => { for (const k in o) p.setAttribute(k, o[k]); };
-  const unit = svg.getBoundingClientRect().width / 95.77, far = Math.min(125, innerWidth / 2 / unit - 26), high = innerHeight * .46 / unit + 44;      // where the drops start: inside the window, and above it
+  let far, high;      // where the drops start: inside the window, and above it
+  const size = () => { const unit = spot.getBoundingClientRect().width / 95.77; far = Math.min(125, innerWidth / 2 / unit - 26); high = innerHeight * .46 / unit + 44; }; size();
   // Something soft, let go: it swings about its resting shape, less each time. t since it was let go, how long a swing takes, how fast it dies away
   const swing = (t, long, fade) => t < 0 ? 1 : Math.exp(-t / fade) * Math.cos(2 * Math.PI * t / long), kick = (t, long, fade) => t < 0 ? 0 : Math.exp(-t / fade) * Math.sin(2 * Math.PI * t / long);
   const smooth = (x) => x * x * (3 - 2 * x), MEAN = R.map((r) => r.reduce((a, b) => a + b) / N), round = (i, k, m) => MEAN[i] + (R[i][k] - MEAN[i]) * m;      // from a ball (m 0) to the contour (m 1)
@@ -132,19 +137,31 @@
   const [GO, FORM, look] = LOOKS[PAGE] || LOOKS.drum;
   const draw = (t) => { for (let i = 0; i < 5; i++) look(Math.min(t, FORM), i); };
 
-  let start = 0, sent = false, over = false;
+  let start = 0, formed = false, sent = false, over = false, was = '';
   const kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide'], opts = { passive: true, capture: true };
-  const end = () => {
+  // A tap that goes straight to the page must not also press whatever was still hidden under the finger
+  const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
+  const hidden = (e) => { const y = (e.touches ? e.touches[0] : e).clientY; return HOME ? !e.target.closest('.sheet') : box.firstChild.getBoundingClientRect().bottom > y; };
+  const end = (e) => {
     if (over) return; over = true;
+    if (e && /touchstart|pointerdown/.test(e.type) && hidden(e)) { addEventListener('click', swallow, { capture: true, once: true }); setTimeout(() => removeEventListener('click', swallow, true), 700); }
     box.remove(); untint(); root.classList.remove('arriving', 'landing', 'to-home');
-    kinds.forEach((k) => removeEventListener(k, end, opts));
+    kinds.forEach((k) => removeEventListener(k, end, opts)); removeEventListener('scroll', scrolled); removeEventListener('resize', size);
+  };
+  const scrolled = () => { if (scrollY > 2) end(); };      // by dragging the scroll bar
+  // It is laid out in its corner, on the page's own logo, and drawn from the middle (.pass b): however the window or the page
+  // changes on the way, it lands exactly there
+  const place = () => {
+    const mark = document.querySelector('.topnav .logo-mark'); if (!mark) return false;
+    const on = box.getBoundingClientRect(), from = spot.getBoundingClientRect(), to = mark.getBoundingClientRect(), now = [to.left - on.left, to.top - on.top, to.width, from.left - to.left, from.top - to.top, from.width / to.width];
+    if (now.join() !== was) {
+      was = now.join(); const [x, y, w, dx, dy, s] = now;
+      Object.assign(svg.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); svg.style.setProperty('--from', `translate(${dx}px, ${dy}px) scale(${s})`);
+    }
+    return true;
   };
   const send = () => {
-    const mark = document.querySelector('.topnav .logo-mark');
-    if (!mark) return false;      // the page is still on its way: the contour waits
-    const from = svg.getBoundingClientRect(), to = mark.getBoundingClientRect();
-    svg.style.transition = `transform ${MOVE}ms cubic-bezier(.66, 0, .2, 1)`;
-    svg.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
+    if (!place()) { if (document.readyState !== 'loading') end(); return false; }      // the page is still on its way: the contour waits
     root.classList.add('landing'); setTimeout(untint, HOME ? 700 : 420);
     setTimeout(end, HOME ? 1420 : 920);
     return true;
@@ -153,10 +170,10 @@
     if (over) return;
     if (!start) start = now;
     const t = now - start;
-    draw(t);
-    if (!sent && t >= GO) sent = send();
-    if (!sent || t < FORM) requestAnimationFrame(frame);
+    if (!formed) { draw(t); formed = t >= FORM; }
+    if (sent) place(); else if (t >= GO) sent = send();
+    requestAnimationFrame(frame);
   };
   draw(0); requestAnimationFrame(frame);
-  kinds.forEach((k) => addEventListener(k, end, opts));
+  kinds.forEach((k) => addEventListener(k, end, opts)); addEventListener('scroll', scrolled); addEventListener('resize', size);
 })();

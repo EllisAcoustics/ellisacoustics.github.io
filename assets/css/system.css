@@ -227,7 +227,7 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   nav.open .menu-btn { color: #fff; } nav.topnav.open .home .logo-word { fill: #fff; visibility: visible; opacity: 1; transform: none; transition: opacity .4s .55s, transform .6s var(--ease-out) .55s; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
 
   /* the sheets, added by site.js: yellow, light green, green, purple, then the blue the links sit on */
-  .drop { position: absolute; z-index: 49; width: 100vw; overflow: hidden; pointer-events: none; }      /* placed over the window, and past its edges, by the script */
+  .drop { position: absolute; z-index: 49; width: 100vw; height: calc(100vh + 2 * var(--past)); height: calc(100dvh + 2 * var(--past)); overflow: hidden; pointer-events: none; }      /* placed over the window by the script */
   .drop { --drop: cubic-bezier(.6, 0, .15, 1); } .drop i { position: absolute; inset: 0; background: var(--s); transform: translateY(-102%); transition: transform .5s var(--drop); }
   .drop.open { pointer-events: auto; } .drop.open i { transform: none; transition: transform .75s var(--drop) var(--d); }
 
@@ -259,7 +259,8 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   .links .up { opacity: 0; }
   nav.open .links .up { animation: menu-up .6s cubic-bezier(.2, .7, .2, 1) calc(.8s + var(--i) * .055s) both; }
   @keyframes menu-up { from { opacity: 0; transform: translateY(.9em); } to { opacity: 1; transform: none; } }
-  html.menu-open { overflow: hidden; } html.menu-open body { padding-right: var(--bar-w, 0); }
+  html.menu-open { overflow: hidden; } html.menu-open body { padding-right: var(--bar-w, 0); }      /* --bar-w: the width of the scroll bar that has gone, so nothing moves sideways */
+  html.at-once :is(body, nav, nav *, .drop i) { transition: none !important; }
 
   /* ---------- The bar ----------
      Once the top of a page has been scrolled away, scrolling back up brings the contour and the menu button down on a bar,
@@ -269,7 +270,7 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   nav.topnav::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(-1 * var(--inset)); border-radius: 99px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); opacity: 0; pointer-events: none; transition: opacity .3s; }
   nav.topnav .logo-mark { transition: height .4s var(--ease-out); }
   .where-am, .up-next { display: none; }
-  nav.topnav.bar { --lh: 38px; position: fixed; top: -96px; left: 50%; right: auto; width: min(var(--across), 100% - 2 * var(--gutter)); margin-left: calc(-.5 * min(var(--across), 100% - 2 * var(--gutter))); height: 60px; flex-wrap: nowrap; justify-content: flex-start; gap: 0; }
+  nav.topnav.bar { --lh: 38px; --fit: min(var(--across), 100% - var(--bar-w, 0px) - 2 * var(--gutter)); position: fixed; top: -96px; left: calc(50% - var(--bar-w, 0px) / 2); right: auto; width: var(--fit); margin-left: calc(-.5 * var(--fit)); height: 60px; flex-wrap: nowrap; justify-content: flex-start; gap: 0; }
   nav.topnav.bar.show { top: 12px; } nav.topnav.bar::before { opacity: 1; } nav.topnav.bar.open::before { opacity: 0; transition: none; }
   nav.topnav.bar .home { margin: 0; } nav.topnav.bar .menu-btn { top: calc(50% - 22px); }
   .bar .where-am { position: relative; z-index: 1; display: flex; align-items: center; min-width: 0; margin: 0 16px 0 24px; } .bar .up-next { position: relative; z-index: 1; display: block; flex: none; margin: 0 58px 0 auto; }
@@ -279,7 +280,7 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   .where-am button { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; } .where-am button > span { overflow: hidden; text-overflow: ellipsis; }
   .where-am button svg { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .25s var(--ease-out); } .where-am button[aria-expanded="true"] svg { transform: rotate(180deg); }
   .where-am .short { display: none; }
-  .where-am ul { position: absolute; left: -18px; top: calc(100% + 14px); min-width: 250px; margin: 0; padding: 10px 0; list-style: none; border-radius: 18px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); } .where-am ul[hidden] { display: none; }
+  .where-am ul { position: absolute; left: -18px; top: calc(100% + 14px); min-width: 250px; max-height: calc(100svh - 96px); overflow: hidden auto; overscroll-behavior: contain; margin: 0; padding: 10px 0; list-style: none; border-radius: 18px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); } .where-am ul[hidden] { display: none; }
   .where-am li a { display: block; padding: 0 18px; color: var(--ink); font: 400 16px/38px var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
   .where-am li a[aria-current] { font-weight: 600; } @media (hover: hover) { .where-am li a:hover { color: var(--accent); } .up-next:hover .ne { transform: translate(2px, -2px); } }
   @media (max-width: 767px) {
@@ -292,10 +293,13 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
 @media screen { [data-bar] { scroll-margin-top: 84px; } }
 
 /* ---------- Between pages (assets/js/pass.js): the contour takes shape on one of its own colours (--ground), then goes to its corner ---------- */
-html.leaving body::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--y, 0px) - var(--past)); height: calc(var(--tall, 100vh) + 2 * var(--past)); z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
-.pass { position: absolute; left: 0; right: 0; top: 0; height: 100vh; z-index: 1000; pointer-events: none; }
-.pass svg { position: absolute; left: 50%; top: 46%; width: clamp(140px, 24vmin, 230px); height: auto; margin: calc(clamp(140px, 24vmin, 230px) * -.4535) 0 0 calc(clamp(140px, 24vmin, 230px) * -.5); overflow: visible; transform-origin: 0 0; will-change: transform; }
-html.arriving .topnav .logo-mark { visibility: hidden; }
+html.leaving body::after { content: ""; position: absolute; inset: calc(-1 * var(--past)) 0; z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; }      /* over the whole page, not just the part in view: it may still be scrolling, or change size */
+ @keyframes clear { from { opacity: 0; } }
+.pass { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 1000; pointer-events: none; }
+.pass :is(svg, b) { --w: clamp(140px, 24vmin, 230px); position: absolute; left: calc(50% - var(--w) * .5); top: calc(46% - var(--w) * .4535); width: var(--w); height: auto; overflow: visible; }      /* b marks the middle, for the script */
+.pass svg { transform-origin: 0 0; will-change: transform; } html.landing .pass svg { animation: fly .56s cubic-bezier(.66, 0, .2, 1) both; } @keyframes fly { from { transform: var(--from); } }
+html.arriving .topnav .logo-mark { visibility: hidden; transition: none; }
+@media (hover: hover) { html.arriving body { overflow: clip; } }      /* the page rises into place from below its own end: that must not bring out a scroll bar for a moment */
 /* the colour lifts off like a sheet, and the page moves up behind it */
 .pass i { position: absolute; inset: 0 0 calc(-1 * var(--past)); background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
 @keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
@@ -478,7 +482,7 @@ html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s c
 /* ---------- On paper: every page prints as it looks in light mode, without the menu (site.js switches the theme) ---------- */
 @media print {
   @page { size: A4; margin: 14mm; }
-  .topnav, .skip, .eth-hint, body > footer { display: none !important; }
+  .topnav, .drop, .pass, .skip, .eth-hint, body > footer { display: none !important; } html.leaving body::after { content: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   h1, h2, h3 { break-after: avoid; }
   figure, .eth-scroll, .timeline > li, .certs > li, .outputs li, .org-grid, .icon-grid, .step { break-inside: avoid; }

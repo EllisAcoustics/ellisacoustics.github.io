@@ -10,8 +10,7 @@
 
   // The browser bar follows the theme, including the visitor's own choice from the switch
   const syncChrome = () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', root.classList.contains('menu-open') ? '#2E6F8E' : dark ? '#0B0B0C' : '#FFFFFF'));
+    if (window.__paint) window.__paint();      // the browser bar: assets/js/pass.js knows what fills the window
     const mode = window.__theme ? window.__theme() : 'system';
     modes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
     // SVG <animate> colour sequences cannot read CSS variables, so they take the theme's viridis steps here
@@ -21,9 +20,12 @@
   modes.forEach((b) => b.addEventListener('click', () => { if (window.__setTheme) window.__setTheme(b.dataset.mode); syncChrome(); }));
   new MutationObserver(syncChrome).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   // Paper is white: a page printed from dark mode prints in light mode
-  let shown;
-  addEventListener('beforeprint', () => { shown = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light'); syncChrome(); });
-  addEventListener('afterprint', () => { if (shown) root.setAttribute('data-theme', shown); });
+  let shown = null;
+  addEventListener('beforeprint', () => { if (shown) return; shown = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light'); syncChrome(); });
+  addEventListener('afterprint', () => { if (shown) root.setAttribute('data-theme', shown); shown = null; });
+  // Light or dark, chosen on another page or in another tab: this one follows
+  const follow = () => { let t = null; try { t = localStorage.getItem('theme'); } catch (e) {} if (window.__setTheme && (t || 'system') !== window.__theme()) window.__setTheme(t); syncChrome(); };
+  addEventListener('storage', (e) => { if (e.key === 'theme' || e.key === null) follow(); }); addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
   syncChrome();
 
   // Menu: five sheets in the logo's colours drop over the page, then the links rise into place. It closes on Escape, with
@@ -37,26 +39,36 @@
     // The sheets lie over the window wherever the page is scrolled to, and go away once they have lifted
     let away; const past = () => parseFloat(getComputedStyle(root).getPropertyValue('--past')) || 0;
     const cover = () => {
-      clearTimeout(away); drop.hidden = false; drop.style.top = drop.style.left = '0px'; drop.style.height = innerHeight + 2 * past() + 'px';
+      clearTimeout(away); drop.hidden = false; drop.style.top = drop.style.left = '0px';
       const r = drop.getBoundingClientRect(); drop.style.top = -r.top - past() + 'px'; drop.style.left = -r.left + 'px';
+    };
+    // What the scroll bar takes from the page's width, to a fraction of a pixel (innerWidth and clientWidth are rounded, which
+    // shows when the page is zoomed). Nothing, where it floats over the page or the page fits the window
+    const gutter = () => {
+      const width = () => document.body.getBoundingClientRect().width, was = root.style.overflowY;
+      root.style.overflowY = 'auto'; const kept = width(); root.style.overflowY = 'hidden'; const without = width(); root.style.overflowY = was; return without - kept;
     };
     links.querySelectorAll('.set').forEach((set, g) => set.querySelectorAll('.set-h, a, button').forEach((e, i) => { e.classList.add('up'); e.style.setProperty('--i', i + g * 2); }));
     const behind = [...document.querySelectorAll('main, footer, .skip')];
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
     const set = (open) => {
       if (open === isOpen()) return;
-      root.style.setProperty('--bar-w', open ? innerWidth - root.clientWidth + 'px' : '0px');      // nothing shifts when the scroll bar goes
+      root.style.setProperty('--bar-w', open ? gutter() + 'px' : '0px');      // nothing shifts when the scroll bar goes
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) { cover(); drop.offsetHeight; } else away = setTimeout(() => { drop.hidden = true; }, 520);
       nav.classList.toggle('open', open); drop.classList.toggle('open', open); root.classList.toggle('menu-open', open);
       behind.forEach((e) => { e.inert = open; });
-      if (open) links.scrollTop = 0;
+      if (open) links.scrollTop = 0; else if (links.contains(document.activeElement)) menu.focus({ preventScroll: true });
       syncChrome();
     };
     menu.addEventListener('click', () => set(!isOpen()));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
     links.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.download || a.protocol === 'mailto:' || a.pathname === location.pathname)) set(false); });
-    addEventListener('pageshow', () => set(false)); addEventListener('resize', () => { if (isOpen()) cover(); });
+    // The window may change size, and with it where the page is scrolled to, while the menu is open
+    const fit = () => { if (isOpen()) { root.style.setProperty('--bar-w', gutter() + 'px'); cover(); } };
+    addEventListener('resize', fit); addEventListener('scroll', () => { if (isOpen()) cover(); }, { passive: true });
+    // Left through the menu: the browser may show this page again on the way back, and then the menu is simply shut
+    addEventListener('pagehide', () => { if (drop.hidden) return; root.classList.add('at-once'); set(false); clearTimeout(away); drop.hidden = true; void nav.offsetWidth; root.classList.remove('at-once'); });
   }
 
   // The bar: once the top of the page is out of sight, scrolling back up brings the navigation down with you, showing the
@@ -85,7 +97,7 @@
     let last = scrollY, turn = last, rising = false, now;
     const label = () => {
       if (!button) return;
-      const here = parts.filter((p) => p.getBoundingClientRect().top < 130).pop();
+      const here = scrollY > 170 && scrollY + innerHeight >= root.scrollHeight - 2 ? parts[parts.length - 1] : parts.filter((p) => p.getBoundingClientRect().top < 130).pop();      // the last section can be too short to reach the top
       if (here === now && button.firstChild.childNodes.length) return; now = here;
       button.firstChild.innerHTML = words(here ? here.dataset.bar : title);
       list.querySelectorAll('a').forEach((a, i) => { if (parts[i] === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
@@ -99,12 +111,12 @@
       else if (y > 170 && !bar.classList.contains('bar')) { bar.style.transition = 'none'; bar.classList.add('bar'); void bar.offsetTop; bar.style.transition = ''; }
       if (bar.classList.contains('bar')) {
         if (up && turn - y > 8) bar.classList.add('show');
-        else if (!up && y - turn > 8) { bar.classList.remove('show'); unfold(false); }
+        else if (!up && y - turn > 8 && y > 170) { bar.classList.remove('show'); unfold(false); }      // near the top it stays: its place on the page is still in view, and would be empty
         label();
       }
       last = y;
     };
-    addEventListener('scroll', moved, { passive: true }); label();
+    addEventListener('scroll', moved, { passive: true }); addEventListener('resize', label); label();
     bar.addEventListener('focusin', (e) => { if (bar.classList.contains('bar') && e.target.matches(':focus-visible')) bar.classList.add('show'); });
   }
 
