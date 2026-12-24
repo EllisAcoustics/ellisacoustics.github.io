@@ -253,10 +253,11 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   nav.topnav::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(-1 * var(--inset)); border-radius: 99px; background: var(--bar); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); opacity: 0; pointer-events: none; transition: opacity .3s; }
   nav.topnav .logo-mark { transition: height .4s var(--ease-out); }
   .where-am, .up-next { display: none; }
-  nav.topnav.bar { --lh: 38px; position: fixed; top: -96px; left: 50%; right: auto; width: min(900px, 100% - 2 * var(--gutter)); margin-left: calc(-1 * min(450px, 50% - var(--gutter))); height: 60px; flex-wrap: nowrap; gap: 0; }
+  nav.topnav.bar { --lh: 38px; position: fixed; top: -96px; left: 50%; right: auto; width: min(900px, 100% - 2 * var(--gutter)); margin-left: calc(-1 * min(450px, 50% - var(--gutter))); height: 60px; flex-wrap: nowrap; justify-content: flex-start; gap: 0; }
   nav.topnav.bar.show { top: 12px; } nav.topnav.bar::before { opacity: 1; } nav.topnav.bar.open::before { opacity: 0; transition: none; }
   nav.topnav.bar .home { margin: 0; } nav.topnav.bar .menu-btn { top: calc(50% - 22px); }
   .bar .where-am { position: relative; z-index: 1; display: flex; align-items: center; min-width: 0; margin: 0 16px 0 24px; } .bar .up-next { position: relative; z-index: 1; display: block; flex: none; margin: 0 58px 0 auto; }
+  .bar .where-am:not(:has(+ .up-next)) { margin-right: 58px; }      /* no next page: keep clear of the menu button */
   .bar.open .where-am, .bar.open .up-next { visibility: hidden; }
   .where-am button, .where-am > span, .up-next { padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/44px var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
   .where-am button { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; } .where-am button > span { overflow: hidden; text-overflow: ellipsis; }
@@ -267,24 +268,24 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   .where-am li a[aria-current] { font-weight: 600; } @media (hover: hover) { .where-am li a:hover { color: var(--accent); } .up-next:hover .ne { transform: translate(2px, -2px); } }
   @media (max-width: 767px) {
     nav.topnav { --inset: 10px; } nav.topnav.bar { height: 56px; } nav.topnav.bar.show { top: 8px; }
-    .bar .where-am { margin: 0 12px 0 14px; } .bar .up-next { margin-right: 50px; } .where-am ul { left: -10px; }
+    .bar .where-am { margin: 0 12px 0 14px; } .bar .up-next, .bar .where-am:not(:has(+ .up-next)) { margin-right: 50px; } .where-am ul { left: -10px; }
     .where-am .short { display: inline; } .where-am .long:has(+ .short) { display: none; }
   }
 }
 :root { --bar: #ECECEF; } :root[data-theme="dark"] { --bar: #212124; } @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bar: #212124; } }
 @media screen { [data-bar] { scroll-margin-top: 84px; } }
 
-/* ---------- Between pages (assets/js/pass.js): the contour takes shape on the empty page, then goes to its corner ---------- */
-html.leaving body::after { content: ""; position: fixed; inset: 0; z-index: 999; background: var(--paper); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
+/* ---------- Between pages (assets/js/pass.js): the contour takes shape on one of its own colours (--ground), then goes to its corner ---------- */
+html.leaving body::after { content: ""; position: fixed; inset: 0; z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; } @keyframes clear { from { opacity: 0; } }
 .pass { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
 .pass svg { position: absolute; left: 50%; top: 46%; width: clamp(140px, 24vmin, 230px); height: auto; margin: calc(clamp(140px, 24vmin, 230px) * -.4535) 0 0 calc(clamp(140px, 24vmin, 230px) * -.5); overflow: visible; transform-origin: 0 0; will-change: transform; }
 html.arriving .topnav .logo-mark { visibility: hidden; }
-html.arriving:not(.to-home) :is(main, footer, .menu-btn), html.arriving:not(.to-home) .masthead > :not(.topnav) { opacity: 0; }
-html.landing:not(.to-home) :is(main, footer, .menu-btn), html.landing:not(.to-home) .masthead > :not(.topnav) { opacity: 1; animation: rise .6s cubic-bezier(.2, .7, .2, 1) .3s both; }
-html.landing:not(.to-home) .menu-btn { animation-name: clear; }
-@keyframes rise { from { opacity: 0; translate: 0 13vh; } }
+/* the colour lifts off like a sheet, and the page moves up behind it */
+.pass i { position: absolute; inset: 0; background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
+@keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
+html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise .78s cubic-bezier(.2, .7, .2, 1) .08s both; }
+@keyframes rise { from { translate: 0 13vh; } }
 /* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line */
-html.leaving.going-home body::after { background: #2E6F8E; }
 html.to-home, html.to-home body { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
 html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) both; }
 html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) both; }
