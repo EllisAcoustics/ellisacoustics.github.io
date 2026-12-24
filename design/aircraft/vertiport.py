@@ -5,7 +5,8 @@ viewpoint, traces the pictures into flat vector shapes, and lays out the pads, s
 
     python3 design/aircraft/vertiport.py
 
-It rewrites assets/images/air-taxi.svg and delivery-drone.svg and the vertiport block in index.html. The styles and the
+It rewrites assets/images/air-taxi.svg and delivery-drone.svg and the vertiport block in index.html, with the blueprint for the
+opening (blueprint.py). The styles and the
 animation are in index.html itself. Needs gcc, and: pip install numpy opencv-python potracer"""
 import math, os, re, subprocess, sys, tempfile
 
@@ -24,7 +25,8 @@ def raster(kind, heading, yaw, sp, S, W, H, cx, cy, bank=0):
         _tool.append(os.path.join(tempfile.mkdtemp(), 'craft'))
         subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-o', _tool[0], os.path.join(HERE, 'craft.c'), '-lm'], check=True)
     out = subprocess.run([_tool[0], kind] + [str(v) for v in (W, H, S, cx, cy, heading, yaw, sp, bank)], capture_output=True, check=True).stdout
-    return np.frombuffer(out, np.uint8).reshape(H, W)
+    picture = np.frombuffer(out[:W * H], np.uint8).reshape(H, W)
+    return (picture, np.frombuffer(out[W * H:], np.float32).reshape(H, W)) if kind.startswith('part') else picture      # one part on its own comes with its distance
 
 
 def proj(yaw, sp):
@@ -165,7 +167,8 @@ def build(site):
 
 
 def main():
-    port, _ = build(SITE)
+    import blueprint
+    port, _ = build(SITE); port += '\n  ' + blueprint.build(port)
     page = os.path.join(SITE, 'index.html')
     with open(page, encoding='utf8') as f: s = f.read()
     a = s.index('<div class="art port">'); b = s.index('<button class="hold"', a); b = s.rindex('</div>', a, b)
