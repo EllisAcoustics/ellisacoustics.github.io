@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Text: the only place its size, weight and colour are set.
+
+   COLOUR has three jobs, on every page, at every screen size, in light and dark:
+     --ink      white on black, black on white   titles, the statement under a page title, headings, names, labels
+     --ink-2    grey                             everything that is read: paragraphs, details, dates, captions, notes, footer
+     --accent   blue                             every link inside text, and nothing else
+     A name that is itself a link stays in --ink and carries an arrow.
+
+   STYLES                phone      from 1000px   weight   colour    used for
+     Title               40/41      72 to 96      600      ink       the page's name
+     Statement           20/28      24/35         400      ink       the line under the page's name
+     Heading             28 to 40   48            600      ink       each section
+     Name                19/23      19/23         600      ink       each entry, and headings on the small pages
+     Label               16/22      16/22         600      ink       software, forms, diagram notes
+     Body                17/27      18/29         400      ink-2     running paragraphs
+     Detail              16/22      16/22         400      ink-2     what is said about a name
+     Small               14/21      14/21         400      ink-2     dates, captions, references, footer
+
+   FACES
+     Inter               everything, except:
+     Sourcerer           the research itself: the statement on Research, and the papers
+     Geist Mono          code
+
+   Exceptions, and there are only two: the question on Home is larger and lighter (weight 400), because it is the
+   poster; the rating screen of the listening test is left alone, because it is a measuring instrument.
+   tools/qa/type.py checks every word on every page against this list.
+   ========================================================================== */
+:root { --t-statement: 20px/28px; --t-body: 17px/27px; --t-detail: 16px/22px; --t-small: 14px/21px; --t-name: 19px/23px; --big: clamp(28px, 6.8vw, 40px); }
+@media (min-width: 1000px) { :root { --t-statement: 24px/35px; --t-body: 18px/29px; } }
+@media (min-width: 1200px) { :root { --big: 48px; } }
+
+:root:root .masthead > h1 { font-weight: 600; color: var(--ink); }
+:root:root .masthead > :is(.lede, .role) { font: 400 var(--t-statement) var(--sans); color: var(--ink); }
+:root:root .masthead .hero-sub { color: var(--ink); }
+:root:root .ruled > h2:not(.visually-hidden) { font-size: var(--big); line-height: 1; font-weight: 600; color: var(--ink); }
+
+:root:root :is(.ruled h3, .ruled .nm, main > .section > h2, .pk h3, .lt-panel:not(.lt-trial) > h2) { font: 600 var(--t-name) var(--sans); letter-spacing: -.025em; color: var(--ink); }
+:root:root .ruled .pubs h3 { font: 700 21px/28px var(--serif); letter-spacing: 0; }
+:root:root :is(.ruled .tools .nm, .lt-form label, .eth-note b, .eth-note .refs-h) { font: 600 var(--t-detail) var(--sans); letter-spacing: -.01em; color: var(--ink); }
+
+:root:root :is(.land .intro, .hero-why, .home-town, .about-body p, .gap-lede, .eth-body, .prose p, .prose li, .pk > p, .lt-panel:not(.lt-trial) > :is(p, .lt-note, .lt-instr)) { font: 400 var(--t-body) var(--sans); color: var(--ink-2); }
+:root:root :is(.about-body, .prose) em { font-style: italic; }
+
+:root:root :is(.ruled > :is(ul, ol):not(.ref-list) > li > p, .ruled .way .val, .posts .detail, .posts .detail li, .eth-note p) { font: 400 var(--t-detail) var(--sans); letter-spacing: -.01em; color: var(--ink-2); }
+:root:root .ruled .pubs .authors { font: 400 var(--t-detail) var(--serif); color: var(--ink-2); } :root:root .ruled .pubs .authors strong { font-weight: 700; color: var(--ink); }
+
+:root:root :is(.date, .ruled .posts .date, .ruled .pubs .date, figcaption, figcaption span, .updated, .foot, .foot-row span, .foot-links a, .ref-list li, .ref-list .ref-n, .pk h3 span, .eth-note .refs li, .eth-note .refs li span, .eth-hint) { font: 400 var(--t-small) var(--sans); letter-spacing: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+:root:root .ref-list li i { font-style: italic; }
+:root:root .ruled .pubs .venue { font: 400 var(--t-small) var(--serif); color: var(--ink-2); }
+:root:root .prose code { font-size: .88em; line-height: inherit; }
+:root:root .prose strong { font-weight: 600; color: var(--ink); }
+
+/* Links inside text */
+:root:root :is(.lede, .prose, .eth-body, .ruled li p, .ref-list, figcaption, .eth-note .refs) a:not(.cite), :root:root :is(.ruled .cred, .ruled .meta a, .pk .copy) { color: var(--accent); }
+:root:root :is(.lede, .prose, .eth-body, .ref-list, figcaption, .eth-note .refs) a:not(.cite) { font: inherit; }
+:root:root .ruled .cred { font: 500 var(--t-detail) var(--sans); } :root:root :is(.ruled .meta a, .pk .copy) { font: 500 var(--t-small) var(--sans); }
+:root:root :is(.cite, .cite-sep) { color: var(--ink-2); }
+@media (hover: hover) { :root:root :is(.lede, .prose, .eth-body, .ref-list, figcaption, .eth-note .refs) a:not(.cite):hover { color: var(--ink); } }

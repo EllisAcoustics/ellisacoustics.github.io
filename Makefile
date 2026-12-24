@@ -11,5 +11,5 @@ cv:             ## Typeset cv/Max-Ellis-CV.pdf from tools/cv.html and check it a
 	python3 tools/make_cv.py
 card:           ## Regenerate the link-preview card from tools/og-card.html (site must be served)
 	python3 tools/make_card.py
-check:          ## Run HTML lint, smoke test and contrast audit (site must be served)
-	python3 tools/qa/html_lint.py && python3 tools/qa/smoke.py && python3 tools/qa/contrast.py
+check:          ## Run HTML lint, smoke test, contrast audit and text-style check (site must be served)
+	python3 tools/qa/html_lint.py && python3 tools/qa/smoke.py && python3 tools/qa/contrast.py && python3 tools/qa/type.py

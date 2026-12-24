@@ -37,6 +37,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
   serif typeface to the characters each page actually uses (about 9 KB per face, WOFF2, preloaded).
 - **Accessible.** WCAG 2.2 AA contrast in light and dark mode, semantic landmarks, visible focus,
   keyboard-operable controls, and every animation respects `prefers-reduced-motion`.
+- **One set of text styles.** Sizes, weights and colours of text are set in `assets/css/type.css` and nowhere else: titles and
+  names in black or white, everything that is read in grey, links in blue. `tools/qa/type.py` checks every word on every page.
 - **Colour-blind safe.** All data colours come from the viridis family.
 - **Private by default.** No cookies, analytics or third-party hosts. The light/dark choice and any
   listening-test progress are kept in `localStorage` on the visitor's device.
@@ -48,8 +50,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 .
 ├── index.html, research.html, … Pages, served from the site root so URLs stay stable
 ├── assets/
-│   ├── css/                    site.css (tokens, layout), sections.css (CV components) and
-│   │                           system.css (the design system: loaded last, decides how everything looks)
+│   ├── css/                    site.css (tokens, layout), sections.css (CV components),
+│   │                           system.css (the design system) and type.css (every text style, loaded last)
 │   ├── js/site.js              Menu, scroll-up bar, theme choices, heading balancer
 │   ├── js/pass.js              The contour between pages, one animation for each page
 │   ├── fonts/                  Sourcerer source fonts and per-page WOFF2 subsets (generated)

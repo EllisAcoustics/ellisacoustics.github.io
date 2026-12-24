@@ -183,7 +183,8 @@ def main():
         s = open(fn, encoding='utf-8').read()
         s = inline_css(s, 'assets/css/site.css')
         s = inline_css(s, 'assets/css/sections.css')
-        s = inline_css(s, 'assets/css/system.css')   # the design system: last, so it has the final say
+        s = inline_css(s, 'assets/css/system.css')   # the design system: after the page's own styles
+        s = inline_css(s, 'assets/css/type.css')     # sizes, weights and colours of text: last, so they have the final say
         s = inline_js(s, 'assets/js/pass.js')
         s = inline_js(s, 'assets/js/site.js')
         open(fn, 'w', encoding='utf-8').write(s)
