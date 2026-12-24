@@ -299,6 +299,7 @@
   .field { display: none; }
   html.opening { --field: #3C3776; --go: 2.6s; --open: .9s; --vh: 100svh; --ww: 30.5vw; --wh: calc(.795 * var(--vh)); --f: 6.1vw; overflow: hidden; background: var(--field); }
   html.opening body { background: var(--field); }
+  html.opening { animation: pale .2s linear calc(var(--go) + var(--open) - .12s) forwards; } @keyframes pale { to { background-color: var(--paper); } }      /* also behind a scroll bar that takes up room */
   html.opening .field { display: block; position: fixed; inset: 0; height: var(--vh); overflow: hidden; color: #fff; }
   .field .w { position: absolute; left: 0; top: 0; margin-top: -.5em; font-size: var(--f); line-height: 1; letter-spacing: -.035em; white-space: nowrap; animation: come .79s cubic-bezier(.22, .68, .3, 1) calc(.1s + var(--n) * .79s) both; will-change: transform; }
   .w1 { --n: 0; } .w2 { --n: 1; } .w3 { --n: 2; }
@@ -320,8 +321,15 @@
   html.opening .port { transform-origin: 0 0; animation: settle calc(var(--open) + .18s) cubic-bezier(.7, 0, .22, 1) var(--go) both; }      /* the vertiport starts as a close-up, in the middle of the window */
   @keyframes settle { from { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--ds, 1)); } }
   html.opening .land h1, html.opening .land .intro { animation: appear .42s ease-out calc(var(--go) + var(--open) - .05s) both; }
-  html.opening .masthead, html.opening .go, html.opening .hold, html.opening .sheet > footer { animation: appear .42s ease-out calc(var(--go) + var(--open) + .18s) both; }
-  html.opening .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); animation: line-draw .67s cubic-bezier(.7, 0, .2, 1) calc(var(--go) + var(--open) - .05s) both; }
+  html.opening .masthead, html.opening .hold { animation: appear .42s ease-out calc(var(--go) + var(--open) + .18s) both; }
+  /* Everything below the line is there at once, under a sheet of the page's own colour with a soft edge, which slides down off it.
+     --line: how far down the page the line is (measured) */
+  html.opening { --off: calc(var(--go) + var(--open) - .04s); }
+  html.opening .go, html.opening .sheet > footer { animation: appear 10ms linear var(--off) both; }
+  html.opening .sheet::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; top: var(--line, 100%); height: max(0px, var(--vh) - var(--line, 100vh) + 40px); background: linear-gradient(transparent, var(--paper) 40px); opacity: 0; animation: slide-off .6s cubic-bezier(.45, 0, .4, 1) var(--off) forwards; }
+  @keyframes slide-off { from { opacity: 1; } to { opacity: 1; transform: translateY(100%); } }
+  html.opening .hold { z-index: 5; }
+  html.opening .stage::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); animation: line-draw .67s cubic-bezier(.7, 0, .2, 1) calc(var(--go) + var(--open) - .05s) both; }
   @keyframes appear { from { opacity: 0; } }
   @keyframes line-draw { from { transform: scaleX(0); } }
 
@@ -330,29 +338,30 @@
      stand still for a moment. Then the finished aircraft comes down over the drawing like a sheet, already flying.
      The drawing (design/aircraft/blueprint.py) lies exactly under the vertiport and moves with it. */
   .plan { display: none; }
-  html.opening { --ready: calc(var(--go) - .4s); }
+  html.opening { --swipe: .66s; --ready: calc(var(--go) + .03s - var(--swipe)); }
   html.opening .sheet, html.opening .stage { background: #2E6F8E; }
   html.opening .plan { display: block; z-index: 0; }
-  html.opening .art { z-index: 1; animation: settle calc(var(--open) + .18s) cubic-bezier(.7, 0, .22, 1) var(--go) both, unveil .42s cubic-bezier(.5, 0, .25, 1) var(--ready) both; }
+  html.opening .art { z-index: 1; animation: settle calc(var(--open) + .18s) cubic-bezier(.7, 0, .22, 1) var(--go) both, unveil var(--swipe) cubic-bezier(.45, 0, .42, 1) var(--ready) both; }      /* from the top edge of the window to the bottom (--from, --to: measured), so all of it is seen */
   html.opening .art::before { content: ""; position: absolute; inset: -60vmax; background: var(--paper); }      /* the page's own colour, behind the finished aircraft */
   @keyframes unveil {
-    from { clip-path: inset(-60% 37% 160% 1.6% round 0 0 60px 60px); } 99% { clip-path: inset(-60% 37% -45% 1.6% round 0 0 60px 60px); }
+    from { clip-path: inset(-60vmax 37% calc(100% - var(--from, -30%)) 1.6% round 0 0 60px 60px); } 99% { clip-path: inset(-60vmax 37% calc(100% - var(--to, 130%) - 60px) 1.6% round 0 0 60px 60px); }
     to { clip-path: inset(-60vmax -60vmax -60vmax -60vmax round 0); }
   }
-  html.opening .plan { animation: settle calc(var(--open) + .18s) cubic-bezier(.7, 0, .22, 1) var(--go) both, put-away 1ms var(--go) forwards; } @keyframes put-away { to { visibility: hidden; } }
+  html.opening .plan { animation: settle calc(var(--open) + .18s) cubic-bezier(.7, 0, .22, 1) var(--go) both, put-away 1ms calc(var(--ready) + var(--swipe)) forwards; } @keyframes put-away { to { visibility: hidden; } }
   .plan > div { position: absolute; inset: 0; animation: appear .5s ease-out .06s both; }
   .plan svg { position: absolute; display: block; overflow: visible; } .plan :is(.sheet-lines, .axes) { inset: 0; width: 100%; height: 100%; }
   .plan :is(path, circle), .plan .drawn .pad-a :is(path, circle), .plan .drawn .pad-b :is(path, circle) { fill: #2E6F8E; stroke: #fff; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .plan .p path { stroke-width: 1.15; } .plan .drawn { opacity: .42; } .plan .drawn .pad-a :is(.wt, .ring), .plan .drawn .pad-b :is(.wt, .ring), .plan .grid, .plan .axes path, .plan .sweep { fill: none; }
   .plan .grid { opacity: .09; } .plan .axes path { stroke-dasharray: 9 4 2 4; } .plan .sweep { stroke-dasharray: 3 4; opacity: .4; }
-  .plan .axes { animation: rub-out .5s ease-in 1.45s forwards; }
+  .plan .axes { animation: rub-out .5s ease-in 1.3s forwards; }
   .plan .p { will-change: transform; animation: fit .62s cubic-bezier(.62, 0, .16, 1) var(--at, 0s) both; }      /* wheels, tail, glass, wing, pods, hubs, then the propellers one after another */
-  .plan .leg { --at: .56s; } .plan .fin { --at: .62s; } .plan .canopy { --at: .7s; } .plan .wing { --at: .8s; } .plan .nac { --at: .92s; } .plan .tow { --at: 1.04s; } .plan .rotor { --at: calc(1.14s + var(--i) * .045s); }
+  .plan .leg { --at: .5s; } .plan .fin { --at: .55s; } .plan .canopy { --at: .62s; } .plan .wing { --at: .7s; } .plan .nac { --at: .82s; } .plan .tow { --at: .92s; } .plan .rotor { --at: calc(1s + var(--i) * .04s); }
   @keyframes fit { from { transform: translate(var(--x), var(--y)); } } @keyframes rub-out { to { opacity: 0; } }
 
   /* Tall screens: the words go above and below the window instead of beside it */
   @media (max-width: 799px), (max-width: 1100px) and (orientation: portrait) {
     html.opening { --ww: 58vw; --wh: calc(.45 * var(--vh)); --f: min(13.6vw, 8.6svh); }
+    html.opening .land .intro { position: relative; z-index: 2; animation: appear 10ms linear var(--off) both; }      /* below the line here: over the page's colour behind the aircraft, under the sheet */
     .field { --left: 4vw; }
     .w1 { --y: calc(.1 * var(--vh)); }
     .w2 { --w: 3.85em; --x: calc(96vw - var(--w)); --y: calc(.195 * var(--vh)); }      /* up against the right edge */
@@ -604,13 +613,15 @@
     const measure = () => {
       const vw = root.clientWidth, vh = innerHeight, probe = document.createElement('div');
       root.style.setProperty('--vh', vh + 'px');
-      probe.style.cssText = 'position:fixed;visibility:hidden;width:var(--ww)'; document.body.append(probe);
-      const ww = probe.offsetWidth; probe.remove();
+      probe.style.cssText = 'position:fixed;visibility:hidden;width:var(--ww);height:var(--wh)'; document.body.append(probe);
+      const ww = probe.offsetWidth, half = probe.offsetHeight / 2; probe.remove();
       const [what, future, sound] = [...words].map((w) => w.offsetWidth);
       words[1].style.setProperty('--w', future + 'px'); field.style.setProperty('--lead', Math.max(what, sound) + 'px');
       port.style.animation = 'none'; const p = port.getBoundingClientRect(); port.style.animation = '';
       const s = .943 * ww / (p.width * .525), fx = .323, fy = 0.555;      // the whole air taxi, from propeller tip to propeller tip
       root.style.setProperty('--ds', s.toFixed(4));
+      root.style.setProperty('--line', Math.round(document.querySelector('.stage').getBoundingClientRect().bottom + scrollY) + 'px');
+      for (const [k, d] of [['--from', -half], ['--to', half]]) root.style.setProperty(k, (100 * (fy + d / (p.height * s))).toFixed(1) + '%');      // the window's top and bottom edges, on the vertiport
       root.style.setProperty('--dx', (vw / 2 - p.left - fx * p.width * s).toFixed(1) + 'px');
       root.style.setProperty('--dy', (vh / 2 - p.top - scrollY - fy * p.height * s).toFixed(1) + 'px');
     };
