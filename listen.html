@@ -308,7 +308,7 @@
     return d + 'Z';
   };
 
-  window.__contour = { C, R };      // the Research page moves the same contour on its circumplex
+  window.__contour = { C, R };      // the Research page draws the same contour on its circumplex
 
   const name = (path) => HOMES.test(path) ? 'index' : (path.match(/(\w+)(\.html)?\/?$/) || [])[1], PAGE = name(location.pathname);
   const COLOURS = ['#3C3776', '#2E6F8E', '#22A884', '#8FD14A', '#FDE725'];      // the contour's layers, from the outside in

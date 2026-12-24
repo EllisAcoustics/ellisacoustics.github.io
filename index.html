@@ -313,7 +313,7 @@
   .w3 { --x: var(--left); --x0: var(--x); --y: var(--low); --y0: calc(var(--vh) + .6 * var(--f)); }
 
   /* The window: a rounded hole in the field, grown until the whole page shows */
-  html.opening .sheet { animation: window var(--open) cubic-bezier(.73, 0, .56, .79) var(--go) both; }
+  html.opening .sheet { box-sizing: border-box; padding-right: var(--bar-w, 0px); animation: window var(--open) cubic-bezier(.73, 0, .56, .79) var(--go) both; }
   @keyframes window {
     from { clip-path: inset(calc((var(--vh) - var(--wh)) / 2) calc(50% - var(--ww) / 2) calc(100% - (var(--vh) + var(--wh)) / 2) calc(50% - var(--ww) / 2) round 18px); }
     to { clip-path: inset(0 0 calc(100% - var(--vh) - var(--past)) 0 round 0px); }
@@ -415,7 +415,7 @@
     return d + 'Z';
   };
 
-  window.__contour = { C, R };      // the Research page moves the same contour on its circumplex
+  window.__contour = { C, R };      // the Research page draws the same contour on its circumplex
 
   const name = (path) => HOMES.test(path) ? 'index' : (path.match(/(\w+)(\.html)?\/?$/) || [])[1], PAGE = name(location.pathname);
   const COLOURS = ['#3C3776', '#2E6F8E', '#22A884', '#8FD14A', '#FDE725'];      // the contour's layers, from the outside in
@@ -627,14 +627,24 @@
     const root = document.documentElement;
     if (!root.classList.contains('opening')) return;
     const port = document.querySelector('.port'), field = document.querySelector('.field'), words = field.children;
+    // The opening fills the whole window, but the page in it is laid out from the start with room for the scroll bar that
+    // comes when it is over, so nothing moves on that last frame. No room is needed if the bar floats or the page fits.
+    const sheet = document.querySelector('.sheet');
+    const room = () => {
+      root.style.setProperty('--bar-w', '0px'); if (sheet.offsetHeight <= innerHeight) return;
+      const box = document.createElement('div'); box.style.cssText = 'position:fixed;visibility:hidden;width:100px;height:100px;overflow:scroll'; box.innerHTML = '<div></div>'; document.body.append(box);
+      root.style.setProperty('--bar-w', 100 - box.firstChild.getBoundingClientRect().width + 'px'); box.remove();
+    };
+    // Measured without touching the animations, however far they have got: the window may change size at any moment
     const measure = () => {
+      room();
       const vw = root.clientWidth, vh = innerHeight, probe = document.createElement('div');
       root.style.setProperty('--vh', vh + 'px');
       probe.style.cssText = 'position:fixed;visibility:hidden;width:var(--ww);height:var(--wh)'; document.body.append(probe);
       const ww = probe.offsetWidth, half = probe.offsetHeight / 2; probe.remove();
       const [what, future, sound] = [...words].map((w) => w.offsetWidth);
       words[1].style.setProperty('--w', future + 'px'); field.style.setProperty('--lead', Math.max(what, sound) + 'px');
-      port.style.animation = 'none'; const p = port.getBoundingClientRect(); port.style.animation = '';
+      const on = port.offsetParent.getBoundingClientRect(), p = { left: on.left + port.offsetLeft, top: on.top + port.offsetTop, width: port.offsetWidth, height: port.offsetHeight };      // where it rests, whatever its animation is doing
       const s = .943 * ww / (p.width * .525), fx = .323, fy = 0.555;      // the whole air taxi, from propeller tip to propeller tip
       root.style.setProperty('--ds', s.toFixed(4));
       root.style.setProperty('--line', Math.round(document.querySelector('.stage').getBoundingClientRect().bottom + scrollY) + 'px');
@@ -656,7 +666,7 @@
         addEventListener('click', swallow, { capture: true, once: true });
         setTimeout(() => removeEventListener('click', swallow, true), 700);
       }
-      root.classList.remove('opening', 'waiting'); root.style.scrollbarGutter = '';
+      root.classList.remove('opening', 'waiting'); root.style.removeProperty('--bar-w');
       if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
       kinds.forEach((k) => removeEventListener(k, end, opts)); removeEventListener('resize', measure); removeEventListener('scroll', top);
       dispatchEvent(new Event('opened'));
@@ -665,7 +675,6 @@
     addEventListener('resize', measure);
     addEventListener('scroll', top); top();
     document.querySelector('.stage').addEventListener('animationend', (e) => { if (e.animationName === 'line-draw') end(); });
-    if (document.querySelector('.sheet').offsetHeight > innerHeight) root.style.scrollbarGutter = 'stable';      // room for the scroll bar, so nothing shifts when it appears
     measure();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!over) measure(); });
     const go = () => { root.classList.remove('waiting'); timer = setTimeout(() => end(), 7000); };      // whatever happens, the page is never left hidden
