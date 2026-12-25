@@ -19,7 +19,7 @@ READ = r"""() => {
     const face = s.fontFamily.split(',')[0].replace(/"/g, '');
     out[key + ' ' + [role[s.color] || s.color, parseFloat(s.fontSize), Math.round(parseFloat(s.lineHeight) * 10) / 10, s.fontWeight, face].join('|')] =
       { key, color: role[s.color] || s.color, size: parseFloat(s.fontSize), lh: parseFloat(s.lineHeight), weight: +s.fontWeight, face, h1: !!e.closest('h1'), lead: !!e.closest('.hero-sub'), cite: !!e.closest('.cite, .cite-sep'), code: !!e.closest('code'), serif: !!e.closest('.pubs h3, .pubs .authors, .pubs .venue, .hero-sub'), label: !!e.closest('.tools .nm, .lt-form label'),
-        home: !!e.closest('.land h1'), h2: !!e.closest('.ruled > h2, .onward'), link: !!e.closest('a, button'), button: !!e.closest('.btn, .lt-btn'), sentence: e.closest('p, li, figcaption') && !e.closest('a, strong, .lede, .role, .hero-sub, .nm, h3') ? t.data.trim().slice(0, 40) : '', text: t.data.trim().slice(0, 40) };
+        home: !!e.closest('.land h1'), h2: !!e.closest('.ruled > h2'), onward: !!e.closest('.onward'), link: !!e.closest('a, button'), button: !!e.closest('.btn, .lt-btn'), sentence: e.closest('p, li, figcaption') && !e.closest('a, strong, .lede, .role, .hero-sub, .nm, h3') ? t.data.trim().slice(0, 40) : '', text: t.data.trim().slice(0, 40) };
   }
   return Object.values(out);
 }"""
@@ -33,6 +33,7 @@ def style(t, wide):
     if t['home']: return 'Question' if w == 400 and c == 'ink' and f == 'Inter' else None
     if t['h1']: return 'Title' if w == 600 and c == 'ink' and f == 'Inter' and 40 <= s <= 96 else None
     if t['lead']: return 'Research statement' if f == 'Sourcerer' and w == 400 and 22 <= s <= 44 else None
+    if t['onward']: return 'Next page' if (s, w, c) == (16, 500, 'ink') and abs(lh - 22) < .2 else None
     if t['h2']: return 'Heading' if w == 600 and c == 'ink' and 28 <= s <= 48 and abs(lh - s) < .2 else None
     if t['cite']: return 'Citation' if s == 13 and c == 'ink-2' else None
     if t['code']: return 'Code' if f == 'Geist Mono' and c == 'ink-2' else None

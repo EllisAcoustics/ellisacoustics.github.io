@@ -10,9 +10,10 @@
    STYLES                phone      from 1000px   weight   colour    used for
      Title               40/41      72 to 96      600      ink       the page's name
      Statement           20/28      24/35         400      ink       the line under the page's name
-     Heading             28 to 40   48            600      ink       each section, and the next page's name at the foot of a page
+     Heading             28 to 40   48            600      ink       each section
      Name                19/23      19/23         600      ink       each entry, and headings on the small pages
      Label               16/22      16/22         600      ink       software, forms, diagram notes
+     Next page           16/22      16/22         500      ink       the next page's name, in the bar and, underlined, at the foot of a page
      Body                17/27      18/29         400      ink-2     running paragraphs
      Detail              16/22      16/22         400      ink-2     what is said about a name
      Small               14/21      14/21         400      ink-2     dates, captions, references, footer
@@ -33,9 +34,10 @@
 :root:root .masthead > h1 { font-weight: 600; color: var(--ink); }
 :root:root .masthead > :is(.lede, .role) { font: 400 var(--t-statement) var(--sans); color: var(--ink); }
 :root:root .masthead .hero-sub { color: var(--ink); }
-:root:root :is(.ruled > h2:not(.visually-hidden), .onward) { font-size: var(--big); line-height: 1; font-weight: 600; color: var(--ink); }
+:root:root .ruled > h2:not(.visually-hidden) { font-size: var(--big); line-height: 1; font-weight: 600; color: var(--ink); }
 
 :root:root :is(.ruled h3, .ruled .nm, main > .section > h2, .pk h3, .lt-panel:not(.lt-trial) > h2) { font: 600 var(--t-name) var(--sans); letter-spacing: -.025em; color: var(--ink); }
+:root:root .onward { font: 500 var(--t-detail) var(--sans); letter-spacing: -.01em; color: var(--ink); }
 :root:root .ruled .pubs h3 { font: 700 21px/28px var(--serif); letter-spacing: 0; }
 :root:root :is(.ruled .tools .nm, .lt-form label, .eth-note b, .eth-note .refs-h) { font: 600 var(--t-detail) var(--sans); letter-spacing: -.01em; color: var(--ink); }
 

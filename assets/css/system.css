@@ -90,15 +90,14 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 .next { gap: 8px 28px; align-items: center; }
 
 /* ---------- The way on ----------
-   In the bottom right corner of every page but Home: the name of the next page. Research, About, Listen, Contact, then Home;
-   Press goes to Contact, and the three small pages run on to each other. The bar in site.js follows the same order. */
-.goes-on { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
-.goes-on .foot, .goes-on .subfoot { grid-column: 1; }
-.onward { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0 -.03em 40px 0; padding: 4px 0; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
+   In the bottom right corner of every page but Home: the name of the next page, the same as in the bar at the top but
+   underlined. Research, About, Listen, Contact, then Home; Press goes to Contact, and the three small pages run on to each
+   other. The bar in site.js follows the same order. */
+.goes-on { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; }
+.goes-on .foot { grid-column: 1; grid-row: 1; } .goes-on .subfoot { grid-column: 1 / -1; }
+.onward { grid-column: 2; grid-row: 1; margin-right: -.03em; padding: 11px 0; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 299px) { .goes-on { column-gap: 8px; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .onward:hover .ne { transform: translate(2px, -2px); } }
-@media (max-width: 639px) { .goes-on .subfoot { grid-column: 1 / -1; } .onward { grid-row: 1; margin-bottom: 0; } }      /* phones: beside the copyright line, with the small links under both */
-@media (max-width: 299px) { .goes-on .foot { grid-column: 1 / -1; padding-top: 24px; } .onward { margin-top: 56px; } }      /* no room beside it: a row of its own */
-@media (max-width: 400px) { .goes-on.long .foot { grid-column: 1 / -1; padding-top: 24px; } .long .onward { margin-top: 56px; } }      /* and sooner for a long name */
 
 /* ---------- Groups are made with space, not lines ---------- */
 .foot { display: block; border-top: 0 !important; padding: 56px 0 8px; color: var(--ink-2); }
