@@ -321,7 +321,6 @@ html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthe
 html.to-home .pass i::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 56px;
   background: radial-gradient(circle at 100% 0, transparent 55.5px, var(--ground) 56px) 0 0 / 56px 56px no-repeat, radial-gradient(circle at 0 0, transparent 55.5px, var(--ground) 56px) 100% 0 / 56px 56px no-repeat; }
 html.to-home:not(.shown) .sheet { visibility: hidden; }      /* drawn while the contour is at rest (pass.js) */
-html.to-home .stage *, html.to-home .stage *::before { animation-play-state: paused !important; }      /* the aircraft wait until the blue has gone: all the browser's time goes to what can be seen */
 html.to-home.landing .pass i { animation: slide-down .74s cubic-bezier(.6, 0, .2, 1) .28s both; } html.to-home.landing body { transition: background-color .46s ease-in-out .44s; } @keyframes slide-down { to { transform: translateY(calc(100% + 57px)); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }

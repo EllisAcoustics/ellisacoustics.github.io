@@ -9,9 +9,10 @@
      Contact   two drops meet in the middle, become one, and wobble
      Home, and the small pages   vibrating like the skin of a drum
    Runs straight after <body> opens, so nothing shows before it, however the page was reached.
-   Skipped for less motion, the back button, reloads and links to a section;
-   any scroll, tap or key goes straight to the page. Pressing the contour on Home plays Home's
-   again, on the page that is already there.
+   Not played for less motion, the back button, reloads and links to a section. Pressing the
+   contour on Home plays Home's again, on the page that is already there.
+   By design it is always seen to its end: until then clicks, taps, keys and scrolling do nothing,
+   and the same goes for the opening on Home.
    ========================================================================== */
 (() => {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,6 +43,27 @@
   const paint = window.__paint = () => { const c = ground || (root.classList.contains('menu-open') ? '#2E6F8E' : root.dataset.theme === 'dark' ? '#0B0B0C' : '#FFFFFF'); bars.forEach((m) => { m.content = c; }); };
   const tint = (page) => { ground = COLOURS[GROUND[page] ?? 1]; root.style.setProperty('--ground', ground); paint(); };
   const untint = () => { ground = null; paint(); };
+
+  /* ---------- Seen to the end: while an animation plays, nothing on the page can be pressed, typed at or scrolled. Left alone are the
+     browser's own shortcuts, Escape, zooming and the right button. Returns what sets the page free again ---------- */
+  const lock = () => {
+    let down = false, held = true; const opts = { capture: true, passive: false };
+    const stop = (e) => {
+      if (e.type === 'keydown' ? e.ctrlKey || e.metaKey || e.altKey || e.key === 'Escape' || /^F\d+$/.test(e.key) : e.type === 'wheel' ? e.ctrlKey : e.touches ? e.touches.length > 1 : e.button === 2) return;
+      if (/^(pointer|mouse)down|^touchstart/.test(e.type)) down = true; else if (/^(pointer|mouse)up|^touchend/.test(e.type)) down = false;
+      if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation();
+    };
+    const kinds = ['wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'auxclick', 'dblclick', 'keydown'];
+    const back = () => { if (scrollY || scrollX) scrollTo({ top: 0, left: 0, behavior: 'instant' }); };      // by the scroll bar, say
+    kinds.forEach((k) => addEventListener(k, stop, opts)); addEventListener('scroll', back);
+    return () => {
+      if (!held) return; held = false;
+      kinds.forEach((k) => removeEventListener(k, stop, opts)); removeEventListener('scroll', back);
+      if (!down) return;      // still pressed as it ends: letting go must not press what has just been uncovered
+      const last = (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, enough = () => removeEventListener('click', last, true); addEventListener('click', last, true);
+      addEventListener('pointerup', () => setTimeout(enough, 60), { capture: true, once: true }); setTimeout(enough, 1000);
+    };
+  };
 
   /* ---------- Fetching: the browser keeps what it is given for ten minutes, so a page fetched here opens at once ---------- */
   const had = new Map();      // address: { at, page: a promise that is kept once all of it is here }
@@ -83,13 +105,12 @@
   const again = (link, keys) => {
     if (playing) return;
     if (still.matches) { top(); return; }
-    playing = true; tint(PAGE); root.classList.add('leaving');
-    setTimeout(() => { top(); arrive(performance.now() + 260, () => { if (keys) link.focus({ preventScroll: true }); }); root.classList.remove('leaving'); }, 190);
+    playing = true; tint(PAGE); root.classList.add('leaving'); const free = lock();
+    setTimeout(() => { top(); arrive(free, () => { if (keys) link.focus({ preventScroll: true }); }); root.classList.remove('leaving'); }, 190);
   };
 
   /* ---------- Arriving ---------- */
-  // calm: until then, a second press or the last of a flick of the wheel is let pass, instead of ending what has just begun
-  const arrive = (calm = 0, after) => {
+  const arrive = (free = lock(), after) => {
     playing = true;
     const box = document.createElement('div'); box.className = 'pass'; box.setAttribute('aria-hidden', 'true');
     // five layers, over the two drops that meet on Contact
@@ -149,19 +170,11 @@
     const draw = (t) => { for (let i = 0; i < 5; i++) look(Math.min(t, FORM), i); };
 
     let start = 0, formed = false, sent = false, over = false, was = ''; const timers = [];
-    const kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide'], opts = { passive: true, capture: true };
-    // A tap that goes straight to the page must not also press whatever was still hidden under the finger
-    const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
-    const hidden = (e) => { const y = (e.touches ? e.touches[0] : e).clientY, colour = box.firstChild.getBoundingClientRect(); return HOME ? colour.top < y : colour.bottom > y; };
-    const end = (e) => {
-      if (over) return;
-      if (e && /touchstart|pointerdown/.test(e.type) && hidden(e)) { addEventListener('click', swallow, { capture: true, once: true }); setTimeout(() => removeEventListener('click', swallow, true), 700); }
-      if (e && e.type !== 'pagehide' && performance.now() < calm) return;
-      over = true; playing = false; timers.forEach(clearTimeout);
+    const end = () => {
+      if (over) return; over = true; playing = false; timers.forEach(clearTimeout);
       box.remove(); untint(); root.classList.remove('arriving', 'shown', 'landing', 'landed', 'to-home');
-      kinds.forEach((k) => removeEventListener(k, end, opts)); removeEventListener('scroll', scrolled); removeEventListener('resize', size); if (after) after();
+      removeEventListener('pagehide', end); removeEventListener('resize', size); free(); if (after) after();
     };
-    const scrolled = () => { if (scrollY > 2) end(); };      // by dragging the scroll bar
     // It is laid out in its corner, on the page's own logo, and drawn from the middle (.pass b): however the window or the page
     // changes on the way, it lands exactly there
     const place = () => {
@@ -204,11 +217,16 @@
       requestAnimationFrame(frame);
     };
     draw(0); requestAnimationFrame(frame);
-    kinds.forEach((k) => addEventListener(k, end, opts)); addEventListener('scroll', scrolled); addEventListener('resize', size);
+    addEventListener('pagehide', end); addEventListener('resize', size);
   };
 
   let type = 'navigate';
   try { type = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
-  if (still.matches || type !== 'navigate' || location.hash || root.classList.contains('opening') || window.__goto) return;      // __goto: a link to one section of this page
+  if (root.classList.contains('opening')) {      // Home's opening, played by the page itself, which says when it is over
+    const free = lock(), late = () => { if (document.hidden) setTimeout(late, 3000); else free(); };
+    addEventListener('opened', free, { once: true }); setTimeout(late, 9500);      // whatever happens, the page is never left locked
+    return;
+  }
+  if (still.matches || type !== 'navigate' || location.hash || window.__goto) return;      // __goto: a link to one section of this page
   arrive();
 })();
