@@ -308,21 +308,21 @@ html.leaving body::after { content: ""; position: absolute; inset: calc(-1 * var
 .pass { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 1000; pointer-events: none; }
 .pass :is(svg, b) { --w: clamp(140px, 24vmin, 230px); position: absolute; left: calc(50% - var(--w) * .5); top: calc(46% - var(--w) * .4535); width: var(--w); height: auto; overflow: visible; }      /* b marks the middle, for the script */
 .pass svg { transform-origin: 0 0; will-change: transform; } html.landing .pass svg { animation: fly .56s cubic-bezier(.66, 0, .2, 1) both; } @keyframes fly { from { transform: var(--from); } }
-html.arriving .topnav .logo-mark { visibility: hidden; transition: none; }
+html.arriving:not(.landed) .topnav .logo-mark { visibility: hidden; transition: none; }
 @media (hover: hover) { html.arriving body { overflow: clip; } }      /* the page rises into place from below its own end: that must not bring out a scroll bar for a moment */
 /* the colour lifts off like a sheet, and the page moves up behind it */
 .pass i { position: absolute; inset: 0 0 calc(-1 * var(--past)); background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
 @keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
 html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise .78s cubic-bezier(.2, .7, .2, 1) .08s both; }
 @keyframes rise { from { translate: 0 13vh; } }
-/* Going home: on the menu's blue, the home page drops from the top like a sheet and its question rises line by line.
-   Each part is let go as soon as it has arrived (backwards, not both), so nothing is redrawn a hair differently at the very end */
-html.to-home body::before { background: #2E6F8E; } html.to-home:not(.landing) .sheet { visibility: hidden; }
-html.to-home.landing .sheet { animation: drop-in .86s cubic-bezier(.62, 0, .18, 1) backwards; }
-html.to-home.landing .sheet > * { animation: sink .86s cubic-bezier(.62, 0, .18, 1) backwards; }
-html.to-home.landing :is(.land h1 span, .land .intro) { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) calc(.46s + var(--l, 0) * .08s) backwards; } html.to-home .land h1 span:nth-child(2) { --l: 1; } html.to-home .land h1 span:nth-child(3) { --l: 2; } html.to-home .land .intro { --l: 3; } html.to-home .land .why + .intro { --l: 4; }
-@keyframes drop-in { from { clip-path: inset(0 0 100% 0 round 0 0 60px 60px); } 90% { clip-path: inset(0 0 calc(100% - 99vh) 0 round 0 0 44px 44px); } to { clip-path: inset(0 0 calc(100% - 100vh) 0 round 0 0 0 0); } }
-@keyframes sink { from { transform: translateY(-34vh); } } @keyframes rise-in { from { opacity: 0; transform: translateY(.7em); } }
+/* Going home: the page is still, already in its place. The contour goes to its corner first, on the plain blue, so it never
+   crosses the words; then the blue slides down off the page. The two pieces above the blue give the
+   page's edge its round corners as it comes down */
+html.to-home .pass i::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 56px;
+  background: radial-gradient(circle at 100% 0, transparent 55.5px, var(--ground) 56px) 0 0 / 56px 56px no-repeat, radial-gradient(circle at 0 0, transparent 55.5px, var(--ground) 56px) 100% 0 / 56px 56px no-repeat; }
+html.to-home:not(.shown) .sheet { visibility: hidden; }      /* drawn while the contour is at rest (pass.js) */
+html.to-home .stage *, html.to-home .stage *::before { animation-play-state: paused !important; }      /* the aircraft wait until the blue has gone: all the browser's time goes to what can be seen */
+html.to-home.landing .pass i { animation: slide-down .74s cubic-bezier(.6, 0, .2, 1) .28s both; } html.to-home.landing body { transition: background-color .46s ease-in-out .44s; } @keyframes slide-down { to { transform: translateY(calc(100% + 57px)); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }

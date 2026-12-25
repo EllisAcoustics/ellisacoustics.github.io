@@ -68,7 +68,9 @@
     const fit = () => { if (isOpen()) { root.style.setProperty('--bar-w', gutter() + 'px'); cover(); } };
     addEventListener('resize', fit); addEventListener('scroll', () => { if (isOpen()) cover(); }, { passive: true });
     // Left through the menu: the browser may show this page again on the way back, and then the menu is simply shut
-    addEventListener('pagehide', () => { if (drop.hidden) return; root.classList.add('at-once'); set(false); clearTimeout(away); drop.hidden = true; void nav.offsetWidth; root.classList.remove('at-once'); });
+    // The same when the contour is pressed on Home with the menu open: it is shut behind the colour (pass.js)
+    const shut = () => { if (drop.hidden) return; root.classList.add('at-once'); set(false); clearTimeout(away); drop.hidden = true; void nav.offsetWidth; root.classList.remove('at-once'); };
+    addEventListener('pagehide', shut); addEventListener('contour:home', shut);
   }
 
   // The bar: once the top of the page is out of sight, scrolling back up brings the navigation down with you, showing the

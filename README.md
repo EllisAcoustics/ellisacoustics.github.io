@@ -71,7 +71,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 │   ├── cv.html                 The CV itself: a two-page A4 document, written separately from the website
 │   ├── make_cv.py              Typesets the CV and lists anything on the site that it is missing
 │   ├── make_card.py            Renders the link-preview card (assets/images/og-card.png)
-│   └── qa/                     HTML lint, browser smoke test, contrast audit, text styles, next-page links
+│   └── qa/                     HTML lint, browser smoke test, contrast audit, text styles, next-page links, the way home
 ├── favicon*, apple-touch-icon.png, robots.txt, sitemap.xml
 └── Makefile                    Shortcuts for the commands below
 ```

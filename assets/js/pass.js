@@ -1,8 +1,8 @@
 /* ==========================================================================
    Between pages: the contour takes shape in the middle of the empty page, then
-   shrinks into its place in the corner while the colour behind it lifts off the page (or, going
-   home, the page drops in from the top). Each page has its own colour, one from each layer of the
-   contour, and its own way of taking shape:
+   shrinks into its place in the corner while the colour behind it slides off the page: upwards, or,
+   going home, downwards. The page itself is already where it stays. Each page has its own colour,
+   one from each layer of the contour, and its own way of taking shape:
      Research  a heavy drop falls, lands, spreads and bounces up again
      About     the layers turn, one against the next, until they line up
      Listen    two deep beats go through it from the centre outwards, and it grows with each
@@ -10,7 +10,8 @@
      Home, and the small pages   vibrating like the skin of a drum
    Runs straight after <body> opens, so nothing shows before it, however the page was reached.
    Skipped for less motion, the back button, reloads and links to a section;
-   any scroll, tap or key goes straight to the page.
+   any scroll, tap or key goes straight to the page. Pressing the contour on Home plays Home's
+   again, on the page that is already there.
    ========================================================================== */
 (() => {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,7 +58,9 @@
   const stay = () => { if (!trip) return; trip.timers.forEach(clearTimeout); trip = null; if (root.classList.contains('leaving')) { root.classList.remove('leaving'); untint(); } };
   addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (HOME && a.origin === location.origin && !a.target && !a.download && !a.hash && HOMES.test(a.pathname)) { e.preventDefault(); stay(); again(a, a.matches(':focus-visible')); return; }      // home already
+    if (still.matches) return;
     if (a.origin !== location.origin || a.target || a.download || a.hash || a.dataset.section || a.pathname === location.pathname || /\.\w+$/.test(a.pathname)) return;
     e.preventDefault(); if (trip && trip.href === a.href) return;      // pressed twice: already on its way
     stay(); const t = trip = { href: a.href, timers: [] }, later = (f, ms) => t.timers.push(setTimeout(f, ms));      // changed their mind: only the last link pressed counts
@@ -74,106 +77,138 @@
   // The browser may keep this page and show it again on the way back: it is put away as it should be found
   addEventListener('pagehide', stay); addEventListener('pageshow', (e) => { if (e.persisted) stay(); });
 
+  /* ---------- Home, pressed on Home: nothing is loaded again. The colour covers the page, which goes back to its top behind it ---------- */
+  let playing = false;      // between the press and the end
+  const top = () => { dispatchEvent(new Event('contour:home')); scrollTo({ top: 0, left: 0, behavior: 'instant' }); };      // site.js shuts the menu
+  const again = (link, keys) => {
+    if (playing) return;
+    if (still.matches) { top(); return; }
+    playing = true; tint(PAGE); root.classList.add('leaving');
+    setTimeout(() => { top(); arrive(performance.now() + 260, () => { if (keys) link.focus({ preventScroll: true }); }); root.classList.remove('leaving'); }, 190);
+  };
+
   /* ---------- Arriving ---------- */
+  // calm: until then, a second press or the last of a flick of the wheel is let pass, instead of ending what has just begun
+  const arrive = (calm = 0, after) => {
+    playing = true;
+    const box = document.createElement('div'); box.className = 'pass'; box.setAttribute('aria-hidden', 'true');
+    // five layers, over the two drops that meet on Contact
+    box.innerHTML = `<i></i><b></b><svg viewBox="0 0 95.77 86.87">${COLOURS.slice(1, 3).concat(COLOURS).map((c) => `<path fill="${c}"/>`).join('')}</svg>`;
+    tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
+    const svg = box.lastChild, spot = svg.previousSibling, drops = [...svg.children], fills = drops.splice(2);
+    const out = (x) => 1 - Math.pow(1 - x, 3), clamp = (x) => Math.max(0, Math.min(1, x)), part = (t, from, long) => clamp((t - from) / long);
+    const spring = (x) => out(x) * (1 + .22 * Math.sin(Math.PI * x) * (1 - x));
+    const set = (p, o) => { for (const k in o) p.setAttribute(k, o[k]); };
+    let far, high;      // where the drops start: inside the window, and above it
+    const size = () => { const unit = spot.getBoundingClientRect().width / 95.77; far = Math.min(125, innerWidth / 2 / unit - 26); high = innerHeight * .46 / unit + 44; }; size();
+    // Something soft, let go: it swings about its resting shape, less each time. t since it was let go, how long a swing takes, how fast it dies away
+    const swing = (t, long, fade) => t < 0 ? 1 : Math.exp(-t / fade) * Math.cos(2 * Math.PI * t / long), kick = (t, long, fade) => t < 0 ? 0 : Math.exp(-t / fade) * Math.sin(2 * Math.PI * t / long);
+    const smooth = (x) => x * x * (3 - 2 * x), MEAN = R.map((r) => r.reduce((a, b) => a + b) / N), round = (i, k, m) => MEAN[i] + (R[i][k] - MEAN[i]) * m;      // from a ball (m 0) to the contour (m 1)
+    /* Each look: when it sets off for its corner, when it has come to rest (the wobble carries on as it travels), and what layer i (0 the outermost, 4 the yellow centre) looks like t milliseconds in.
+       All of them end on exactly the same contour. */
+    const LOOKS = {
+      drum: [600, 640, (t, i) => {
+        const calm = Math.pow(1 - part(t, 0, 640), 1.6), size = spring(part(t, (4 - i) * 52, 400));
+        set(fills[i], { d: shape((k, a) => R[i][k] * size * (1 + calm * (.2 * Math.cos(3 * a - t / 75 + i) + .11 * Math.cos(5 * a + t / 52)))) });
+      }],
+      research: [840, 1460, (t, i) => {
+        const LAND = 270, u = t - LAND, lag = (4 - i) * 13, own = part(t - lag, 0, LAND), late = u - lag, rest = 1 - smooth(part(t, 1160, 300)), x = part(t, 0, LAND), fall = Math.sqrt(x * (.3 + .7 * x));
+        const squash = late < 0 ? -.34 * own * own : (-.34 * swing(late, 330, 240) + .92 * kick(late, 330, 240)) * rest, wide = squash > 0 ? 1 + squash : 1 / (1 - squash), tall = 1 / wide;
+        const size = .7 + .3 * spring(part(t, LAND, 380)), sink = i * (u < 0 ? -1.6 * fall * fall : (-1.6 * swing(u, 330, 260) + 4.2 * kick(u, 330, 260)) * rest);      // the heavy middle hangs back as it falls, and goes on sinking when it lands
+        const y = C[1] - high * (1 - fall * fall) + (1 - tall) * 34 * size + sink, ramp = part(u, 0, 110) * rest, m = smooth(part(u, 90, 460));
+        const w3 = .13 * swing(late - 60, 260, 270) * ramp, w4 = .07 * swing(late - 90, 200, 240) * ramp;
+        set(fills[i], { d: shape((k, a) => round(i, k, m) * size * (1 + w3 * Math.cos(3 * a + .5) + w4 * Math.cos(4 * a - .7)), 0, C[0], y, wide, tall) });
+      }],
+      about: [720, 760, (t, i) => {
+        const size = spring(part(t, (4 - i) * 22, 260)), x = part(t, 40 + (4 - i) * 14, 640), home = x * x * (3 - 2 * x);
+        set(fills[i], { d: shape((k) => R[i][k] * size, (i % 2 ? -1 : 1) * (3.3 - i * .25) * (1 - home)) });
+      }],
+      listen: [860, 1440, (t, i) => {
+        const rest = 1 - smooth(part(t, 1140, 300)), late = (4 - i) * 30, beats = [60, 430], m = smooth(part(t, 430, 420));
+        let size = 0, ripple = [0, 0, 0];
+        beats.forEach((at, n) => {      // each beat reaches the outer layers a little after the centre
+          const u = t - at - late; if (u < 0) return;
+          size += (n ? .4 : .6) * (1 - swing(u, 300, 150) * (1 - part(u, 700, 300)));
+          [[2, 310, .16], [3, 250, .12], [4, 200, .075]].forEach(([, long, big], q) => { ripple[q] += big * (n ? 1.15 : 1) * swing(u - 50, long, 290) * part(u, 0, 80) * rest; });
+        });
+        set(fills[i], { d: size > 0 ? shape((k, a) => round(i, k, m) * size * (1 + ripple[0] * Math.cos(2 * a + .8) + ripple[1] * Math.cos(3 * a - .4) + ripple[2] * Math.cos(4 * a + 1.7))) : '' });
+      }],
+      contact: [880, 1480, (t, i) => {
+        const HIT = 270, x = part(t, 0, HIT), u = t - HIT, rest = 1 - smooth(part(t, 1180, 300));
+        if (i < 2) {      // the two drops, speeding up and drawn out as they near each other
+          const r = 12 * out(part(t, 0, 130)) * (1 - part(u, 30, 110)), long = 1 + .5 * x * x, thin = 1 - .2 * x * x;
+          set(drops[i], { d: r > 0 ? shape((k, a) => r / Math.hypot(Math.cos(a) / long, Math.sin(a) / thin), 0, C[0] + (i ? 1 : -1) * (7 + far * (1 - x * x)), C[1]) : '' });
+        }
+        // one drop now: it is flung out sideways, pulls back in and stands up, and so on, with a smaller, quicker shiver on top
+        const late = u - (4 - i) * 20, size = u < -26 ? 0 : spring(part(t, HIT - 26 + (4 - i) * 14, 330)), e = (.52 * swing(late, 340, 300) + .08 * swing(late, 180, 200)) * rest, wide = e > 0 ? 1 + e : 1 / (1 - e);
+        const w3 = .13 * swing(late - 30, 250, 300) * part(u, 0, 90) * rest, w4 = .06 * swing(late - 60, 190, 280) * part(u, 0, 120) * rest, sway = (i + 1) * 2.1 * Math.sin(2 * Math.PI * u / 340) * Math.exp(-Math.max(0, u) / 300) * part(u, 0, 60) * rest;
+        set(fills[i], { d: size > 0 ? shape((k, a) => round(i, k, smooth(part(u, 80, 480))) * size * (1 + w3 * Math.cos(3 * a) + w4 * Math.cos(4 * a + .6)), 0, C[0] + sway, C[1], wide, 1 / wide) : '' });
+      }],
+    };
+    const [GO, FORM, look] = LOOKS[PAGE] || LOOKS.drum;
+    const draw = (t) => { for (let i = 0; i < 5; i++) look(Math.min(t, FORM), i); };
+
+    let start = 0, formed = false, sent = false, over = false, was = ''; const timers = [];
+    const kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide'], opts = { passive: true, capture: true };
+    // A tap that goes straight to the page must not also press whatever was still hidden under the finger
+    const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
+    const hidden = (e) => { const y = (e.touches ? e.touches[0] : e).clientY, colour = box.firstChild.getBoundingClientRect(); return HOME ? colour.top < y : colour.bottom > y; };
+    const end = (e) => {
+      if (over) return;
+      if (e && /touchstart|pointerdown/.test(e.type) && hidden(e)) { addEventListener('click', swallow, { capture: true, once: true }); setTimeout(() => removeEventListener('click', swallow, true), 700); }
+      if (e && e.type !== 'pagehide' && performance.now() < calm) return;
+      over = true; playing = false; timers.forEach(clearTimeout);
+      box.remove(); untint(); root.classList.remove('arriving', 'shown', 'landing', 'landed', 'to-home');
+      kinds.forEach((k) => removeEventListener(k, end, opts)); removeEventListener('scroll', scrolled); removeEventListener('resize', size); if (after) after();
+    };
+    const scrolled = () => { if (scrollY > 2) end(); };      // by dragging the scroll bar
+    // It is laid out in its corner, on the page's own logo, and drawn from the middle (.pass b): however the window or the page
+    // changes on the way, it lands exactly there
+    const place = () => {
+      const mark = document.querySelector('.topnav .logo-mark'); if (!mark) return false;
+      const on = box.getBoundingClientRect(), from = spot.getBoundingClientRect(), to = mark.getBoundingClientRect(), now = [to.left - on.left, to.top - on.top, to.width, from.left - to.left, from.top - to.top, from.width / to.width];
+      if (now.join() !== was) {
+        was = now.join(); const [x, y, w, dx, dy, s] = now;
+        Object.assign(svg.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); svg.style.setProperty('--from', `translate(${dx}px, ${dy}px) scale(${s})`);
+      }
+      return true;
+    };
+    const send = () => {
+      if (!place()) { if (document.readyState !== 'loading') end(); return false; }      // the page is still on its way: the contour waits
+      root.classList.add('landing'); timers.push(setTimeout(untint, HOME ? 660 : 420), setTimeout(end, HOME ? 1080 : 920));
+      return true;
+    };
+    // Home, with its aircraft, takes the browser a moment to draw. That happens while the contour is at rest, and the contour sets
+    // off once frames come evenly again, so nothing that moves is ever held up
+    let shown = 0, last = 0, even = 0;
+    const drawn = (now) => {
+      if (!HOME) return true;
+      if (!shown) { shown = now; root.classList.add('shown'); return false; }
+      even = now - last < 40 ? even + 1 : 0; return even > 1 || now - shown > 600;
+    };
+    // On Home the page's own logo takes over the moment the contour has landed and the blue is off it: in Safari, at some zooms, the two
+    // are drawn a fraction of a pixel apart, which can't be seen as it comes to rest but could be once all is still
+    let off = 0, landed = false;
+    const land = (now) => {
+      off = off || now; if (!HOME || landed || now - off < 570) return;
+      const colour = box.firstChild.getBoundingClientRect(), mark = document.querySelector('.topnav .logo-mark').getBoundingClientRect();
+      if (colour.top - 58 > mark.bottom) { landed = true; svg.style.visibility = 'hidden'; root.classList.add('landed'); }
+    };
+    const frame = (now) => {
+      if (over) return;
+      if (!start) start = now;
+      const t = now - start;
+      if (!formed) { draw(t); formed = t >= FORM; }
+      if (sent) { place(); land(now); } else if (t >= (HOME ? FORM : GO) && drawn(now)) sent = send();
+      last = now;
+      requestAnimationFrame(frame);
+    };
+    draw(0); requestAnimationFrame(frame);
+    kinds.forEach((k) => addEventListener(k, end, opts)); addEventListener('scroll', scrolled); addEventListener('resize', size);
+  };
+
   let type = 'navigate';
   try { type = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
-  if (still.matches || type !== 'navigate' || location.hash || root.classList.contains('opening')) return;
-  if (window.__goto) return;      // a link to one section of this page
-
-  const box = document.createElement('div'); box.className = 'pass'; box.setAttribute('aria-hidden', 'true');
-  // five layers, over the two drops that meet on Contact
-  box.innerHTML = `${HOME ? '' : '<i></i>'}<b></b><svg viewBox="0 0 95.77 86.87">${COLOURS.slice(1, 3).concat(COLOURS).map((c) => `<path fill="${c}"/>`).join('')}</svg>`;
-  tint(PAGE); document.body.append(box); root.classList.add('arriving'); root.classList.toggle('to-home', HOME);
-  const svg = box.lastChild, spot = svg.previousSibling, drops = [...svg.children], fills = drops.splice(2);
-  const out = (x) => 1 - Math.pow(1 - x, 3), clamp = (x) => Math.max(0, Math.min(1, x)), part = (t, from, long) => clamp((t - from) / long);
-  const spring = (x) => out(x) * (1 + .22 * Math.sin(Math.PI * x) * (1 - x));
-  const set = (p, o) => { for (const k in o) p.setAttribute(k, o[k]); };
-  let far, high;      // where the drops start: inside the window, and above it
-  const size = () => { const unit = spot.getBoundingClientRect().width / 95.77; far = Math.min(125, innerWidth / 2 / unit - 26); high = innerHeight * .46 / unit + 44; }; size();
-  // Something soft, let go: it swings about its resting shape, less each time. t since it was let go, how long a swing takes, how fast it dies away
-  const swing = (t, long, fade) => t < 0 ? 1 : Math.exp(-t / fade) * Math.cos(2 * Math.PI * t / long), kick = (t, long, fade) => t < 0 ? 0 : Math.exp(-t / fade) * Math.sin(2 * Math.PI * t / long);
-  const smooth = (x) => x * x * (3 - 2 * x), MEAN = R.map((r) => r.reduce((a, b) => a + b) / N), round = (i, k, m) => MEAN[i] + (R[i][k] - MEAN[i]) * m;      // from a ball (m 0) to the contour (m 1)
-  /* Each look: when it sets off for its corner, when it has come to rest (the wobble carries on as it travels), and what layer i (0 the outermost, 4 the yellow centre) looks like t milliseconds in.
-     All of them end on exactly the same contour. */
-  const LOOKS = {
-    drum: [600, 640, (t, i) => {
-      const calm = Math.pow(1 - part(t, 0, 640), 1.6), size = spring(part(t, (4 - i) * 52, 400));
-      set(fills[i], { d: shape((k, a) => R[i][k] * size * (1 + calm * (.2 * Math.cos(3 * a - t / 75 + i) + .11 * Math.cos(5 * a + t / 52)))) });
-    }],
-    research: [840, 1460, (t, i) => {
-      const LAND = 270, u = t - LAND, lag = (4 - i) * 13, own = part(t - lag, 0, LAND), late = u - lag, rest = 1 - smooth(part(t, 1160, 300)), x = part(t, 0, LAND), fall = Math.sqrt(x * (.3 + .7 * x));
-      const squash = late < 0 ? -.34 * own * own : (-.34 * swing(late, 330, 240) + .92 * kick(late, 330, 240)) * rest, wide = squash > 0 ? 1 + squash : 1 / (1 - squash), tall = 1 / wide;
-      const size = .7 + .3 * spring(part(t, LAND, 380)), sink = i * (u < 0 ? -1.6 * fall * fall : (-1.6 * swing(u, 330, 260) + 4.2 * kick(u, 330, 260)) * rest);      // the heavy middle hangs back as it falls, and goes on sinking when it lands
-      const y = C[1] - high * (1 - fall * fall) + (1 - tall) * 34 * size + sink, ramp = part(u, 0, 110) * rest, m = smooth(part(u, 90, 460));
-      const w3 = .13 * swing(late - 60, 260, 270) * ramp, w4 = .07 * swing(late - 90, 200, 240) * ramp;
-      set(fills[i], { d: shape((k, a) => round(i, k, m) * size * (1 + w3 * Math.cos(3 * a + .5) + w4 * Math.cos(4 * a - .7)), 0, C[0], y, wide, tall) });
-    }],
-    about: [720, 760, (t, i) => {
-      const size = spring(part(t, (4 - i) * 22, 260)), x = part(t, 40 + (4 - i) * 14, 640), home = x * x * (3 - 2 * x);
-      set(fills[i], { d: shape((k) => R[i][k] * size, (i % 2 ? -1 : 1) * (3.3 - i * .25) * (1 - home)) });
-    }],
-    listen: [860, 1440, (t, i) => {
-      const rest = 1 - smooth(part(t, 1140, 300)), late = (4 - i) * 30, beats = [60, 430], m = smooth(part(t, 430, 420));
-      let size = 0, ripple = [0, 0, 0];
-      beats.forEach((at, n) => {      // each beat reaches the outer layers a little after the centre
-        const u = t - at - late; if (u < 0) return;
-        size += (n ? .4 : .6) * (1 - swing(u, 300, 150) * (1 - part(u, 700, 300)));
-        [[2, 310, .16], [3, 250, .12], [4, 200, .075]].forEach(([, long, big], q) => { ripple[q] += big * (n ? 1.15 : 1) * swing(u - 50, long, 290) * part(u, 0, 80) * rest; });
-      });
-      set(fills[i], { d: size > 0 ? shape((k, a) => round(i, k, m) * size * (1 + ripple[0] * Math.cos(2 * a + .8) + ripple[1] * Math.cos(3 * a - .4) + ripple[2] * Math.cos(4 * a + 1.7))) : '' });
-    }],
-    contact: [880, 1480, (t, i) => {
-      const HIT = 270, x = part(t, 0, HIT), u = t - HIT, rest = 1 - smooth(part(t, 1180, 300));
-      if (i < 2) {      // the two drops, speeding up and drawn out as they near each other
-        const r = 12 * out(part(t, 0, 130)) * (1 - part(u, 30, 110)), long = 1 + .5 * x * x, thin = 1 - .2 * x * x;
-        set(drops[i], { d: r > 0 ? shape((k, a) => r / Math.hypot(Math.cos(a) / long, Math.sin(a) / thin), 0, C[0] + (i ? 1 : -1) * (7 + far * (1 - x * x)), C[1]) : '' });
-      }
-      // one drop now: it is flung out sideways, pulls back in and stands up, and so on, with a smaller, quicker shiver on top
-      const late = u - (4 - i) * 20, size = u < -26 ? 0 : spring(part(t, HIT - 26 + (4 - i) * 14, 330)), e = (.52 * swing(late, 340, 300) + .08 * swing(late, 180, 200)) * rest, wide = e > 0 ? 1 + e : 1 / (1 - e);
-      const w3 = .13 * swing(late - 30, 250, 300) * part(u, 0, 90) * rest, w4 = .06 * swing(late - 60, 190, 280) * part(u, 0, 120) * rest, sway = (i + 1) * 2.1 * Math.sin(2 * Math.PI * u / 340) * Math.exp(-Math.max(0, u) / 300) * part(u, 0, 60) * rest;
-      set(fills[i], { d: size > 0 ? shape((k, a) => round(i, k, smooth(part(u, 80, 480))) * size * (1 + w3 * Math.cos(3 * a) + w4 * Math.cos(4 * a + .6)), 0, C[0] + sway, C[1], wide, 1 / wide) : '' });
-    }],
-  };
-  const [GO, FORM, look] = LOOKS[PAGE] || LOOKS.drum;
-  const draw = (t) => { for (let i = 0; i < 5; i++) look(Math.min(t, FORM), i); };
-
-  let start = 0, formed = false, sent = false, over = false, was = '';
-  const kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide'], opts = { passive: true, capture: true };
-  // A tap that goes straight to the page must not also press whatever was still hidden under the finger
-  const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
-  const hidden = (e) => { const y = (e.touches ? e.touches[0] : e).clientY; return HOME ? !e.target.closest('.sheet') : box.firstChild.getBoundingClientRect().bottom > y; };
-  const end = (e) => {
-    if (over) return; over = true;
-    if (e && /touchstart|pointerdown/.test(e.type) && hidden(e)) { addEventListener('click', swallow, { capture: true, once: true }); setTimeout(() => removeEventListener('click', swallow, true), 700); }
-    box.remove(); untint(); root.classList.remove('arriving', 'landing', 'to-home');
-    kinds.forEach((k) => removeEventListener(k, end, opts)); removeEventListener('scroll', scrolled); removeEventListener('resize', size);
-  };
-  const scrolled = () => { if (scrollY > 2) end(); };      // by dragging the scroll bar
-  // It is laid out in its corner, on the page's own logo, and drawn from the middle (.pass b): however the window or the page
-  // changes on the way, it lands exactly there
-  const place = () => {
-    const mark = document.querySelector('.topnav .logo-mark'); if (!mark) return false;
-    const on = box.getBoundingClientRect(), from = spot.getBoundingClientRect(), to = mark.getBoundingClientRect(), now = [to.left - on.left, to.top - on.top, to.width, from.left - to.left, from.top - to.top, from.width / to.width];
-    if (now.join() !== was) {
-      was = now.join(); const [x, y, w, dx, dy, s] = now;
-      Object.assign(svg.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); svg.style.setProperty('--from', `translate(${dx}px, ${dy}px) scale(${s})`);
-    }
-    return true;
-  };
-  const send = () => {
-    if (!place()) { if (document.readyState !== 'loading') end(); return false; }      // the page is still on its way: the contour waits
-    root.classList.add('landing'); setTimeout(untint, HOME ? 700 : 420);
-    setTimeout(end, HOME ? 1420 : 920);
-    return true;
-  };
-  const frame = (now) => {
-    if (over) return;
-    if (!start) start = now;
-    const t = now - start;
-    if (!formed) { draw(t); formed = t >= FORM; }
-    if (sent) place(); else if (t >= GO) sent = send();
-    requestAnimationFrame(frame);
-  };
-  draw(0); requestAnimationFrame(frame);
-  kinds.forEach((k) => addEventListener(k, end, opts)); addEventListener('scroll', scrolled); addEventListener('resize', size);
+  if (still.matches || type !== 'navigate' || location.hash || root.classList.contains('opening') || window.__goto) return;      // __goto: a link to one section of this page
+  arrive();
 })();
