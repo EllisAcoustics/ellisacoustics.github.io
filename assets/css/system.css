@@ -214,9 +214,9 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   body { position: relative; min-height: 100vh; background: var(--paper); transition: background-color .3s ease-out; }
   body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
   html.menu-open body { background: #2E6F8E; transition: background-color .4s ease-in-out .16s; }      /* as the last sheet comes down */
-  html.leaving body { background: var(--ground); transition: background-color .17s ease-out; }
+  html.leaving body { background: var(--ground); transition: background-color calc(.17s / var(--pace)) ease-out; }
   html.arriving body { background: var(--ground); transition: none; }
-  html.arriving.landing body { background: var(--paper); transition: background-color .46s ease-in-out .1s; }
+  html.arriving.landing body { background: var(--paper); transition: background-color calc(.46s / var(--pace)) ease-in-out calc(.1s / var(--pace)); }
 }
 
 /* The logo on the left, a menu button on the right, at every size. Pressing it drops five sheets from the top in the logo's
@@ -303,17 +303,19 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
 @media screen { [data-bar] { scroll-margin-top: 84px; } }
 
 /* ---------- Between pages (assets/js/pass.js): the contour takes shape on one of its own colours (--ground), then goes to its corner ---------- */
-html.leaving body::after { content: ""; position: absolute; inset: calc(-1 * var(--past)) 0; z-index: 999; background: var(--ground, var(--paper)); animation: clear .17s ease-out both; }      /* over the whole page, not just the part in view: it may still be scrolling, or change size */
+/* How fast the opening on Home and the contour animations play: 1.05 is 5% faster than they were drawn. pass.js reads it too */
+:root { --pace: 1.05; }
+html.leaving body::after { content: ""; position: absolute; inset: calc(-1 * var(--past)) 0; z-index: 999; background: var(--ground, var(--paper)); animation: clear calc(.17s / var(--pace)) ease-out both; }      /* over the whole page, not just the part in view: it may still be scrolling, or change size */
  @keyframes clear { from { opacity: 0; } }
 .pass { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 1000; pointer-events: none; }
 .pass :is(svg, b) { --w: clamp(140px, 24vmin, 230px); position: absolute; left: calc(50% - var(--w) * .5); top: calc(46% - var(--w) * .4535); width: var(--w); height: auto; overflow: visible; }      /* b marks the middle, for the script */
-.pass svg { transform-origin: 0 0; will-change: transform; } html.landing .pass svg { animation: fly .56s cubic-bezier(.66, 0, .2, 1) both; } @keyframes fly { from { transform: var(--from); } }
+.pass svg { transform-origin: 0 0; will-change: transform; } html.landing .pass svg { animation: fly calc(.56s / var(--pace)) cubic-bezier(.66, 0, .2, 1) both; } @keyframes fly { from { transform: var(--from); } }
 html.arriving:not(.landed) .topnav .logo-mark { visibility: hidden; transition: none; }
 @media (hover: hover) { html.arriving body { overflow: clip; } }      /* the page rises into place from below its own end: that must not bring out a scroll bar for a moment */
 /* the colour lifts off like a sheet, and the page moves up behind it */
-.pass i { position: absolute; inset: 0 0 calc(-1 * var(--past)); background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off .66s cubic-bezier(.66, 0, .2, 1) both; }
+.pass i { position: absolute; inset: 0 0 calc(-1 * var(--past)); background: var(--ground); will-change: transform; } html.landing .pass i { animation: lift-off calc(.66s / var(--pace)) cubic-bezier(.66, 0, .2, 1) both; }
 @keyframes lift-off { 14% { border-radius: 0 0 56px 56px; } to { transform: translateY(-101%); border-radius: 0 0 56px 56px; } }
-html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise .78s cubic-bezier(.2, .7, .2, 1) .08s both; }
+html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthead > :not(.topnav) { animation: rise calc(.78s / var(--pace)) cubic-bezier(.2, .7, .2, 1) calc(.08s / var(--pace)) both; }
 @keyframes rise { from { translate: 0 13vh; } }
 /* Going home: the page is still, already in its place. The contour goes to its corner first, on the plain blue, so it never
    crosses the words; then the blue slides down off the page. The two pieces above the blue give the
@@ -321,7 +323,7 @@ html.landing:not(.to-home) :is(main, footer), html.landing:not(.to-home) .masthe
 html.to-home .pass i::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 56px;
   background: radial-gradient(circle at 100% 0, transparent 55.5px, var(--ground) 56px) 0 0 / 56px 56px no-repeat, radial-gradient(circle at 0 0, transparent 55.5px, var(--ground) 56px) 100% 0 / 56px 56px no-repeat; }
 html.to-home:not(.shown) .sheet { visibility: hidden; }      /* drawn while the contour is at rest (pass.js) */
-html.to-home.landing .pass i { animation: slide-down .74s cubic-bezier(.6, 0, .2, 1) .28s both; } html.to-home.landing body { transition: background-color .46s ease-in-out .44s; } @keyframes slide-down { to { transform: translateY(calc(100% + 57px)); } }
+html.to-home.landing .pass i { animation: slide-down calc(.74s / var(--pace)) cubic-bezier(.6, 0, .2, 1) calc(.28s / var(--pace)) both; } html.to-home.landing body { transition: background-color calc(.46s / var(--pace)) ease-in-out calc(.44s / var(--pace)); } @keyframes slide-down { to { transform: translateY(calc(100% + 57px)); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }

@@ -16,6 +16,7 @@
    ========================================================================== */
 (() => {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const PACE = parseFloat(getComputedStyle(root).getPropertyValue('--pace')) || 1;      // how fast it all plays: set in system.css
   const HOMES = /^\/(index(\.html)?)?$/, HOME = HOMES.test(location.pathname);
 
   // The five layers, measured outwards from the yellow centre every 5 degrees
@@ -90,7 +91,7 @@
       if (trip !== t || t.gone) return; t.gone = true;
       if (!here) { const f = had.get(t.href); if (f && !f.done) f.stop.abort(); trip = null; location.href = t.href; return; }
       tint(name(a.pathname)); root.classList.add('leaving');
-      later(() => { location.href = t.href; }, 170);
+      later(() => { location.href = t.href; }, 170 / PACE);
       later(stay, 2700);      // it never came after all: this page comes back
     };
     window.__fetch(t.href).then(go); later(() => go(false), 160);
@@ -106,7 +107,7 @@
     if (playing) return;
     if (still.matches) { top(); return; }
     playing = true; tint(PAGE); root.classList.add('leaving'); const free = lock();
-    setTimeout(() => { top(); arrive(free, () => { if (keys) link.focus({ preventScroll: true }); }); root.classList.remove('leaving'); }, 190);
+    setTimeout(() => { top(); arrive(free, () => { if (keys) link.focus({ preventScroll: true }); }); root.classList.remove('leaving'); }, 190 / PACE);
   };
 
   /* ---------- Arriving ---------- */
@@ -188,7 +189,7 @@
     };
     const send = () => {
       if (!place()) { if (document.readyState !== 'loading') end(); return false; }      // the page is still on its way: the contour waits
-      root.classList.add('landing'); timers.push(setTimeout(untint, HOME ? 660 : 420), setTimeout(end, HOME ? 1080 : 920));
+      root.classList.add('landing'); timers.push(setTimeout(untint, (HOME ? 660 : 420) / PACE), setTimeout(end, (HOME ? 1080 : 920) / PACE));
       return true;
     };
     // Home, with its aircraft, takes the browser a moment to draw. That happens while the contour is at rest, and the contour sets
@@ -203,14 +204,14 @@
     // are drawn a fraction of a pixel apart, which can't be seen as it comes to rest but could be once all is still
     let off = 0, landed = false;
     const land = (now) => {
-      off = off || now; if (!HOME || landed || now - off < 570) return;
+      off = off || now; if (!HOME || landed || now - off < 570 / PACE) return;
       const colour = box.firstChild.getBoundingClientRect(), mark = document.querySelector('.topnav .logo-mark').getBoundingClientRect();
       if (colour.top - 58 > mark.bottom) { landed = true; svg.style.visibility = 'hidden'; root.classList.add('landed'); }
     };
     const frame = (now) => {
       if (over) return;
       if (!start) start = now;
-      const t = now - start;
+      const t = (now - start) * PACE;
       if (!formed) { draw(t); formed = t >= FORM; }
       if (sent) { place(); land(now); } else if (t >= (HOME ? FORM : GO) && drawn(now)) sent = send();
       last = now;
