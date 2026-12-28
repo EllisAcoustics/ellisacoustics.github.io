@@ -77,55 +77,6 @@
 <style data-src="assets/css/site.css">
 :root{--paper: #FFFFFF;--ink: #0B0B0C;--ink-2: #4A4A4F;--rule: #6E6E73;--hairline: #DCDCDF;--accent: var(--ink);--deep-blue: var(--ink);--deep-green: var(--ink);--neon-ink: var(--ink);--neon: var(--rule);--logo-filter: none;color-scheme: light;--sans: "Inter","Inter fallback",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif: "Sourcerer","Sourcerer fallback","Source Serif 4",Georgia,"Times New Roman",serif;--mono: "Geist Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--u: 8px;--measure: 68ch;--gutter: 16px;--dur-1: 150ms;--dur-2: 250ms;--dur-3: 400ms;--dur-4: 650ms;--ease: cubic-bezier(.4,0,.2,1);--ease-out: cubic-bezier(.2,.7,.2,1);--ease-in-out: cubic-bezier(.65,0,.35,1)}:root[data-theme="dark"]{--paper: #0B0B0C;--ink: #F2F2F3;--ink-2: #A8A8AD;--rule: #8E8E93;--hairline: #2C2C2F;--logo-filter: invert(1);color-scheme: dark}@media (prefers-color-scheme: dark){:root:not([data-theme]){--paper: #0B0B0C;--ink: #F2F2F3;--ink-2: #A8A8AD;--rule: #8E8E93;--hairline: #2C2C2F;--logo-filter: invert(1);color-scheme: dark}}@media (min-width: 720px){:root{--gutter: 40px}}html{hanging-punctuation: first allow-end last}h1,h2,h3{text-wrap: balance}p,li,figcaption,dd,dt,blockquote,td,th,summary,label{text-wrap: pretty}::selection{background: var(--ink);color: var(--paper)}.skip{position: absolute;left: var(--gutter);top: -100px;z-index: 200;background: var(--ink);color: var(--paper);padding: var(--u) calc(var(--u) * 2)}.skip:focus{top: var(--u)}@media print{}@media (max-width: 379px){nav.topnav .links{gap: 12px}nav.topnav .home svg{width: 40px}nav.topnav .links a{font-size: 14px}}@media (prefers-reduced-motion: reduce){:root{--dur-1: 0ms;--dur-2: 0ms;--dur-3: 0ms;--dur-4: 0ms}}@media (forced-colors: active){.sw,.copy,.seg button,.ab button,.route,.btn,.social,.certs li,.card,.pk,.player,.play{border: 1px solid ButtonText}[aria-checked="true"],[aria-pressed="true"]{outline: 2px solid Highlight;outline-offset: 2px}.honour,.outputs .honour{background: none !important;-webkit-text-fill-color: CanvasText !important;color: CanvasText !important}.spec-wrap{border: 1px solid CanvasText}:focus-visible{outline: 3px solid Highlight !important}}.subfoot{position: relative;z-index: 1;margin-top: calc(var(--u) * -4);padding: calc(var(--u) * 1.5) 0 calc(var(--u) * 4);border-top: 1px solid var(--hairline)}.subfoot .legal{display: flex;flex-wrap: wrap;align-items: center;gap: 4px 10px;font-family: var(--mono);font-size: 12px;line-height: 20px}.subfoot .legal a{display: inline-flex;align-items: center;min-height: 24px;color: var(--ink-2);text-decoration: none}.subfoot .legal a:hover,.subfoot .legal a[aria-current="page"]{color: var(--ink);text-decoration: underline;text-underline-offset: 3px}.subfoot .legal span{color: var(--rule)}@media print{.subfoot{display: none}}@media screen{.bal{max-width: var(--bal-w) !important;text-wrap: wrap !important}.bal-c{margin-inline: auto}}.no-hyph,.meta,.authors,a[href^="mailto:"]{hyphens: manual;-webkit-hyphens: manual}:root{--vr1: #440154;--vr2: #472A7A;--vr3: #3C4F8A;--vr4: #2E6F8E;--vr5: #228B8D;--vr6: #1E9478;--vr7: #3AA45A;--s-evtol: #1A676A;--s-drone: #472A7A;--s-heatpump: #36467C;--s-ev: #5C8018;--nz1: #197B61;--nz2: #287D33;--wind: var(--ink);--chirp: #BD8C00;--ac-a: #3C3776;--ac-b: var(--s-evtol);--ac-c: var(--nz2);--ac-d: #A79401}:root[data-theme="dark"]{--vr1: #4568A0;--vr2: #2A788E;--vr3: #1F958B;--vr4: #2CB17E;--vr5: #63CB5F;--vr6: #A8DC55;--vr7: #FDE725;--ac-a: #7A75BF;--s-evtol: #2DB1B7;--s-drone: #A48BE8;--s-heatpump: #7487C3;--s-ev: #ADDE4D;--nz1: #26BA92;--nz2: #76D181;--ac-d: #D1E53C;--chirp: #FFD43B}@media (prefers-color-scheme: dark){:root:not([data-theme]){--vr1: #4568A0;--vr2: #2A788E;--vr3: #1F958B;--vr4: #2CB17E;--vr5: #63CB5F;--vr6: #A8DC55;--vr7: #FDE725;--ac-a: #7A75BF;--s-evtol: #2DB1B7;--s-drone: #A48BE8;--s-heatpump: #7487C3;--s-ev: #ADDE4D;--nz1: #26BA92;--nz2: #76D181;--ac-d: #D1E53C;--chirp: #FFD43B}}.craft{--acc: currentColor;--acc-d: color-mix(in oklab,currentColor 72%,#000);--acc-l: color-mix(in oklab,currentColor 62%,#fff);--frame: color-mix(in oklab,var(--ink) 74%,var(--paper));--frame-d: color-mix(in oklab,var(--ink) 90%,var(--paper));--frame-l: color-mix(in oklab,var(--ink) 40%,var(--paper));--hull: color-mix(in oklab,var(--ink) 7%,var(--paper));--hull-s: color-mix(in oklab,var(--ink) 20%,var(--paper));--glass: color-mix(in oklab,currentColor 42%,var(--frame-d));--glass-hi: color-mix(in oklab,#fff 80%,currentColor);--rotor: color-mix(in oklab,var(--ink) 16%,transparent)}:root[data-theme="dark"] .craft{--frame: color-mix(in oklab,var(--ink) 58%,var(--paper));--frame-d: color-mix(in oklab,var(--ink) 36%,var(--paper));--frame-l: color-mix(in oklab,var(--ink) 80%,var(--paper));--hull: color-mix(in oklab,var(--ink) 88%,var(--paper));--hull-s: color-mix(in oklab,var(--ink) 66%,var(--paper));--glass: color-mix(in oklab,currentColor 55%,#0B0B0C);--rotor: color-mix(in oklab,var(--ink) 22%,transparent)}@media (prefers-color-scheme: dark){:root:not([data-theme]) .craft{--frame: color-mix(in oklab,var(--ink) 58%,var(--paper));--frame-d: color-mix(in oklab,var(--ink) 36%,var(--paper));--frame-l: color-mix(in oklab,var(--ink) 80%,var(--paper));--hull: color-mix(in oklab,var(--ink) 88%,var(--paper));--hull-s: color-mix(in oklab,var(--ink) 66%,var(--paper));--glass: color-mix(in oklab,currentColor 55%,#0B0B0C);--rotor: color-mix(in oklab,var(--ink) 22%,transparent)}}.craft .blade-spin{transform-box: fill-box;transform-origin: center;animation: craft-blade 0.18s linear infinite}.craft .cargo-sway{transform-box: fill-box;transform-origin: 50% 0;animation: craft-sway 2.4s ease-in-out infinite alternate}@keyframes craft-blade{50%{transform: scaleX(0.14)}}@keyframes craft-sway{from{transform: rotate(-3deg)}to{transform: rotate(3deg)}}@media (prefers-reduced-motion: reduce){.craft .blade-spin,.craft .cargo-sway{animation: none}}.craft .sym-food{display: none}html,body{overflow-x:clip}.outputs h3,.outputs p{text-wrap: pretty;hyphens: manual;-webkit-hyphens: manual}.steps p,.steps h3,#outcome p{text-wrap: pretty;hyphens: manual;-webkit-hyphens: manual}.steps{padding-bottom: 10px}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Person",
- "name": "Max Ellis",
- "alternateName": "Max W. Ellis",
- "url": "https://ellisacoustics.github.io/",
- "image": "https://ellisacoustics.github.io/assets/images/max-ellis-portrait.jpg",
- "jobTitle": "PhD Candidate in Psychoacoustic Assessment of Advanced Air Mobility and Autonomous Modelling of Complex Soundscapes",
- "affiliation": {
-  "@type": "CollegeOrUniversity",
-  "name": "University of Salford"
- },
- "alumniOf": [
-  {
-   "@type": "CollegeOrUniversity",
-   "name": "Abertay University"
-  },
-  {
-   "@type": "CollegeOrUniversity",
-   "name": "University of Glasgow"
-  },
-  {
-   "@type": "CollegeOrUniversity",
-   "name": "University of the West of Scotland"
-  }
- ],
- "knowsAbout": [
-  "Psychoacoustics",
-  "Environmental noise",
-  "Soundscapes",
-  "Drone noise",
-  "eVTOL noise",
-  "Machine learning"
- ],
- "address": {
-  "@type": "PostalAddress",
-  "addressLocality": "Glasgow",
-  "addressCountry": "GB"
- },
- "sameAs": [
-  "https://www.linkedin.com/in/psychoacoustic/",
-  "https://github.com/ellisacoustics",
-  "https://orcid.org/0009-0007-5909-854X",
-  "https://scholar.google.co.uk/citations?hl=en&user=KxviwY4AAAAJ",
-  "https://salford-repository.worktribe.com/person/4148451/max-ellis"
- ]
-}
-</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -331,7 +282,14 @@
   .w3 { --x: var(--left); --x0: var(--x); --y: var(--low); --y0: calc(var(--vh) + .6 * var(--f)); }
 
   /* The window: a rounded hole in the field, grown until the whole page shows */
-  html.opening .sheet { padding-right: var(--bar-w, 0px); animation: window var(--open) cubic-bezier(.73, 0, .56, .79) var(--go) backwards; }
+  html.opening .sheet { padding-right: var(--bar-w, 0px); animation: window var(--open) cubic-bezier(.73, 0, .56, .79) var(--go) backwards, blueprint calc(var(--ready) + var(--swipe)); }
+  /* The page itself is blue for as long as the blueprint lies on it. Firefox and Safari soften the cut edge of each layer by itself,
+     so the colour of the page would show through all round the window as a thin pale line */
+  @keyframes blueprint { from, to { background-color: #2E6F8E; border-color: #2E6F8E; } }
+  /* So would specks of the words under it, wherever one crosses the edge of the window: until it is covered they are blue too
+     (not hidden: they count as painted from the first frame, which is what search engines time) */
+  html.opening .stage { animation: blueprint calc(var(--ready) + var(--swipe)); } html.opening .say { animation: in-blue calc(var(--ready) + var(--swipe)); } html.opening :is(.land .go, .sheet > footer) { animation: not-yet calc(var(--ready) + var(--swipe)); }
+  @keyframes in-blue { from, to { -webkit-text-fill-color: #2E6F8E; } } @keyframes not-yet { from, to { visibility: hidden; } }
   @keyframes window {
     from { clip-path: inset(calc((var(--vh) - var(--wh)) / 2) calc(50% - var(--ww) / 2) calc(100% - (var(--vh) + var(--wh)) / 2) calc(50% - var(--ww) / 2) round 18px); }
     to { clip-path: inset(0 0 calc(100% - var(--vh) - var(--past)) 0 round 0px); }
@@ -360,12 +318,12 @@
   .plan { display: none; }
   html.opening { --swipe: calc(.66s / var(--pace)); --ready: calc(var(--go) + calc(.03s / var(--pace)) - var(--swipe)); }
   html.opening .plan { display: block; z-index: 0; }
-  html.opening .art { z-index: 1; animation: settle calc(var(--open) + calc(.18s / var(--pace))) cubic-bezier(.7, 0, .22, 1) var(--go) backwards, unveil var(--swipe) cubic-bezier(.45, 0, .42, 1) var(--ready) backwards; }      /* from the top edge of the window to the bottom (--from, --to: measured), so all of it is seen */
+  html.opening .art { z-index: 1; animation: settle calc(var(--open) + calc(.18s / var(--pace))) cubic-bezier(.7, 0, .22, 1) var(--go) backwards, unveil var(--swipe) cubic-bezier(.45, 0, .42, 1) var(--ready) backwards; }      /* from just above the top edge of the window (12px clear of it, or it would show there as a white line while it waits) to the bottom (--from, --to: measured), so all of it is seen */
   html.opening :is(.plan, .art)::before { content: ""; position: absolute; inset: -100vmax; background: #2E6F8E; }      /* the blueprint's blue */
   html.opening .art::before { background: var(--paper); animation: fade calc(.42s / var(--pace)) ease-out calc(var(--go) + var(--open) - calc(.05s / var(--pace))) forwards; }      /* the page's own colour, behind the finished aircraft: it covers the words until the window is open */
   @keyframes fade { to { opacity: 0; } }
   @keyframes unveil {
-    from { clip-path: inset(-100vmax 37% calc(100% - var(--from, -30%)) 1.6% round 0 0 60px 60px); } 99% { clip-path: inset(-100vmax 37% calc(100% - var(--to, 130%) - 60px) 1.6% round 0 0 60px 60px); }
+    from { clip-path: inset(-100vmax 37% calc(100% - var(--from, -30%) + 12px) 1.6% round 0 0 60px 60px); } 99% { clip-path: inset(-100vmax 37% calc(100% - var(--to, 130%) - 60px) 1.6% round 0 0 60px 60px); }
     to { clip-path: inset(-100vmax -100vmax -100vmax -100vmax round 0); }
   }
   html.opening .plan { animation: settle calc(var(--open) + calc(.18s / var(--pace))) cubic-bezier(.7, 0, .22, 1) var(--go) backwards, put-away 1ms calc(var(--ready) + var(--swipe)) forwards; } @keyframes put-away { to { visibility: hidden; } }
@@ -400,6 +358,10 @@
 <style data-src="assets/css/type.css">
 :root{--t-statement: 20px/28px;--t-body: 17px/27px;--t-detail: 16px/22px;--t-small: 14px/21px;--t-name: 19px/23px;--big: clamp(28px,6.8vw,40px)}@media (min-width: 1000px){:root{--t-statement: 24px/35px;--t-body: 18px/29px}}@media (min-width: 1200px){:root{--big: 48px}}:root:root .masthead>h1{font-weight: 600;color: var(--ink)}:root:root .masthead>:is(.lede,.role){font: 400 var(--t-statement) var(--sans);color: var(--ink)}:root:root .masthead .hero-sub{color: var(--ink)}:root:root .ruled>h2:not(.visually-hidden){font-size: var(--big);line-height: 1;font-weight: 600;color: var(--ink)}:root:root :is(.ruled h3,.ruled .nm,main>.section>h2,.pk h3,.lt-panel:not(.lt-trial)>h2){font: 600 var(--t-name) var(--sans);letter-spacing: -.025em;color: var(--ink)}:root:root .onward{font: 500 var(--t-detail) var(--sans);letter-spacing: -.01em;color: var(--ink)}:root:root .ruled .pubs h3{font: 700 21px/28px var(--serif);letter-spacing: 0}:root:root :is(.ruled .tools .nm,.lt-form label,.eth-note b,.eth-note .refs-h){font: 600 var(--t-detail) var(--sans);letter-spacing: -.01em;color: var(--ink)}:root:root :is(.land .intro,.hero-why,.home-town,.about-body p,.gap-lede,.eth-body,.prose p,.prose li,.pk>p,.lt-panel:not(.lt-trial)>:is(p,.lt-note,.lt-instr)){font: 400 var(--t-body) var(--sans);color: var(--ink-2)}:root:root :is(.about-body,.prose) em{font-style: italic}:root:root :is(.ruled>:is(ul,ol):not(.ref-list)>li>p,.ruled .way .val,.posts .detail,.posts .detail li,.eth-note p){font: 400 var(--t-detail) var(--sans);letter-spacing: -.01em;color: var(--ink-2)}:root:root .ruled .pubs .authors{font: 400 var(--t-detail) var(--serif);color: var(--ink-2)}:root:root .ruled .pubs .authors strong{font-weight: 700;color: var(--ink)}:root:root :is(.date,.ruled .posts .date,.ruled .pubs .date,figcaption,figcaption span,.updated,.foot,.foot-row span,.foot-links a,.ref-list li,.ref-list .ref-n,.pk h3 span,.eth-note .refs li,.eth-note .refs li span,.eth-hint){font: 400 var(--t-small) var(--sans);letter-spacing: 0;color: var(--ink-2);font-variant-numeric: normal}:root:root :is(.date,.ruled .posts .date,.ruled .pubs .date,.ref-list .ref-n){font-variant-numeric: tabular-nums}:root:root .ref-list li i{font-style: italic}:root:root .ruled .pubs .venue{font: 400 var(--t-small) var(--serif);color: var(--ink-2)}:root:root .prose code{font-size: .88em;line-height: inherit}:root:root .prose strong{font-weight: 600;color: var(--ink)}:root:root :is(.lede,.prose,.eth-body,.ruled li p,.ref-list,figcaption,.eth-note .refs) a:not(.cite),:root:root :is(.ruled .cred,.ruled .meta a,.pk .copy){color: var(--accent)}:root:root :is(.lede,.prose,.eth-body,.ref-list,figcaption,.eth-note .refs) a:not(.cite){font: inherit}:root:root .ruled .cred{font: 500 var(--t-detail) var(--sans)}:root:root :is(.ruled .meta a,.pk .copy){font: 500 var(--t-small) var(--sans)}:root:root :is(.cite,.cite-sep){color: var(--ink-2)}@media (hover: hover){:root:root :is(.lede,.prose,.eth-body,.ref-list,figcaption,.eth-note .refs) a:not(.cite):hover{color: var(--ink)}}
 </style>
+<!-- @search: written by tools/search.py -->
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ellisacoustics.github.io/#website","name":"Ellis Acoustics","alternateName":["Max Ellis","ellisacoustics.github.io"],"url":"https://ellisacoustics.github.io/","inLanguage":"en-GB","publisher":{"@id":"https://ellisacoustics.github.io/#max-ellis"}},{"@type":"Person","@id":"https://ellisacoustics.github.io/#max-ellis","name":"Max Ellis","alternateName":"Max W. Ellis","url":"https://ellisacoustics.github.io/","image":"https://ellisacoustics.github.io/assets/images/max-ellis-portrait.jpg","description":"Defra-funded PhD candidate in psychoacoustics at the University of Salford, researching how people perceive drones and air taxis.","jobTitle":"PhD Candidate in Psychoacoustics","affiliation":{"@type":"CollegeOrUniversity","name":"University of Salford","url":"https://www.salford.ac.uk/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Abertay University"},{"@type":"CollegeOrUniversity","name":"University of Glasgow"},{"@type":"CollegeOrUniversity","name":"University of the West of Scotland"}],"memberOf":[{"@type":"Organization","name":"Institute of Acoustics"},{"@type":"Organization","name":"NASA Unmanned Aircraft Systems Noise Working Group"},{"@type":"Organization","name":"Noise Network Plus"}],"knowsAbout":["Psychoacoustics","Drone noise","eVTOL noise","Soundscapes","Auralization","Machine listening","Environmental noise","Machine learning"],"sameAs":["https://www.linkedin.com/in/psychoacoustic/","https://github.com/ellisacoustics","https://orcid.org/0009-0007-5909-854X","https://scholar.google.co.uk/citations?hl=en&user=KxviwY4AAAAJ","https://salford-repository.worktribe.com/person/4148451/max-ellis","https://www.salford.ac.uk/our-staff/max-ellis","https://soundfutures.salford.ac.uk/students/max-ellis/"]}]}</script>
+<!-- @search:end -->
 </head>
 <body>
 <script data-src="assets/js/pass.js">
@@ -747,7 +709,7 @@
     // One clock: a part of the page that arrived late over a slow line, or was shown again by a change of size, joins in where the rest have got to
     const together = () => {
       if (!document.getAnimations || root.classList.contains('waiting')) return;
-      const all = document.getAnimations().filter((a) => /^(pale|come|window|settle|unveil|put-away|fade|appear|line-draw|slide-off|fit|use-up|hold-still)$/.test(a.animationName) && a.playState !== 'paused');
+      const all = document.getAnimations().filter((a) => /^(pale|come|window|blueprint|in-blue|not-yet|settle|unveil|put-away|fade|appear|line-draw|slide-off|fit|use-up|hold-still)$/.test(a.animationName) && a.playState !== 'paused');
       const first = Math.min(...all.map((a) => a.startTime ?? Infinity));
       if (first < Infinity) all.forEach((a) => { if (a.startTime !== first) a.startTime = first; });
     };

@@ -10,6 +10,8 @@ Run from the repo root after editing assets/css/, assets/js/site.js or page text
      once for the whole site, so all pages share (and cache) the same two small files. Serving
      the type ourselves is what makes Mac, Windows, Linux, iOS and Android all look the same.
 
+  4. Writes what search engines and AI assistants read (tools/search.py, where the site's address is set).
+
 Sources stay where they are; the build rewrites the marked blocks in each page in place, so
 it is safe to run as often as you like.
 """
@@ -245,6 +247,11 @@ def main():
     for f in os.listdir(OUT) if os.path.isdir(OUT) else []:
         if f not in keep:
             os.remove(os.path.join(OUT, f))
+
+    # 4. what search engines read: robots.txt, sitemap.xml, llms.txt and the facts in each page's head
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import search
+    search.main()
 
 
 if __name__ == '__main__':

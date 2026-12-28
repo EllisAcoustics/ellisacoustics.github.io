@@ -1,4 +1,33 @@
+# Search engines are welcome, and so are AI assistants that answer with a link to the page.
+# The text, pictures and sounds may not be used to train AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+# Collect pages to train AI models
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: Timpibot
+Disallow: /
+
+# Collect pages for marketing databases
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: serpstatbot
+User-agent: Barkrowler
+Disallow: /
 
 Sitemap: https://ellisacoustics.github.io/sitemap.xml

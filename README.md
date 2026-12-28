@@ -26,7 +26,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 | [`index.html`](index.html) | Landing page: one question, who Max is and where to go next. It opens with the question put together piece by piece around a small window, which then grows into the page |
 | [`research.html`](research.html) | Research statement, method, interactive diagrams, publications, references |
 | [`about.html`](about.html) | Background, experience, education, collaborations, memberships, software, certificates |
-| [`listen.html`](listen.html) | Password-protected listening test; ratings stay in the browser until exported as CSV |
+| [`listen.html`](listen.html) | Password-protected listening test, kept out of search engines; ratings stay in the browser until exported as CSV |
 | [`press.html`](press.html) | Press and media resources |
 | [`contact.html`](contact.html) | Contact routes and the topics Max can speak on |
 | [`accessibility.html`](accessibility.html), [`privacy.html`](privacy.html), [`credits.html`](credits.html) | Accessibility statement, privacy notice, credits and licences |
@@ -68,11 +68,13 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 ├── docs/                       Asset licences and README screenshots
 ├── tools/
 │   ├── build.py                Inlines CSS/JS and subsets fonts into each page
+│   ├── search.py               What search engines read; the site’s address is set here
 │   ├── cv.html                 The CV itself: a two-page A4 document, written separately from the website
 │   ├── make_cv.py              Typesets the CV and lists anything on the site that it is missing
 │   ├── make_card.py            Renders the link-preview card (assets/images/og-card.png)
 │   └── qa/                     HTML lint, browser smoke test, contrast audit, text styles, next-page links, the way home
-├── favicon*, apple-touch-icon.png, robots.txt, sitemap.xml
+├── favicon*, apple-touch-icon.png
+├── robots.txt, sitemap.xml, llms.txt   For search engines and AI assistants (generated)
 └── Makefile                    Shortcuts for the commands below
 ```
 
