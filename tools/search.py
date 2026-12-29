@@ -135,7 +135,7 @@ Credit him as: Max Ellis, PhD Candidate in psychoacoustics, University of Salfor
 - [ORCID](https://orcid.org/0009-0007-5909-854X)
 - [Google Scholar](https://scholar.google.co.uk/citations?hl=en&user=KxviwY4AAAAJ)
 - [University of Salford Repository](https://salford-repository.worktribe.com/person/4148451/max-ellis)
-- [LinkedIn](https://www.linkedin.com/in/psychoacoustic/)
+- [LinkedIn](https://www.linkedin.com/in/ellisacoustics/)
 - [GitHub](https://github.com/ellisacoustics)
 
 ## Optional
@@ -157,7 +157,7 @@ PERSON = {
     'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': n} for n in ('Abertay University', 'University of Glasgow', 'University of the West of Scotland')],
     'memberOf': [{'@type': 'Organization', 'name': n} for n in ('Institute of Acoustics', 'NASA Unmanned Aircraft Systems Noise Working Group', 'Noise Network Plus')],
     'knowsAbout': ['Psychoacoustics', 'Drone noise', 'eVTOL noise', 'Soundscapes', 'Auralization', 'Machine listening', 'Environmental noise', 'Machine learning'],
-    'sameAs': ['https://www.linkedin.com/in/psychoacoustic/', 'https://github.com/ellisacoustics', 'https://orcid.org/0009-0007-5909-854X',
+    'sameAs': ['https://www.linkedin.com/in/ellisacoustics/', 'https://github.com/ellisacoustics', 'https://orcid.org/0009-0007-5909-854X',
                'https://scholar.google.co.uk/citations?hl=en&user=KxviwY4AAAAJ', 'https://salford-repository.worktribe.com/person/4148451/max-ellis',
                'https://www.salford.ac.uk/our-staff/max-ellis', 'https://soundfutures.salford.ac.uk/students/max-ellis/'],
 }
