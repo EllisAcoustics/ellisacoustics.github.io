@@ -30,4 +30,4 @@ User-agent: serpstatbot
 User-agent: Barkrowler
 Disallow: /
 
-Sitemap: https://ellisacoustics.github.io/sitemap.xml
+Sitemap: https://ellisacoustics.com/sitemap.xml

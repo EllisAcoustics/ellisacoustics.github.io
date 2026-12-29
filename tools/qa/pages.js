@@ -228,7 +228,7 @@ const links = async () => {
       for (const h of sources) {
         if (/^mailto:/.test(h)) { if (h !== 'mailto:M.Ellis7@salford.ac.uk') bad(name, `odd address ${h}`); continue; }
         if (/^tel:/.test(h)) { if (!/^tel:\+44\d{10}$/.test(h)) bad(name, `odd number ${h}`); continue; }
-        if (/^https?:/.test(h) && !h.startsWith('https://ellisacoustics.github.io')) {
+        if (/^https?:/.test(h) && !h.startsWith('https://ellisacoustics.com')) {
           try { const u = new URL(h); if (u.protocol !== 'https:' || !/^[\w-]+(\.[\w-]+)+$/.test(u.hostname) || /\s/.test(h)) throw 0; } catch (e) { bad(name, `odd address ${h}`); }
           if (at('target') === '_blank' && !/noopener/.test(at('rel') || '')) bad(name, `${h} opens a new tab without rel="noopener"`); continue;
         }

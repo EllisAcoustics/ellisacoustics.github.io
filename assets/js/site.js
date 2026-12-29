@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ellisacoustics.github.io: shared behaviour
+   ellisacoustics.com: shared behaviour
    The theme itself is set by a tiny inline script in each page's <head>, so
    the page never flashes the wrong colours. This file adds the switch, keeps
    the browser bar in step with it, and says hello in the console.
@@ -283,7 +283,7 @@
   // For the developers who open the console
   try {
     console.log(
-      '%c▁▂▃▅▇█▇▅▃▂▁▂▃▅▇▅▃▂▁  Max Ellis · psychoacoustics\n%cHand-built: no frameworks, no trackers, no cookies.\nLooking for someone who can hear the future? ellisacoustics.github.io/contact',
+      '%c▁▂▃▅▇█▇▅▃▂▁▂▃▅▇▅▃▂▁  Max Ellis · psychoacoustics\n%cHand-built: no frameworks, no trackers, no cookies.\nLooking for someone who can hear the future? ellisacoustics.com/contact',
       'font: 600 13px ui-monospace, monospace; color: #3FAE3A',
       'font: 12px ui-monospace, monospace; color: inherit'
     );

@@ -6,16 +6,16 @@ Credit him as: Max Ellis, PhD Candidate in psychoacoustics, University of Salfor
 
 ## Pages
 
-- [Home](https://ellisacoustics.github.io/): who Max Ellis is, and what the research is for
-- [Research](https://ellisacoustics.github.io/research): auralizations, listening tests, perception-influenced design, predictive models, papers and references
-- [About](https://ellisacoustics.github.io/about): background, experience, education, collaborations, working groups, software and certifications
-- [Contact](https://ellisacoustics.github.io/contact): interviews, talks, expert comment and research collaboration
-- [Press kit](https://ellisacoustics.github.io/press): how to credit him, a short and a full bio to copy, and photos to download
-- [CV (PDF)](https://ellisacoustics.github.io/cv/Max-Ellis-CV.pdf)
+- [Home](https://ellisacoustics.com/): who Max Ellis is, and what the research is for
+- [Research](https://ellisacoustics.com/research): auralizations, listening tests, perception-influenced design, predictive models, papers and references
+- [About](https://ellisacoustics.com/about): background, experience, education, collaborations, working groups, software and certifications
+- [Contact](https://ellisacoustics.com/contact): interviews, talks, expert comment and research collaboration
+- [Press kit](https://ellisacoustics.com/press): how to credit him, a short and a full bio to copy, and photos to download
+- [CV (PDF)](https://ellisacoustics.com/cv/Max-Ellis-CV.pdf)
 
 ## Papers
 
-- [Comparing a General Sound Quality Metric for Aircraft Noise Using a Pre-Trained Neural Network Model to Traditional Psychoacoustics](https://doi.org/10.17866/rd.salford.34893057): T. Lobato, T. Kamper-Schley, R. Sottek, M. C. Green, M. W. Ellis, A. J. Torija (2026). Quiet Drones 2026, Delft. [PDF](https://ellisacoustics.github.io/papers/Lobato-et-al-2026-QuietDrones.pdf)
+- [Comparing a General Sound Quality Metric for Aircraft Noise Using a Pre-Trained Neural Network Model to Traditional Psychoacoustics](https://doi.org/10.17866/rd.salford.34893057): T. Lobato, T. Kamper-Schley, R. Sottek, M. C. Green, M. W. Ellis, A. J. Torija (2026). Quiet Drones 2026, Delft. [PDF](https://ellisacoustics.com/papers/Lobato-et-al-2026-QuietDrones.pdf)
 - [Comparison of Deep Learning and Psychoacoustic Models to Predict UAV Noise Impact in Soundscapes](https://doi.org/10.61782/fa.2025.0235): M. W. Ellis, M. C. Green, M. J. B. Lotinga, A. J. Torija (2025). Forum Acusticum EuroNoise 2025, Málaga. [PDF](https://dael.euracoustics.org/confs/fa2025/data/articles/000235.pdf)
 
 ## Topics he can speak on
@@ -37,6 +37,6 @@ Credit him as: Max Ellis, PhD Candidate in psychoacoustics, University of Salfor
 
 ## Optional
 
-- [Accessibility](https://ellisacoustics.github.io/accessibility)
-- [Privacy](https://ellisacoustics.github.io/privacy): no cookies, no analytics
-- [Credits](https://ellisacoustics.github.io/credits): images, typefaces and licences
+- [Accessibility](https://ellisacoustics.com/accessibility)
+- [Privacy](https://ellisacoustics.com/privacy): no cookies, no analytics
+- [Credits](https://ellisacoustics.com/credits): images, typefaces and licences

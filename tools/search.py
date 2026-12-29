@@ -7,7 +7,7 @@ domain in the repository's Settings > Pages (GitHub sends visitors and search en
 """
 import datetime, html, json, os, re, subprocess
 
-BASE = 'https://ellisacoustics.github.io'
+BASE = 'https://ellisacoustics.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pages that may be found, in order of importance. The listening test is private: it stays out (and says noindex itself)

@@ -1,10 +1,10 @@
 <div align="center">
 
-# ellisacoustics.github.io
+# ellisacoustics.com
 
 **The personal site and living CV of Max Ellis, psychoacoustician.**
 
-[**ellisacoustics.github.io**](https://ellisacoustics.github.io) · [Download the CV (PDF)](cv/Max-Ellis-CV.pdf)
+[**ellisacoustics.com**](https://ellisacoustics.com) · [Download the CV (PDF)](cv/Max-Ellis-CV.pdf)
 
 ![Hosted on GitHub Pages](https://img.shields.io/badge/hosted_on-GitHub_Pages-222?logo=github)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-2a9d8f)
@@ -100,4 +100,4 @@ publishes the site through GitHub Pages.
 - Source code (HTML, CSS, JavaScript, build scripts): [MIT](LICENSE).
 - Text, photographs, the CV and the publication PDF are © Max Ellis, all rights reserved.
 - Third-party logos remain the property of their owners; fonts and icon sets and their licences are listed in
-  [`docs/asset-credits.md`](docs/asset-credits.md) and on the [credits page](https://ellisacoustics.github.io/credits.html).
+  [`docs/asset-credits.md`](docs/asset-credits.md) and on the [credits page](https://ellisacoustics.com/credits.html).
