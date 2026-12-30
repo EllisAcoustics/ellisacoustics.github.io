@@ -1348,7 +1348,7 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
         const warmMenu = async () => {
           const links = [...document.querySelectorAll('.home, .links .main a')];
           const pages = await Promise.all(links.map(warm));
-          const starts = pages.flatMap((page) => [...(page ?? '').matchAll(/<link rel="preload" href="([^"]+)"/g)]);
+          const starts = pages.flatMap((page) => [...(page ?? '').matchAll(/<link rel="preload" href="([\w./-]+)"/g)]);
           await Promise.all(starts.map(([, file]) => get(new URL(file, location.origin).href)));
           warm(document.querySelector('main a[href$="CV.pdf"]'));
         };
