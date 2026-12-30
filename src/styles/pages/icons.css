@@ -1,0 +1,539 @@
+/* The animated icons on Research and Contact (src/drawings/icons). Each drawing carries its own
+   name as a class, and its parts are coloured by what they are: the sound of a drone, a question, a
+   green tick. */
+.icon * {
+  transform-box: view-box;
+}
+.fine * {
+  /* a small aircraft inside a drawing keeps the same thin line at any size */
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.2px;
+}
+.air-taxi .fine * {
+  stroke-width: 1.5px;
+}
+
+/* ---------- Aircraft: they hover, their rotors spin, and their sound spreads ---------- */
+.hovers {
+  animation: hover 2.6s ease-in-out infinite;
+}
+@keyframes hover {
+  50% {
+    transform: translate(0.6px, -1.6px);
+  }
+}
+.rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  color: var(--sky);
+  animation: rotor 0.16s linear infinite;
+}
+.rotor + .rotor {
+  animation-delay: -0.08s;
+}
+@keyframes rotor {
+  50% {
+    transform: scaleX(0.2);
+  }
+}
+.wave {
+  opacity: 0;
+  animation: wave 1.4s ease-out infinite;
+}
+@keyframes wave {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+:is(.drone, .air-taxi) .wave {
+  color: var(--sky);
+}
+
+/* What is recorded at 25 metres is solid; what is made from it at 50 is dashed, its sound on the
+   way to the receiver */
+.recorded {
+  color: var(--plum);
+}
+.recreated {
+  color: var(--sky);
+}
+path.recreated {
+  stroke-dasharray: 2.4 2.6;
+  animation: on-its-way 1s linear infinite;
+}
+@keyframes on-its-way {
+  to {
+    stroke-dashoffset: -5;
+  }
+}
+
+/* ---------- Colours that go through the seven steps ---------- */
+@keyframes steps-1 {
+  0% {
+    color: var(--step-1);
+  }
+  14.28% {
+    color: var(--step-2);
+  }
+  28.57% {
+    color: var(--step-3);
+  }
+  42.85% {
+    color: var(--step-4);
+  }
+  57.14% {
+    color: var(--step-5);
+  }
+  71.42% {
+    color: var(--step-6);
+  }
+  85.71% {
+    color: var(--step-7);
+  }
+}
+/* three at a time move three steps on */
+@keyframes steps-3 {
+  0% {
+    color: var(--step-1);
+  }
+  14.29% {
+    color: var(--step-4);
+  }
+  28.57% {
+    color: var(--step-7);
+  }
+  42.86% {
+    color: var(--step-3);
+  }
+  57.14% {
+    color: var(--step-6);
+  }
+  71.43% {
+    color: var(--step-2);
+  }
+  85.71% {
+    color: var(--step-5);
+  }
+}
+
+/* ---------- Loudspeakers and headphones ---------- */
+.ring-of-loudspeakers .wave {
+  animation:
+    from-speaker 1.8s ease-out infinite,
+    steps-3 12.6s step-end infinite;
+}
+@keyframes from-speaker {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.listener-in-headphones .wave {
+  animation:
+    to-ear 1.8s ease-in infinite,
+    steps-3 12.6s step-end infinite;
+}
+@keyframes to-ear {
+  0% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+.reaction {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: reaction 4.8s ease-out infinite;
+}
+@keyframes reaction {
+  0% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.6);
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: translateY(-2.5px);
+  }
+}
+.question {
+  color: var(--gold);
+}
+.happy {
+  color: var(--green);
+  animation-delay: 1.2s;
+}
+.sad {
+  color: var(--blue);
+  animation-delay: 2.4s;
+}
+.exclamation {
+  color: var(--purple);
+  animation-delay: 3.6s;
+}
+
+/* ---------- Scatter plot: the dots light up at random, each with a ring spreading from it (scripts/research/scatter-plot.js) ---------- */
+.dot * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dot .off {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.4;
+}
+.dot .on {
+  fill: var(--colour);
+  stroke: none;
+  opacity: 0;
+}
+.dot .ring {
+  stroke: var(--colour);
+  stroke-width: 0.6;
+  opacity: 0;
+}
+@media (scripting: none) {
+  .dot .on {
+    opacity: 1;
+  }
+}
+
+/* ---------- Findings: lines are written, a tick is stamped, the page is turned ---------- */
+.findings .page {
+  transform-origin: 10px 31px;
+  animation: page 5.4s ease-in-out infinite;
+}
+@keyframes page {
+  0%,
+  70% {
+    transform: none;
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-6px, 1px) rotate(-14deg);
+    opacity: 0;
+  }
+  81% {
+    transform: translate(8px, 0);
+    opacity: 0;
+  }
+  93%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.findings .line {
+  stroke-dasharray: 14;
+  animation: 5.4s linear infinite line-1;
+}
+.findings .line + .line {
+  animation-name: line-2;
+}
+.findings .line + .line + .line {
+  animation-name: line-3;
+}
+@keyframes line-1 {
+  0%,
+  2% {
+    stroke-dashoffset: 14;
+  }
+  12%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  81%,
+  100% {
+    stroke-dashoffset: 14;
+  }
+}
+@keyframes line-2 {
+  0%,
+  12% {
+    stroke-dashoffset: 14;
+  }
+  22%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  81%,
+  100% {
+    stroke-dashoffset: 14;
+  }
+}
+@keyframes line-3 {
+  0%,
+  22% {
+    stroke-dashoffset: 14;
+  }
+  29%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  81%,
+  100% {
+    stroke-dashoffset: 14;
+  }
+}
+.findings .badge {
+  transform-origin: 29px 26px;
+  color: var(--green);
+  animation: badge 5.4s ease-out infinite;
+}
+@keyframes badge {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  44%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  81%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+.findings .tick-mark {
+  stroke-dasharray: 8;
+  animation: tick-mark 5.4s ease-out infinite;
+}
+@keyframes tick-mark {
+  0%,
+  42% {
+    stroke-dashoffset: 8;
+  }
+  52%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  81%,
+  100% {
+    stroke-dashoffset: 8;
+  }
+}
+
+/* ---------- Contact: what I am open to ---------- */
+.press-pass .swings {
+  transform-origin: 16px 3px;
+  animation: swing 2.6s ease-in-out infinite;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.press-pass .head {
+  animation: steps-1 7s steps(1) infinite;
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.6s ease-out infinite;
+}
+.press-pass .pulse {
+  animation:
+    steps-1 7s steps(1) infinite,
+    pulse 1s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.microphone .wave {
+  color: var(--teal);
+}
+.newspaper .line {
+  color: var(--green);
+  stroke-dasharray: 13;
+  animation: print 3.6s linear infinite;
+}
+.newspaper .line:nth-of-type(4) {
+  animation-delay: 0.25s;
+}
+.newspaper .line:nth-of-type(5) {
+  animation-delay: 0.5s;
+}
+.newspaper .line:nth-of-type(6) {
+  animation-delay: 0.75s;
+}
+@keyframes print {
+  0% {
+    stroke-dashoffset: 13;
+  }
+  25%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -13;
+  }
+}
+.overlapping-circles circle {
+  --way: 1;
+  animation: meet 3s ease-in-out infinite;
+}
+.overlapping-circles circle:first-child {
+  --way: -1;
+  color: var(--purple);
+}
+@keyframes meet {
+  0%,
+  100% {
+    transform: translateX(calc(var(--way) * 2.5px));
+  }
+  50% {
+    transform: translateX(calc(var(--way) * -0.5px));
+  }
+}
+.presenter .chart {
+  color: var(--teal);
+  stroke-dasharray: 22;
+  animation: chart 3s ease-in-out infinite;
+}
+@keyframes chart {
+  0% {
+    stroke-dashoffset: 22;
+  }
+  45%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -22;
+  }
+}
+.presenter .points {
+  transform-origin: 5.5px 13.5px;
+  animation: point 2.6s ease-in-out infinite;
+}
+.presenter .stick {
+  color: var(--ink-2);
+}
+@keyframes point {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(-9deg);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+.briefcase :is(.pulse, .lock) {
+  color: var(--amber);
+}
+
+/* ---------- Contact: what I can speak on ---------- */
+.brain :is(.cortex, .wave) {
+  color: var(--pink);
+}
+.ear .sound path {
+  opacity: 0;
+  animation:
+    out-of-ear 2.1s ease-out infinite,
+    steps-1 14.7s step-end infinite;
+}
+.ear .sound path:nth-child(2) {
+  animation-delay:
+    0.35s,
+    -1.75s;
+}
+.ear .sound path:nth-child(3) {
+  animation-delay:
+    0.7s,
+    -3.5s;
+}
+@keyframes out-of-ear {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Still: out of sight (scripts/research/rest-icons.js), for less motion, and on paper ---------- */
+.icon.rest * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon * {
+    animation: none !important;
+  }
+  .wave {
+    opacity: 0.6;
+  }
+  .reaction,
+  .dot .on,
+  .ear .sound path {
+    opacity: 1;
+  }
+  .ear .sound path {
+    color: var(--accent);
+  }
+  .press-pass .pulse {
+    opacity: 0;
+  }
+}
+@media print {
+  .wave {
+    opacity: 0.6;
+  }
+  .dot .on {
+    opacity: 1;
+  }
+}

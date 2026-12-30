@@ -1,0 +1,35 @@
+{# The sign of a link: an arrow to the top right. It says nothing a screen reader needs #}
+{% macro arrow() -%}
+<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 10.5L10.5 1.5M3 1.5h7.5V9"/></svg>
+{%- endmacro %}
+
+{# The logo of an organisation or a tool, by its file in assets/logos without "-logo". With dark=True there is a second file for dark
+   mode, and only one of them is ever shown; with one_ink=True it is in one colour, and turns white by itself #}
+{% macro logo(file, name, width, height, dark=False, one_ink=False, tip=False) -%}
+{% set stem, kind = file.rsplit('.', 1) -%}
+{% for class, suffix in ([('on-light', ''), ('on-dark', '-dark')] if dark else [('one-ink' if one_ink else '', '')]) -%}
+<img{% if class %} class="{{ class }}"{% endif %} src="assets/logos/{{ stem }}-logo{{ suffix }}.{{ kind }}" width="{{ width }}" height="{{ height }}" alt="{{ name | e }} logo"{% if tip %} title="{{ name | e }}"{% endif %} loading="lazy" decoding="async">
+{%- if not loop.last %}
+
+{% endif %}
+{%- endfor %}
+{%- endmacro %}
+
+{# A link that opens beside the page, and says so to a screen reader (the hint is in footer.html) #}
+{% macro new_tab(href, text) -%}
+<a href="{{ href }}" target="_blank" rel="noopener" aria-describedby="new-tab">{{ text }}</a>
+{%- endmacro %}
+
+{# The proof of a course #}
+{% macro credential(course, href) -%}
+<a class="credential" href="{{ href }}" target="_blank" rel="noopener" aria-label="Show credential: {{ course }}" aria-describedby="new-tab">Show credential{{ arrow() }}</a>
+{%- endmacro %}
+
+{# Pointers to the list of references on Research, each as (number, address, source) #}
+{% macro cite() -%}
+<sup>
+{%- for number, href, source in varargs -%}
+<a class="cite" href="{{ href }}" title="{{ source }}" aria-label="{{ number }}, source: {{ source }}">{{ number }}</a>{{ ',' if not loop.last }}
+{%- endfor -%}
+</sup>
+{%- endmacro %}

@@ -1,0 +1,193 @@
+/* ---------- The statement ---------- */
+.hero {
+  margin-top: 25px;
+  container-type: inline-size;
+}
+.statement {
+  color: var(--ink);
+  font: 400 max(22px, calc(100cqi / 21.43 - 4px)) / 1.16 var(--serif);
+  text-wrap: wrap;
+}
+.statement :is(span, .green) {
+  white-space: nowrap; /* a coloured term never splits across two lines */
+}
+.statement .green {
+  color: var(--green);
+}
+.statement .blue {
+  color: var(--accent);
+}
+.statement .purple {
+  color: var(--drone);
+}
+.statement .teal {
+  color: var(--teal);
+}
+.why-now {
+  margin-top: 36px;
+}
+
+/* ---------- Numbered sources ---------- */
+sup {
+  margin-left: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cite {
+  color: inherit;
+}
+.cite + .cite {
+  margin-left: 1px;
+}
+.references {
+  display: grid;
+  gap: 6px;
+}
+.references li {
+  display: grid;
+  grid-template-columns: 2.4ch minmax(0, 1fr);
+  gap: 0 8px;
+}
+.references .number {
+  text-align: right;
+}
+.references p {
+  overflow-wrap: anywhere;
+}
+.references i {
+  font-style: italic;
+}
+.references li:target {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  border-radius: var(--radius);
+  animation: flash 1.8s var(--ease-out);
+}
+@keyframes flash {
+  from {
+    outline-color: var(--accent);
+  }
+}
+
+/* ---------- Words and diagrams ---------- */
+.with-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+#ethos .diagram + .body {
+  margin-top: 9px;
+}
+.by-touch {
+  display: none;
+}
+@media (hover: none) {
+  .by-touch {
+    display: inline;
+  }
+  .by-mouse {
+    display: none;
+  }
+}
+
+/* ---------- The method: icons drawn on 40 units ---------- */
+.icon {
+  width: 48px;
+  height: 41px;
+  margin-block: 1.5px;
+}
+
+/* ---------- Papers ---------- */
+.ruled > .papers {
+  grid-template-columns: minmax(0, 1fr);
+}
+.papers > li {
+  display: grid;
+  align-content: start;
+  gap: 14px 24px;
+  padding: 11px 0 40px;
+}
+.authors {
+  margin-top: 12px;
+  text-wrap: balance;
+}
+.venue {
+  margin-top: 4px;
+  text-wrap: wrap;
+}
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 12px;
+}
+.paper-links a {
+  min-width: 24px;
+  min-height: 24px;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .hero {
+    margin-top: 26px;
+  }
+}
+@media (min-width: 1200px) {
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--mid);
+    margin-top: 30px;
+  }
+  .statement {
+    font-size: clamp(28px, 2.4vw, 44px);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .why-now {
+    margin-top: 5px;
+  }
+  /* the words above, the drawing across the page */
+  .with-diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px var(--mid);
+  }
+  .with-diagram .diagram {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  #ethos .diagram + .body {
+    margin-top: 0;
+  }
+  .ruled > .papers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mid);
+  }
+  .venue {
+    text-wrap: balance;
+  }
+  .references {
+    display: block;
+    columns: 2;
+    column-gap: var(--mid);
+  }
+  .references li {
+    margin-bottom: 9px;
+    break-inside: avoid;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .references li:target {
+    outline-color: var(--accent);
+    animation: none;
+  }
+}

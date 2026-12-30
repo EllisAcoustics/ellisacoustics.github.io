@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set title = 'Accessibility | Ellis Acoustics' %}
+{% set description = 'Accessibility statement for ellisacoustics.com: what has been done, known limitations and how to ask for help.' %}
+{% set styles = ['prose'] %}
+
+{% block masthead %}
+<h1>Accessibility</h1>
+<p class="lede">I want everyone to be able to use this site, whatever device, settings or assistive technology they&nbsp;use.</p>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+  <section class="section" aria-labelledby="aim-h">
+    <h2 id="aim-h">The aim</h2>
+    <div class="body">
+      <p>The site is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level&nbsp;AA.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="done-h">
+    <h2 id="done-h">What’s in place</h2>
+    <div class="body">
+      <ul>
+        <li>Text contrast meets AA in both light and dark mode, checked on every&nbsp;page.</li>
+        <li>Everything works with a keyboard, with a visible focus ring and a “Skip to content” link on every&nbsp;page.</li>
+        <li>Every photo, icon, logo and diagram is described for screen readers; marks that only decorate are hidden from&nbsp;them.</li>
+        <li>If your device asks for reduced motion, the icons, diagrams and aircraft stay still, and the home page appears without its opening animation. For everyone else, the opening and the move from page to page play through, in under four seconds, and a button pauses the&nbsp;aircraft.</li>
+        <li>Windows high-contrast and other forced-colour modes keep every button, box and selected option&nbsp;visible.</li>
+        <li>Pages reflow from 320 pixels wide upwards with no sideways scrolling, and text can be zoomed to&nbsp;200%.</li>
+        <li>Sound on the Listen page never plays until you press play, and you can stop it at any&nbsp;time.</li>
+        <li>The CV is a tagged PDF: screen readers can read its headings, lists and links in&nbsp;order.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="limits-h">
+    <h2 id="limits-h">Known limitations</h2>
+    <div class="body">
+      <ul>
+        <li>The <a href="listen">Listen</a> page is about sound, and the test asks you to rate what you hear, so it has no text&nbsp;equivalent.</li>
+        <li>Papers on publishers’ sites follow those publishers’ own&nbsp;accessibility.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tested-h">
+    <h2 id="tested-h">How it was tested</h2>
+    <div class="body">
+      <p>Automated checks for contrast, names, headings and layout on every page and width; keyboard-only use; Windows high-contrast emulation; and light and dark&nbsp;mode.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="help-h">
+    <h2 id="help-h">Getting help</h2>
+    <div class="body">
+      <p>If anything is hard to use, or you need content in another format, email <a href="mailto:M.Ellis7@salford.ac.uk">M.Ellis7@salford.ac.uk</a> and I’ll reply within a few working&nbsp;days.</p>
+    </div>
+  </section>
+
+  <p class="updated">Last updated 30 December&nbsp;2026</p>
+</main>
+{% endblock %}

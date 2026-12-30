@@ -1,257 +1,256 @@
-"""Make every page load in about one round trip.
+"""Builds the site: src/ goes in, the pages at the top of the repository come out.
 
-Run from the repo root after editing assets/css/, assets/js/site.js or page text:  python3 tools/build.py
+    pip install -r tools/requirements.txt
+    python3 tools/build.py
 
-  1. Inlines assets/css/site.css, assets/css/sections.css and assets/js/site.js into each page, so the browser
-     needs nothing else before it can paint (the page itself is the only blocking request).
-  2. Cuts the Sourcerer serif down to exactly the characters each page uses, as WOFF2,
-     and preloads those files so the serif arrives alongside the HTML.
-  3. Cuts Inter (body text) and Geist Mono (labels) down to every character any page can show,
-     once for the whole site, so all pages share (and cache) the same two small files. Serving
-     the type ourselves is what makes Mac, Windows, Linux, iOS and Android all look the same.
+  src/pages/      one template a page: its title, description and words
+  src/layout/     what pages share: the frame, the menu, the footer, and macros for logos, arrows and links
+  src/drawings/   every icon, logo and diagram that is drawn in the page itself (SVG)
+  src/styles/     the stylesheets, in the order of STYLES below; src/styles/pages/ holds what only one page needs
+  src/scripts/    the scripts, one job to a file
 
-  4. Writes what search engines and AI assistants read (tools/search.py, where the site's address is set).
-
-Sources stay where they are; the build rewrites the marked blocks in each page in place, so
-it is safe to run as often as you like.
+Each page carries its own styles and scripts, so it is the only thing the browser has to wait for. It gets no rule it does not
+use (stylesheet.py). The typefaces are cut down to the characters the site shows, and served from here so that every device
+shows the same ones. Then robots.txt, sitemap.xml and llms.txt are written (search.py, where the site's address is set).
 """
-import hashlib, html, os, re, sys
+
+import hashlib
+import html
+import os
+import re
+
+import jinja2
+from fontTools import subset
+
+import search
+import stylesheet
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(ROOT)
-try:
-    import brotli  # noqa: F401
-except ImportError:
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'vendor'))
-from fontTools import subset
-from fontTools.ttLib import TTFont
+SRC = os.path.join(ROOT, 'src')
 
-PAGES = ['index', 'research', 'about', 'contact', 'press', 'listen', 'privacy', 'accessibility', 'credits', '404']
-FACES = {  # face key -> (source file, weight, style)
-    'regular': ('assets/fonts/sourcerer-regular.woff', 400, 'normal'),
-    'italic': ('assets/fonts/sourcerer-italic.woff', 400, 'italic'),
-    'bold': ('assets/fonts/sourcerer-bold.woff', 700, 'normal'),
+# Every page: its name in menus and search results, and the page its last link leads to
+PAGES = {
+    'index': ('Home', None),
+    'research': ('Research', 'about'),
+    'about': ('About', 'listen'),
+    'listen': ('Listen', 'contact'),
+    'contact': ('Contact', 'index'),
+    'press': ('Press kit', 'contact'),
+    'privacy': ('Privacy', 'accessibility'),
+    'accessibility': ('Accessibility', 'credits'),
+    'credits': ('Image credits', 'index'),
+    '404': ('Page not found', None),
 }
-# Faces each page sets in the serif (found by checking computed styles on every element)
-USES = {'research': ['regular', 'italic', 'bold']}
-OUT = 'assets/fonts/sub'
-# Sans and mono, shared by every page: (key, source, family, style, preload: on every page, or on which)
-SHARED = [
-    ('sans', 'assets/fonts/inter-variable.woff2', 'Inter', 'normal', True),
-    ('sans-italic', 'assets/fonts/inter-variable-italic.woff2', 'Inter', 'italic', ['index']),      # Home's opening waits for its headline's typeface
-    ('mono', 'assets/fonts/geist-mono-variable.woff2', 'Geist Mono', 'normal', False),   # code samples only, so not preloaded
-]
-SHARED_EXTRA = set('–—‘’“”…·×→←↗↘↑↓°±²³µ€£©®™−≈≤≥✓')
-# Arial (Windows, Mac), Liberation Sans / Arimo (Linux) and Helvetica stretched to Inter's size,
-# so text barely moves in the moment before Inter arrives.
-FALLBACK = ('  @font-face { font-family: "Inter fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), '
-            'local("Arimo"), local("Helvetica"); size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.5%; '
-            'line-gap-override: 0%; }')
-# The same for the serif: Times stretched to Sourcerer's size, on the pages that use it
-SERIF_FALLBACK = ('  @font-face { font-family: "Sourcerer fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), '
-                  'local("Liberation Serif"), local("Tinos"); size-adjust: 111.1%; ascent-override: 72%; descent-override: 18%; '
-                  'line-gap-override: 0%; }')
+NAMES = {page: name for page, (name, _) in PAGES.items()}
+
+# The stylesheets every page starts from, and those that come after its own. Later ones win
+STYLES = ['tokens', 'base', 'navigation', 'page-change', 'sections']
+LAST = ['text', 'print']
+
+# ---------- Typefaces ----------
+FONTS = 'assets/fonts/sub'
+SANS = {
+    'sans': ('inter-variable.woff2', 'Inter', 'normal'),
+    'sans-italic': ('inter-variable-italic.woff2', 'Inter', 'italic'),
+    'mono': ('geist-mono-variable.woff2', 'Geist Mono', 'normal'),
+}
+SERIF = {
+    'serif': ('sourcerer-regular.woff', 400, 'normal'),
+    'serif-italic': ('sourcerer-italic.woff', 400, 'italic'),
+    'serif-bold': ('sourcerer-bold.woff', 700, 'normal'),
+}
+# Fetched along with the page, because they are in its first screen. Home's opening waits for its headline's typeface
+PRELOAD = {'index': ['sans', 'sans-italic'], 'research': ['sans', *SERIF]}
+# Fonts every device has, stretched to the size of ours, so that text barely moves in the moment before ours arrive
+STAND_INS = {
+    'Inter': '''@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+''',
+    'Sourcerer': '''@font-face {
+  font-family: "Sourcerer fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 111.1%;
+  ascent-override: 72%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}
+''',
+}
+ALWAYS = {chr(c) for c in range(0x20, 0x7F)} | set('–—‘’“”…·×→←↗↘↑↓°±²³µ€£©®™−≈≤≥✓')
+SANS_FEATURES = 'kern liga calt ccmp locl mark mkmk rvrn case tnum lnum pnum frac numr dnom sups subs'.split()
+SERIF_FEATURES = 'kern liga calt onum lnum tnum case'.split()
 
 
-def page_chars(src):
-    """Every character the page could show: its text, attributes and script strings, plus ASCII."""
-    text = html.unescape(re.sub(r'<[^>]+>', ' ', src)) + ' ' + html.unescape(src)
-    chars = {c for c in text if ord(c) >= 0x20}
-    chars |= {chr(c) for c in range(0x20, 0x7f)}
-    chars |= set('–—‘’“”…·×→←↗°')
-    return ''.join(sorted(chars))
+def cut(name, source, characters, features, names=()):
+    """A typeface with only these characters. Its address changes with its content, so browsers may keep it for good."""
+    options = subset.Options(flavor='woff2', hinting=False, desubroutinize=True, notdef_outline=True)
+    options.layout_features, options.name_IDs = features, list(names)
+    options.drop_tables += ['meta']
+    font = subset.load_font(os.path.join(ROOT, 'assets/fonts', source), options)
+    cutter = subset.Subsetter(options)
+    cutter.populate(text=''.join(sorted(characters)))
+    cutter.subset(font)
+    draft = os.path.join(ROOT, FONTS, name + '.draft')
+    subset.save_font(font, draft, options)
+    with open(draft, 'rb') as f:
+        digest = hashlib.sha1(f.read()).hexdigest()[:8]
+    path = f'{FONTS}/{name}.{digest}.woff2'
+    os.replace(draft, os.path.join(ROOT, path))
+    return path
 
 
-SAFETY = set('0123456789 .,:;!?\'"()[]-–—‘’“”…&%/+')
+def font_face(family, path, weight, style):
+    return (
+        f'@font-face {{\n  font-family: "{family}";\n  src: url("{path}") format("woff2");\n'
+        f'  font-weight: {weight};\n  font-style: {style};\n  font-display: swap;\n}}\n'
+    )
 
 
-def serif_chars(page):
-    """The characters each face really sets on the page, read from computed styles in a headless
-    browser after the page's scripts have run (so drawn charts and hidden panels count too).
-    Returns None when Playwright isn't available; the build then falls back to page_chars()."""
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        return None
-    js = """() => { const o = {regular: '', italic: '', bold: ''};
-      for (const e of document.querySelectorAll('body *')) {
-        const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('');
-        if (!t.trim()) continue;
-        const s = getComputedStyle(e);
-        if (!/Sourcerer/.test(s.fontFamily.split(',')[0])) continue;
-        o[s.fontStyle === 'italic' ? 'italic' : (+s.fontWeight >= 600 ? 'bold' : 'regular')] += t;
-      } return o; }"""
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        out = {}
-        for theme in ('light', 'dark'):
-            for w in (390, 1280):
-                pg = b.new_page(viewport={'width': w, 'height': 900}, color_scheme=theme)
-                pg.goto('file://' + os.path.join(ROOT, page + '.html'))
-                pg.wait_for_timeout(600)
-                for k, v in pg.evaluate(js).items():
-                    out[k] = out.get(k, '') + v
-                pg.close()
-        b.close()
-    return {k: ''.join(sorted(set(v) | SAFETY)) for k, v in out.items()}
+# ---------- Pages ----------
+def read(*path):
+    with open(os.path.join(SRC, *path), encoding='utf-8') as f:
+        return f.read()
 
 
-def make_subset(face, chars, page):
-    src = FACES[face][0]
-    opts = subset.Options()
-    opts.flavor = 'woff2'
-    opts.layout_features = ['kern', 'liga', 'calt', 'onum', 'lnum', 'tnum', 'case']
-    opts.hinting = False
-    opts.desubroutinize = True
-    opts.name_IDs = []
-    opts.notdef_outline = True
-    font = subset.load_font(src, opts)
-    sub = subset.Subsetter(opts)
-    sub.populate(text=chars)
-    sub.subset(font)
-    os.makedirs(OUT, exist_ok=True)
-    tmp = os.path.join(OUT, f'_{page}-{face}.woff2')
-    subset.save_font(font, tmp, opts)
-    data = open(tmp, 'rb').read()
-    name = f'{page}-{face}.{hashlib.sha1(data).hexdigest()[:8]}.woff2'
-    os.replace(tmp, os.path.join(OUT, name))
-    return name, len(data)
+def drawing(name, label='', classes=''):
+    """A drawing from src/drawings, in the page. With a label it is a picture with that description; without, it is decoration."""
+    head, rest = read('drawings', name + '.svg').strip().split('>', 1)
+    if classes:
+        head = (
+            head.replace('class="', f'class="{classes} ')
+            if 'class="' in head
+            else head.replace('<svg', f'<svg class="{classes}"')
+        )
+    if label:
+        head += f' role="img" aria-label="{html.escape(label)}"'
+    elif 'role=' not in head:
+        head += ' aria-hidden="true"'
+    return f'{head}>{rest}'
 
 
-def make_shared(key, src, chars):
-    """One subset of a variable face for the whole site (axes kept, so every weight still works)."""
-    opts = subset.Options()
-    opts.flavor = 'woff2'
-    opts.layout_features = ['kern', 'liga', 'calt', 'ccmp', 'locl', 'mark', 'mkmk', 'rvrn', 'case',
-                            'tnum', 'lnum', 'pnum', 'frac', 'numr', 'dnom', 'sups', 'subs']
-    opts.hinting = False
-    opts.desubroutinize = True
-    opts.name_IDs = [0, 1, 2, 3, 4, 5, 6]
-    opts.notdef_outline = True
-    font = subset.load_font(src, opts)
-    sub = subset.Subsetter(opts)
-    sub.populate(text=chars)
-    sub.subset(font)
-    os.makedirs(OUT, exist_ok=True)
-    tmp = os.path.join(OUT, f'_{key}.woff2')
-    subset.save_font(font, tmp, opts)
-    data = open(tmp, 'rb').read()
-    name = f'{key}.{hashlib.sha1(data).hexdigest()[:8]}.woff2'
-    os.replace(tmp, os.path.join(OUT, name))
-    return name, len(data)
+def script(names):
+    """Scripts from src/scripts, one after another"""
+    return '<script>\n' + '\n\n'.join(read('scripts', name + '.js').strip() for name in names) + '\n</script>'
 
 
-def block(s, start, end, new):
-    """Replace the text between two marker strings (inclusive), or fail loudly."""
-    a = s.index(start); b = s.index(end, a) + len(end)
-    return s[:a] + new + s[b:]
+BLOCKS = {
+    'html',
+    'head',
+    'body',
+    'header',
+    'nav',
+    'main',
+    'section',
+    'footer',
+    'div',
+    'ul',
+    'ol',
+    'li',
+    'figure',
+    'form',
+    'fieldset',
+    'table',
+    'thead',
+    'tbody',
+    'tr',
+    'a',
+    'p',
+    'button',
+    'svg',
+    'g',
+    'defs',
+}
 
 
-def minify_css(css):
-    """Comments and spare whitespace out; the readable source stays in assets/css/."""
-    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-    css = re.sub(r'\s+', ' ', css)
-    css = re.sub(r'\s*([{};,>])\s*', r'\1', css)
-    return css.replace(';}', '}').strip()
+def indent(page):
+    """Two spaces for every element a line is inside. The insides of styles and scripts keep their own shape."""
+    out, depth, inside, shift = [], 0, None, ''
+    for line in page.split('\n'):
+        text = line.strip()
+        if inside:
+            if text.startswith(f'</{inside}>'):
+                inside, line = None, shift + text
+            out.append(line.rstrip() if inside is None or not text else shift + '  ' + line.rstrip())
+            continue
+        tags = re.findall(r'<(/?)([a-zA-Z][\w-]*)(?:"[^"]*"|\'[^\']*\'|[^>"\'])*?(/?)>', text)
+        closing = 0
+        for end, name, _ in tags:
+            if not end or name not in BLOCKS:
+                break
+            closing += 1
+        level = max(0, depth - closing)
+        out.append('  ' * level + text if text else '')
+        depth += sum((-1 if end else 0 if empty else 1) for end, name, empty in tags if name in BLOCKS)
+        opened = re.fullmatch(r'<(script|style)\b[^>]*>', text)
+        if opened:
+            inside, shift = opened[1], '  ' * level
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).strip() + '\n'
 
 
-def inline_css(s, href):
-    path = href
-    css = minify_css(open(path, encoding='utf-8').read())
-    tag = f'<style data-src="{path}">\n{css}\n</style>'
-    if f'<style data-src="{path}">' in s:
-        return re.sub(r'<style data-src="' + re.escape(path) + r'">.*?</style>', lambda m: tag, s, count=1, flags=re.S)
-    m = re.search(r'<link rel="stylesheet" href="' + re.escape(path) + r'(\?v=\d+)?">', s)
-    if not m:
-        return s
-    return s[:m.start()] + tag + s[m.end():]
+def render(env):
+    """Every page with its words in place, but without its typefaces and styles: those follow from the words"""
+    for page, (_, following) in PAGES.items():
+        context = {'page': page, 'next': following, 'url': search.url(page), 'css': '@css@', 'preload': ['@preload@']}
+        module = env.get_template(f'pages/{page}.html').make_module(context)
+        yield page, str(module), module.styles
 
 
-def inline_js(s, path):
-    js = open(path, encoding='utf-8').read().strip()
-    tag = f'<script data-src="{path}">\n{js}\n</script>'
-    if f'<script data-src="{path}">' in s:
-        return re.sub(r'<script data-src="' + re.escape(path) + r'">.*?</script>', lambda m: tag, s, count=1, flags=re.S)
-    m = re.search(r'<script src="' + re.escape(path) + r'(\?v=\d+)?" defer></script>', s)
-    if not m:
-        return s
-    return s[:m.start()] + tag + s[m.end():]
+def typefaces(pages):
+    """Cuts the typefaces to the characters on the pages, and returns their files"""
+    everything = {c for text in pages.values() for c in html.unescape(text) if c >= ' '} | ALWAYS
+    in_serif = {c for c in html.unescape(pages['research']) if c >= ' '}
+    before = set(os.listdir(FONTS))
+    files = {k: cut(k, source, everything, SANS_FEATURES, range(7)) for k, (source, _, _) in SANS.items()}
+    files |= {k: cut(k, source, in_serif, SERIF_FEATURES) for k, (source, _, _) in SERIF.items()}
+    for old in before - {os.path.basename(path) for path in files.values()}:
+        os.remove(os.path.join(FONTS, old))
+    return files
+
+
+def styles(page, text, own, files):
+    """The page's own stylesheet: the typefaces, and every rule it uses"""
+    faces = STAND_INS['Inter'] + ''.join(
+        font_face(family, files[k], '100 900', style) for k, (_, family, style) in SANS.items()
+    )
+    if page == 'research':
+        faces += STAND_INS['Sourcerer']
+        faces += ''.join(font_face('Sourcerer', files[k], weight, style) for k, (_, weight, style) in SERIF.items())
+    sheets = [*STYLES, *(f'pages/{name}' for name in own), *LAST]
+    return faces + stylesheet.bundle('\n'.join(read('styles', f'{name}.css') for name in sheets), text)
 
 
 def main():
-    keep = set()
-    texts = {}
-    # 1. inline the shared CSS and JS, and write the pages so the browser-based checks below read current styles
-    for page in PAGES:
-        fn = page + '.html'
-        if not os.path.exists(fn):
-            continue
-        s = open(fn, encoding='utf-8').read()
-        s = inline_css(s, 'assets/css/site.css')
-        s = inline_css(s, 'assets/css/sections.css')
-        s = inline_css(s, 'assets/css/system.css')   # the design system: after the page's own styles
-        s = inline_css(s, 'assets/css/type.css')     # sizes, weights and colours of text: last, so they have the final say
-        s = inline_js(s, 'assets/js/pass.js')
-        s = inline_js(s, 'assets/js/site.js')
-        open(fn, 'w', encoding='utf-8').write(s)
-        texts[page] = s
+    os.chdir(ROOT)
+    env = jinja2.Environment(
+        loader=jinja2.FileSystemLoader([os.path.join(SRC, 'layout'), SRC]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+        keep_trailing_newline=True,
+        undefined=jinja2.StrictUndefined,
+    )
+    env.globals.update(
+        drawing=drawing, script=script, facts=search.facts, NAMES=NAMES, FOUND=search.PAGES, BASE=search.BASE
+    )
+    env.globals['ui'] = env.get_template('macros.html').module
 
-    # 2. Inter and Geist Mono: one subset each for the whole site
-    chars = set(SHARED_EXTRA)
-    for s in texts.values():
-        chars |= set(page_chars(s))
-    chars = ''.join(sorted(chars))
-    shared = []
-    for key, src, fam, style, preload in SHARED:
-        name, size = make_shared(key, src, chars)
-        keep.add(name)
-        shared.append((key, name, fam, style, preload))
-        print(f'{key}: {size / 1024:.1f} KB ({len(chars)} characters, shared by every page)')
-
-    # 3. per page: the serif subsets where used, then the @font-face rules and preloads
-    for page, s in texts.items():
-        fn = page + '.html'
-        root = '/' if page == '404' else ''          # the 404 page is served at any depth
-        ff, pre, report = [FALLBACK], [], []
-        for key, name, fam, style, preload in shared:
-            ff.append(f'  @font-face {{ font-family: "{fam}"; src: url("{root}{OUT}/{name}") format("woff2"); '
-                      f'font-weight: 100 900; font-style: {style}; font-display: swap; }}')
-            if preload is True or preload and page in preload:
-                pre.append(f'<link rel="preload" href="{root}{OUT}/{name}" as="font" type="font/woff2" crossorigin>')
-        faces = USES.get(page, [])
-        if faces:
-            ff.append(SERIF_FALLBACK)
-            live = serif_chars(page)
-            pchars = page_chars(s)
-            for face in faces:
-                name, size = make_subset(face, live[face] if live else pchars, page)
-                keep.add(name)
-                _, w, st = FACES[face]
-                ff.append(f'  @font-face {{ font-family: "Sourcerer"; src: url("{root}{OUT}/{name}") format("woff2"); '
-                          f'font-weight: {w}; font-style: {st}; font-display: swap; }}')
-                pre.append(f'<link rel="preload" href="{root}{OUT}/{name}" as="font" type="font/woff2" crossorigin>')
-                report.append(f'{face} {size / 1024:.1f} KB')
-        fonts = '  /* @fonts: written by tools/build.py (Inter and Geist Mono shared; serif subset to this page) */\n' + '\n'.join(ff) + '\n  /* @fonts:end */'
-        if '/* @fonts:' in s:
-            s = block(s, "  /* @fonts:", "/* @fonts:end */", fonts)
-        else:
-            s = s.replace('<style', '<style>\n' + fonts + '\n</style>\n<style', 1)
-        pre_html = '<!-- @preload -->\n' + '\n'.join(pre) + '\n<!-- @preload:end -->'
-        if '<!-- @preload -->' in s:
-            s = block(s, '<!-- @preload -->', '<!-- @preload:end -->', pre_html)
-        else:
-            s = re.sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + pre_html + '\n', s, count=1)
-        if report:
-            print(f'{fn}: serif ' + ', '.join(report))
-        open(fn, 'w', encoding='utf-8').write(s)
-    for f in os.listdir(OUT) if os.path.isdir(OUT) else []:
-        if f not in keep:
-            os.remove(os.path.join(OUT, f))
-
-    # 4. what search engines read: robots.txt, sitemap.xml, llms.txt and the facts in each page's head
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    import search
-    search.main()
+    drafts = {page: (text, own) for page, text, own in render(env)}
+    files = typefaces({page: text for page, (text, _) in drafts.items()})
+    for page, (text, own) in drafts.items():
+        if page == '404':  # shown at any address, however deep
+            files = {k: '/' + path for k, path in files.items()}
+        preload = re.search(r'^.*@preload@.*\n', text, re.M)[0]
+        fetched = ''.join(preload.replace('@preload@', files[k]) for k in PRELOAD.get(page, ['sans']))
+        text = text.replace(preload, fetched).replace('@css@', styles(page, text, own, files).rstrip())
+        with open(f'{page}.html', 'w', encoding='utf-8') as f:
+            f.write(indent(text))
+        print(f'{page}.html: {len(text.encode()) / 1024:.0f} KB')
+    search.write()
 
 
 if __name__ == '__main__':

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% set title = 'Contact | Ellis Acoustics' %}
+{% set description = 'Contact Max Ellis, psychoacoustics researcher at the University of Salford, for media interviews, podcasts, expert comment, speaking and research collaboration.' %}
+{% set styles = ['icons', 'contact'] %}
+{% set scripts = ['rest-icons'] %}
+
+{% block masthead %}
+<h1 style="--ink-edge: -0.033em">Get in touch</h1>
+<p class="lede">I’m open to interviews, podcasts, press statements and collaboration on how new technology will sound, and how people will respond to&nbsp;it.</p>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+  <section class="ruled" id="open" data-bar="Open to" aria-labelledby="open-h">
+    <h2 id="open-h">Open to</h2>
+    <ul class="entries with-icons names">
+      <li>
+        {{ drawing('icons/press-pass', 'A press pass on a lanyard', 'icon') }}
+        <span class="name">Media interviews</span>
+      </li>
+      <li>
+        {{ drawing('icons/microphone', 'A microphone, with sound reaching it from both sides', 'icon') }}
+        <span class="name">Podcasts and radio</span>
+      </li>
+      <li>
+        {{ drawing('icons/newspaper', 'A newspaper', 'icon') }}
+        <span class="name">Press statements and expert comment</span>
+      </li>
+      <li>
+        {{ drawing('icons/overlapping-circles', 'Two circles that overlap', 'icon') }}
+        <span class="name">Research collaboration</span>
+      </li>
+      <li>
+        {{ drawing('icons/presenter', 'A person pointing at a chart on a screen', 'icon') }}
+        <span class="name">Talks and guest lectures</span>
+      </li>
+      <li>
+        {{ drawing('icons/briefcase', 'A briefcase', 'icon') }}
+        <span class="name">Internships</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled" id="topics" data-bar="Topics" aria-labelledby="topics-h">
+    <h2 id="topics-h">Topics I can speak on</h2>
+    <ul class="entries with-icons names">
+      <li>
+        {{ drawing('icons/drone', 'A drone in the air, with sound spreading out below it', 'icon') }}
+        <span class="name">UAV Noise</span>
+      </li>
+      <li>
+        {{ drawing('icons/air-taxi', 'An electric aircraft with a turning rotor, and sound spreading out below it', 'icon') }}
+        <span class="name">eVTOL Noise</span>
+      </li>
+      <li>
+        {{ drawing('icons/brain', 'A brain, with sound waves on both sides', 'icon') }}
+        <span class="name">Psychoacoustics</span>
+      </li>
+      <li>
+        {{ drawing('icons/neural-network', 'A small neural network: signals travel from two inputs, through three nodes, to one output', 'icon') }}
+        <span class="name">Machine Listening</span>
+      </li>
+      <li>
+        {{ drawing('icons/drone-over-receiver', 'A drone above a receiver on the ground. A solid line marks its sound recorded from 25 metres; a dashed line marks the same sound recreated at 50 metres', 'icon drone-over-receiver') }}
+        <span class="name">Auralization</span>
+      </li>
+      <li>
+        {{ drawing('icons/ear', 'An ear, with sound waves beside it', 'icon') }}
+        <span class="name">Soundscapes</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled" id="contact" data-bar="Contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <ul class="entries with-icons names">
+      <li>
+        {{ drawing('icons/envelope', 'An envelope', 'icon small') }}
+        <a class="way" href="mailto:M.Ellis7@salford.ac.uk"><span class="name">Email{{ ui.arrow() }}</span><span class="value">M.Ellis7@salford.ac.uk</span></a>
+      </li>
+      <li>
+        {{ drawing('icons/mobile-phone', 'A mobile phone', 'icon small') }}
+        <a class="way" href="tel:+447522413292"><span class="name">Phone{{ ui.arrow() }}</span><span class="value">+44 (0) 7522 413292</span></a>
+      </li>
+      <li>
+        {{ drawing('logos/linkedin', 'LinkedIn logo', 'icon small') }}
+        <a class="way" href="https://www.linkedin.com/in/ellisacoustics/" rel="me"><span class="name">LinkedIn{{ ui.arrow() }}</span></a>
+      </li>
+      <li>
+        {{ drawing('logos/github', 'GitHub logo', 'icon small') }}
+        <a class="way" href="https://github.com/ellisacoustics" rel="me"><span class="name">GitHub{{ ui.arrow() }}</span></a>
+      </li>
+      <li>
+        {{ drawing('logos/google-scholar', 'Google Scholar logo', 'icon small') }}
+        <a class="way" href="https://scholar.google.co.uk/citations?hl=en&amp;user=KxviwY4AAAAJ" rel="me"><span class="name">Google Scholar{{ ui.arrow() }}</span></a>
+      </li>
+      <li>
+        {{ drawing('icons/open-book', 'An open book', 'icon small') }}
+        <a class="way" href="https://salford-repository.worktribe.com/person/4148451/max-ellis"><span class="name">Salford Repository{{ ui.arrow() }}</span></a>
+      </li>
+      <li>
+        {{ drawing('logos/orcid', 'ORCID logo', 'icon small') }}
+        <a class="way" href="https://orcid.org/0009-0007-5909-854X" rel="me"><span class="name">ORCID{{ ui.arrow() }}</span><span class="value">0009-0007-5909-854X</span></a>
+      </li>
+      <li>
+        {{ drawing('icons/newspaper-small', 'A newspaper', 'icon small') }}
+        <span class="name">Press</span>
+        <p>For press and time-sensitive requests, please include your deadline. Journalists: bios, a credit line and photos are in the <a href="press">press kit{{ ui.arrow() }}</a>.</p>
+      </li>
+      <li class="whole">
+        {{ drawing('icons/document', 'A document', 'icon small') }}
+        <a class="way" href="cv/Max-Ellis-CV.pdf" download><span class="name">CV (PDF){{ ui.arrow() }}</span></a>
+      </li>
+    </ul>
+  </section>
+</main>
+{% endblock %}

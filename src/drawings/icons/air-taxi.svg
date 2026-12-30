@@ -1,0 +1,20 @@
+<svg class="air-taxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round">
+  <g class="hovers fine">
+    <g transform="translate(1.8 5.4) scale(0.8) translate(-7.6 -7.2)">
+      <ellipse cx="31" cy="8.5" rx="10" ry="1.3" opacity="0.5"/>
+      <path class="rotor" d="M21 8.5H41"/>
+      <path d="M31 9.1V11.5"/>
+      <circle cx="31" cy="8.5" r="0.85" fill="currentColor" stroke="none"/>
+      <path d="M7.6 8.8H10.6L15.2 13.6C18.4 13.4 21.4 13.3 24 13.2C25 11.9 26.5 11.5 29 11.5H33C34.6 11.5 35.6 12.1 36.4 13.2C39.4 13.5 41.9 15.6 42.7 17.9C43.2 19.4 42 20.2 39.9 20.2H26.6C23 20.2 18 17.4 14.6 16L10.4 14.6Z"/>
+      <path d="M13.9 16.1L10.7 18.1H13.5L16.1 16.9"/>
+      <rect x="29" y="14.4" width="3.6" height="2.4" rx="0.7"/>
+      <path d="M34.1 14.4H36.6L39 16.8H34.1Z"/>
+      <path d="M27.4 20.2L25.9 22.6M38.2 20.2V22.7"/>
+      <circle cx="25.6" cy="23.9" r="1.25"/>
+      <circle cx="38.2" cy="23.85" r="1.1"/>
+      <path d="M11.5 12.6L11.5 11.35M11.5 12.6L12.58 13.22M11.5 12.6L10.42 13.22"/>
+    </g>
+  </g>
+  <path class="wave" d="M10 25Q16 28 22 25" style="transform-origin: 16px 21px; animation-delay: 0s"/>
+  <path class="wave" d="M10 25Q16 28 22 25" style="transform-origin: 16px 21px; animation-delay: 0.7s"/>
+</svg>

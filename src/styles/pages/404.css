@@ -1,0 +1,17 @@
+/* The page for a wrong address: a title and the ways on */
+.lede {
+  text-wrap: balance;
+}
+.next-steps {
+  margin: 44px 0 56px;
+}
+@media (max-width: 479px) {
+  .next-steps {
+    column-gap: 24px;
+  }
+}
+@media (max-width: 319px) {
+  .next-steps .btn-quiet {
+    min-width: calc(50% - 12px);
+  }
+}

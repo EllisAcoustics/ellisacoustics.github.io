@@ -1,0 +1,160 @@
+/* Text: the only place its size, weight and colour are set.
+
+   COLOUR has three jobs, on every page, at every screen size, in light and dark:
+     --ink      white on black, black on white   titles, the statement under a page title, headings, names, labels
+     --ink-2    grey                             everything that is read: paragraphs, details, dates, captions, notes, footer
+     --accent   blue                             every link inside text, and nothing else
+     A name that is itself a link stays in --ink and carries an arrow.
+
+   STYLES                phone      from 1000px   weight   colour    used for
+     Title               40/41      72 to 96      600      ink       the page's name
+     Statement           20/28      24/35         400      ink       the line under the page's name
+     Heading             28 to 40   48            600      ink       each section
+     Name                19/23      19/23         600      ink       each entry, and headings on the small pages
+     Label               16/22      16/22         600      ink       software, forms, diagram notes
+     Next page           16/22      16/22         500      ink       the next page's name, in the bar and, underlined, at the foot of a page
+     Body                17/27      18/29         400      ink-2     running paragraphs
+     Detail              16/22      16/22         400      ink-2     what is said about a name
+     Small               14/21      14/21         400      ink-2     dates, captions, references, footer
+
+   FACES
+     Inter               everything, except:
+     Sourcerer           the research itself: the statement on Research, and the papers
+     Geist Mono          code
+
+   Exceptions, and there are only two: the question on Home is larger and lighter (weight 400),
+   because it is the poster; the rating screen of the listening test is left alone, because it is a
+   measuring instrument. tools/qa/type.py checks every word on every page against this list. */
+:root {
+  --title: clamp(40px, 7vw, 72px) / 1.02;
+  --statement: 20px/28px;
+  --heading: clamp(28px, 6.8vw, 40px) / 1;
+  --name: 19px/23px;
+  --body: 17px/27px;
+  --detail: 16px/22px;
+  --small: 14px/21px;
+}
+@media (min-width: 1000px) {
+  :root {
+    --statement: 24px/35px;
+    --body: 18px/29px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --title: clamp(72px, 5.4vw, 96px) / 1.02;
+    --heading: 48px/1;
+  }
+}
+
+/* Titles and names */
+.masthead h1 {
+  font: 600 var(--title) var(--sans);
+}
+.masthead :is(.lede, .role) {
+  font: 400 var(--statement) var(--sans);
+}
+.ruled > h2 {
+  font: 600 var(--heading) var(--sans);
+}
+.ruled h3,
+.name,
+.section > h2,
+.kit h3,
+.lt-panel:not(.lt-trial) > h2 {
+  font: 600 var(--name) var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.papers h3 {
+  font: 700 21px/28px var(--serif);
+  letter-spacing: 0;
+}
+.tools .name,
+.lt-form label,
+.note :is(b, h3) {
+  font: 600 var(--detail) var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.onward {
+  font: 500 var(--detail) var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* What is read */
+.home-page .intro,
+.why-now,
+.home-town,
+.body,
+.body :is(p, li),
+.kit p,
+.lt-panel:not(.lt-trial) > p {
+  font: 400 var(--body) var(--sans);
+  color: var(--ink-2);
+}
+.entries > li > p,
+.value,
+.detail,
+.note p {
+  font: 400 var(--detail) var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.papers .authors {
+  font: 400 var(--detail) var(--serif);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.papers .authors strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.entries .date,
+.updated,
+.references li,
+.note li,
+.kit h3 span,
+figcaption,
+.diagram-hint,
+.page-foot small,
+.legal a {
+  font: 400 var(--small) var(--sans);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.papers .venue {
+  font: 400 var(--small) var(--serif);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.entries .date,
+.references .number {
+  /* only figures that line up in columns: in Inter it widens the hyphen too */
+  font-variant-numeric: tabular-nums;
+}
+.body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+/* Links inside text */
+.credential {
+  font: 500 var(--detail) var(--sans);
+  letter-spacing: -0.01em;
+}
+.paper-links a,
+.copy {
+  font: 500 var(--small) var(--sans);
+  color: var(--accent);
+}
+@media (hover: hover) {
+  :is(.lede, .body, .references, figcaption, .note) a:not(.cite):hover {
+    color: var(--ink);
+  }
+}

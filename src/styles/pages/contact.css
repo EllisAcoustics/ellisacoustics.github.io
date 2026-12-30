@@ -1,0 +1,51 @@
+/* Entries here are a name, and at most one line more */
+.names > li {
+  padding-bottom: 30px;
+}
+.drone-over-receiver,
+.ear {
+  stroke-width: 1.36; /* drawn on 40 units and shown at 44px, so its line matches the others' */
+}
+.small {
+  width: 28px;
+  height: 28px;
+  margin-block: 8px;
+}
+
+/* Only the words are the link, never the space beside or between them */
+.way {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: none;
+}
+.way > span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.value {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .way > span {
+    margin: -8px 0;
+    padding: 8px 0; /* taller for a finger, never wider than the words */
+  }
+  .way > .value {
+    margin-top: 3px;
+  }
+}
+
+/* Marks in their own colours. GitHub's is black or white */
+.linkedin {
+  color: #0a66c2;
+}
+.google-scholar {
+  color: #1a5fe0;
+}
+.open-book {
+  color: var(--book); /* the Salford Repository */
+}

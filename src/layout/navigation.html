@@ -1,0 +1,36 @@
+<nav class="topnav" aria-label="Main">
+  <a class="home" href="./" aria-label="Ellis Acoustics logo, go to the home page"{% if page == 'index' %} aria-current="page"{% endif %}>
+    {{ drawing('logos/ellis-acoustics') }}
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"></button>
+  <div class="links" id="menu">
+    <div class="menu-group main">
+      <p class="menu-title" id="menu-explore">Explore</p>
+      <div class="menu-list" role="group" aria-labelledby="menu-explore">
+        {% for key in ['research', 'about', 'listen', 'contact'] %}
+          <a href="{{ key }}"{% if page == key %} aria-current="page"{% endif %}>{{ NAMES[key] }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="menu-group">
+      <p class="menu-title" id="menu-connect">Connect</p>
+      <div class="menu-list" role="group" aria-labelledby="menu-connect">
+        <a class="more" href="mailto:M.Ellis7@salford.ac.uk">Email</a>
+        <a class="more" href="https://www.linkedin.com/in/ellisacoustics/">LinkedIn</a>
+        <a class="more" href="https://github.com/ellisacoustics">GitHub</a>
+        <a class="more" href="https://scholar.google.co.uk/citations?hl=en&amp;user=KxviwY4AAAAJ">Google Scholar</a>
+        <a class="more" href="https://orcid.org/0009-0007-5909-854X">ORCID</a>
+        <a class="more" href="press"{% if page == 'press' %} aria-current="page"{% endif %}>Press kit</a>
+        <a class="more" href="cv/Max-Ellis-CV.pdf" download>CV (PDF)</a>
+      </div>
+    </div>
+    <div class="menu-group display">
+      <p class="menu-title" id="menu-display">Display</p>
+      <div class="menu-list" role="group" aria-labelledby="menu-display">
+        {% for mode, label in [('system', 'System default'), ('light', 'Light mode'), ('dark', 'Dark mode')] %}
+          <button class="mode" type="button" data-mode="{{ mode }}" aria-pressed="false">{{ label }}<svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5l3 3 6-7"/></svg></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</nav>

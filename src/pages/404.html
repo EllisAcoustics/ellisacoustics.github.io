@@ -1,0 +1,47 @@
+{#
+  Shown for any wrong address, however deep, so every link starts at the root of the site
+#}
+{% set styles = ['404'] %}
+<!doctype html>
+<html lang="en-GB" data-page="{{ page }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Page not found | Ellis Acoustics</title>
+
+    <link rel="icon" href="/ellis-acoustics-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/ellis-acoustics-icon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/ellis-acoustics-icon-180.png">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+
+    {% for font in preload %}
+      <link rel="preload" href="{{ font }}" as="font" type="font/woff2" crossorigin>
+    {% endfor %}
+    {{ script(['site', 'theme', 'browser-bar', 'theme-switch']) }}
+    <style>
+    {{ css }}
+    </style>
+  </head>
+  <body>
+    <header class="wrap masthead">
+      <div class="topnav">
+        <a class="home" href="/" aria-label="Ellis Acoustics logo, go to the home page">
+          {{ drawing('logos/ellis-acoustics') }}
+        </a>
+      </div>
+      <h1 style="--ink-edge: -0.055em">Page not found</h1>
+      <p class="lede">That page doesn’t exist, or it has moved. Try one of these&nbsp;instead.</p>
+    </header>
+    <main class="wrap">
+      <nav class="next-steps" aria-label="Main">
+        <a class="btn" href="/">Home</a>
+        {% for key in ['research', 'about', 'listen', 'contact'] %}
+          <a class="btn btn-quiet" href="/{{ key }}">{{ NAMES[key] }}</a>
+        {% endfor %}
+      </nav>
+    </main>
+  </body>
+</html>

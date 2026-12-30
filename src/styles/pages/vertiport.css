@@ -1,0 +1,295 @@
+/* The vertiport on Home (src/drawings/home/vertiport.html).
+
+   It is drawn from one small 3D scene (design/aircraft), so the pads, shadows and propellers all
+   share a viewpoint. Each thing that moves is a layer of its own that only slides, turns or fades:
+   the browser never has to redraw it, which keeps it smooth on a phone. The loop is 16 seconds: the
+   air taxi lifts off as the drone lands, then they swap. It starts part of the way in (--start), so
+   both are in the air, and moving, whenever they are first seen. */
+.home-page {
+  --ratio: 1.7058; /* the picture's width for its height */
+}
+.vertiport {
+  --side: max(var(--gutter), 50cqw - var(--across) / 2);
+  --foot: 24px;
+  --width: min(100cqw - 2 * var(--side) - var(--words) - var(--gap), (100cqh - 30px - var(--foot)) * var(--ratio));
+  position: absolute;
+  right: var(--side);
+  bottom: var(--foot);
+  width: var(--width);
+  aspect-ratio: var(--ratio);
+}
+.vertiport > * {
+  position: absolute;
+}
+.vertiport svg {
+  overflow: visible;
+}
+.pads,
+.lamps {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pads {
+  transform: translateZ(
+    0
+      /* a layer of its own, like everything that flies, or it would shift by a hair as the opening adds
+     and drops layers */
+  );
+}
+
+/* A hospital helipad and its smaller twin, in the logo's colours */
+.pads .side {
+  fill: #157a60;
+}
+.pads .deck {
+  fill: var(--contour-3);
+}
+.pads .blue .side {
+  fill: #1e4a60;
+}
+.pads .blue .deck {
+  fill: var(--contour-2);
+}
+.pads :is(.dashes, .ring) {
+  fill: none;
+  stroke: #fff;
+}
+.pads .ring {
+  stroke: var(--contour-5);
+}
+.pads .cross {
+  fill: #fff;
+}
+.pads .letter {
+  fill: var(--contour-1);
+}
+.lamps {
+  fill: var(--contour-5);
+}
+.shadow {
+  fill: #0b0b22;
+  opacity: 0.26;
+  transform: scale(0.6);
+}
+
+/* An aircraft, and the drawing of it on the blueprint: a whole number of the screen's pixels
+   (--pixel) wide and high, because browsers round a picture to that but not a line drawing, and the
+   two must lie on each other exactly */
+.craft,
+.lines {
+  width: var(--wide);
+  height: var(--high);
+}
+@supports (width: round(1px, 1px)) {
+  .craft,
+  .lines {
+    width: round(var(--wide), var(--pixel, 1px));
+    height: round(var(--high), var(--pixel, 1px));
+  }
+}
+.craft img {
+  width: 100%;
+  height: 100%;
+}
+@supports (-moz-appearance: none) {
+  .craft img {
+    /* Firefox rounds a level picture to whole pixels as it hovers: jerky, and off its drawing */
+    rotate: 0.01deg;
+  }
+}
+
+/* Propellers: a faint disc for the whole sweep, and on it one picture of the blades with the blur
+   they leave behind. It turns flat and is then laid level with the ground. Anticlockwise ones are
+   the mirror image, so their blades and blur lead the other way too. Which turns which way is
+   worked out in design/aircraft. */
+.propeller {
+  position: absolute;
+  aspect-ratio: 1 / 0.44;
+  border-radius: 50%;
+  background: var(--disc);
+}
+.blades {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: -50%;
+  transform: matrix(0.866, -0.22, 0.5, 0.3811, 0, 0);
+}
+.ccw .blades {
+  transform: matrix(0.866, -0.22, 0.5, 0.3811, 0, 0) scaleX(-1);
+}
+.blades::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.taxi .blades::before {
+  background:
+    var(--blades-3), repeating-conic-gradient(from 90deg, var(--trail), transparent 5deg 40deg, var(--trail) 120deg);
+}
+.drone .blades::before {
+  background:
+    var(--blades-2), repeating-conic-gradient(from 90deg, var(--trail), transparent 5deg 80deg, var(--trail) 180deg);
+}
+
+/* ---------- Flying ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .craft,
+  .lines,
+  .shadow {
+    animation: 16s var(--start, -1.8s) infinite both;
+  }
+  .drone,
+  .under-drone {
+    animation-delay: calc(var(--start, -1.8s) - 0.8s);
+  }
+  .taxi {
+    animation-name: taxi;
+  }
+  .under-taxi {
+    animation-name: under-taxi;
+  }
+  .drone {
+    animation-name: drone;
+  }
+  .under-drone {
+    animation-name: under-drone;
+  }
+  .blades::before {
+    --turn: 0.5s;
+    animation: turn var(--turn) linear calc(var(--at) * var(--turn)) infinite;
+  }
+  .drone .blades::before {
+    --turn: 0.4s;
+  }
+  .lamps {
+    animation: lamps 2.4s ease-in-out var(--after) infinite;
+  }
+  .craft,
+  .shadow,
+  .lamps,
+  .blades::before {
+    will-change: transform, opacity;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .propeller {
+    --trail: transparent;
+  }
+}
+/* The pause button is pressed, or the scene has been scrolled away (scripts/home/vertiport.js) */
+:is(.paused, .away) *,
+:is(.paused, .away) *::before {
+  animation-play-state: paused !important;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes lamps {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+/* On its pad, up, a moment in the air, down again */
+@keyframes taxi {
+  0%,
+  3% {
+    transform: translateY(49%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  33% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  41% {
+    transform: translateY(2.2%);
+    animation-timing-function: ease-in-out;
+  }
+  49% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  86%,
+  100% {
+    transform: translateY(49%);
+  }
+}
+@keyframes under-taxi {
+  0%,
+  3% {
+    opacity: 0.5;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  33%,
+  49% {
+    opacity: 0.26;
+    transform: scale(0.6);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  86%,
+  100% {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+@keyframes drone {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  6% {
+    transform: translateY(-3%);
+    animation-timing-function: ease-in-out;
+  }
+  12% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  42%,
+  54% {
+    transform: translateY(83.5%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  82% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  91% {
+    transform: translateY(3%);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes under-drone {
+  0%,
+  12% {
+    opacity: 0.26;
+    transform: scale(0.6);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  42%,
+  54% {
+    opacity: 0.5;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  82%,
+  100% {
+    opacity: 0.26;
+    transform: scale(0.6);
+  }
+}

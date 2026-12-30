@@ -1,0 +1,77 @@
+{#
+  Every page but the 404 page is this frame with its own title, description, drawings and words in it.
+
+  A page sets, at its top:  title, description, and where they apply
+    share_title   the title on a shared link, when it is not the page's own
+    styles        the stylesheets it needs besides the shared ones: src/styles/pages/
+    head_scripts  scripts that must run before anything is drawn
+    scripts       scripts that run once the page is there
+#}
+<!doctype html>
+<!--
+  Ellis Acoustics, by Max Ellis.
+  Hand-built HTML, CSS and JavaScript: no frameworks, no trackers, no cookies.
+  The styles and scripts are written into the page so that it opens in one round trip.
+  Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
+-->
+<html lang="en-GB" data-page="{{ page }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if private is defined %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ellis Acoustics">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:url" content="{{ url }}">
+    <meta property="og:title" content="{{ share_title | default(title) }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ BASE }}/assets/images/ellis-acoustics-link-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Ellis Acoustics logo: a rounded contour in five colours, from purple at its edge to yellow at its centre, beside the name">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="ellis-acoustics-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="ellis-acoustics-icon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="ellis-acoustics-icon-180.png">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+
+    {% for font in preload %}
+      <link rel="preload" href="{{ font }}" as="font" type="font/woff2" crossorigin>
+    {% endfor %}
+    {% for image in preload_images | default([]) %}
+      <link rel="preload" href="{{ image }}" as="image" type="image/svg+xml">
+    {% endfor %}
+    {{ script(['site', 'theme', 'input-lock'] + (head_scripts | default([]))) }}
+    <style>
+    {{ css }}
+    </style>
+    {% if page in FOUND %}
+      <link rel="describedby" href="/llms.txt" type="text/plain">
+      <script type="application/ld+json">
+      {{ facts(page, NAMES[page], description) }}
+      </script>
+    {% endif %}
+  </head>
+  <body>
+    {{ script(['browser-bar', 'prefetch', 'contour', 'page-change/looks', 'page-change/arrive', 'page-change/leave']) }}
+    <a class="skip" href="#main">Skip to content</a>
+    {% block before %}{% endblock %}
+    <header class="wrap masthead">
+      {% include "navigation.html" %}
+      {% block masthead %}{% endblock %}
+    </header>
+    {% block main %}{% endblock %}
+    {% include "footer.html" %}
+    {% block after %}{% endblock %}
+    {{ script((scripts | default([])) + ['theme-switch', 'menu'] + (['section-bar'] if page != 'index' else []) + ['greeting']) }}
+  </body>
+</html>

@@ -3,7 +3,27 @@
 // that dense. Firefox decides its size roughly: go by the width and height that come back.
 const pw = require('playwright');
 module.exports = async (n, [w, h, d], colorScheme) => {
-  const b = await pw[n].launch(n === 'chromium' ? { args: ['--force-device-scale-factor=' + d, `--window-size=${w},${h}`] } : n === 'firefox' ? { firefoxUserPrefs: { 'layout.css.devPixelsPerPx': String(d) }, env: { ...process.env, MOZ_HEADLESS_WIDTH: String(Math.round(w * d)), MOZ_HEADLESS_HEIGHT: String(Math.round((h + 86) * d)) } } : {});
-  const p = await (await b.newContext(n === 'webkit' ? { viewport: { width: w, height: h }, deviceScaleFactor: d, colorScheme } : { viewport: null, colorScheme })).newPage(); await p.goto('about:blank');
-  return [b, p, ...await p.evaluate(() => [innerWidth, innerHeight])];
+  const b = await pw[n].launch(
+    n === 'chromium'
+      ? { args: ['--force-device-scale-factor=' + d, `--window-size=${w},${h}`] }
+      : n === 'firefox'
+        ? {
+            firefoxUserPrefs: { 'layout.css.devPixelsPerPx': String(d) },
+            env: {
+              ...process.env,
+              MOZ_HEADLESS_WIDTH: String(Math.round(w * d)),
+              MOZ_HEADLESS_HEIGHT: String(Math.round((h + 86) * d)),
+            },
+          }
+        : {},
+  );
+  const p = await (
+    await b.newContext(
+      n === 'webkit'
+        ? { viewport: { width: w, height: h }, deviceScaleFactor: d, colorScheme }
+        : { viewport: null, colorScheme },
+    )
+  ).newPage();
+  await p.goto('about:blank');
+  return [b, p, ...(await p.evaluate(() => [innerWidth, innerHeight]))];
 };

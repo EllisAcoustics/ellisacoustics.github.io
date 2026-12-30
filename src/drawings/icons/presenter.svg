@@ -1,0 +1,11 @@
+<svg class="presenter" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="11.5" y="4" width="17.5" height="13" rx="1"/>
+  <path d="M20.25 17V20M17.5 24L20.25 20L23 24"/>
+  <path class="chart" d="M14 13.5L17 10.5L19.5 12.5L23 8.5L26.5 11"/>
+  <circle cx="5.5" cy="8.6" r="2.1"/>
+  <path d="M5.5 10.8V19.5M5.5 19.5L3.6 27M5.5 19.5L7.4 27M5.5 13.5L3.4 17.4"/>
+  <g class="points">
+    <path d="M5.5 13.5L9 12.2"/>
+    <path class="stick" d="M9 12.2L16.5 9.6"/>
+  </g>
+</svg>

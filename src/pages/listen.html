@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% set title = 'Listening test | Ellis Acoustics' %}
+{% set description = 'A private listening test for invited participants.' %}
+{% set styles = ['listen'] %}
+{% set scripts = ['listening-test'] %}
+{% set private = True %}
+
+{% block masthead %}
+<h1 style="--ink-edge: -0.055em">Listening test</h1>
+<p class="lede">Rate how 48 everyday sound environments feel to be in.</p>
+{% endblock %}
+
+{% block before %}
+<div class="lt-vol" id="vol" hidden>
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+      <path class="near" d="M15.5 9.2a4 4 0 0 1 0 5.6"/>
+      <path class="far" d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/>
+    </svg>
+    <label for="vol-r">Volume</label>
+    <input type="range" id="vol-r" min="0" max="100" step="1" value="70">
+    <output id="vol-o" for="vol-r">70%</output>
+    <span class="lt-vol-tip" id="vol-tip">Set a comfortable level on this first sound, then leave it.</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p class="lt-nojs">This listening test needs JavaScript.</p></noscript>
+
+  <!-- 1. Password gate -->
+  <section class="lt-panel" id="lt-gate" aria-labelledby="gate-h">
+    <h2 id="gate-h">Participant access</h2>
+    <p>This page is for invited participants only. Enter the password you were&nbsp;given.</p>
+    <form class="lt-form" id="gate-form" autocomplete="off">
+      <label for="gate-pw">Password</label>
+      <div class="lt-row">
+        <input id="gate-pw" type="password" aria-describedby="gate-msg" required autocomplete="current-password" spellcheck="false">
+        <button class="lt-btn primary" type="submit">Enter</button>
+      </div>
+      <p class="lt-msg" id="gate-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 2. Who is taking part -->
+  <section class="lt-panel" id="lt-who" aria-labelledby="who-h" hidden>
+    <h2 id="who-h">Who is taking part?</h2>
+    <p>Choose your name. Your progress is saved on this device after every trial, so you can stop and come back on the same computer and&nbsp;browser.</p>
+    <div class="lt-names" id="names">
+      <button class="lt-btn" type="button" data-name="Antonio">Antonio</button>
+      <button class="lt-btn" type="button" data-name="Zuza">Zuza</button>
+      <button class="lt-btn" type="button" data-name="Hilary">Hilary</button>
+      <button class="lt-btn" type="button" data-name="Ruth">Ruth</button>
+      <button class="lt-btn" type="button" data-name="Admin">Admin</button>
+    </div>
+    <form class="lt-form" id="admin-form" autocomplete="off" hidden>
+      <label for="admin-pw">Admin password</label>
+      <div class="lt-row">
+        <input id="admin-pw" type="password" aria-describedby="admin-msg" required autocomplete="current-password" spellcheck="false">
+        <button class="lt-btn primary" type="submit">Continue</button>
+      </div>
+      <p class="lt-msg" id="admin-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 3. Admin overview -->
+  <section class="lt-panel" id="lt-admin" aria-labelledby="adm-h" hidden>
+    <h2 id="adm-h">Results on this device</h2>
+    <p>Ratings are kept in this browser only. Download each participant’s CSV here after a session on this&nbsp;computer.</p>
+    <table class="lt-table">
+      <thead><tr><th scope="col">Participant</th><th scope="col">Progress</th><th scope="col">Last saved</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody id="adm-rows"></tbody>
+    </table>
+    <div class="lt-row end"><button class="lt-btn" type="button" id="adm-back">Back</button><button class="lt-btn primary" type="button" id="adm-take">Take the test as Admin</button></div>
+  </section>
+
+  <!-- 4. Welcome / resume -->
+  <section class="lt-panel" id="lt-start" aria-labelledby="start-h" hidden>
+    <h2 id="start-h">Hello, <span class="who"></span></h2>
+    <div class="body">
+      <p>You will hear <strong>48 sound environments</strong>, one at a time and in a random order. Each lasts about one&nbsp;minute.</p>
+      <p>Please wear <strong>headphones</strong>: the recordings are binaural, so they only sound right over headphones. Set a comfortable volume on the first sound and then leave&nbsp;it.</p>
+      <p>The next screen has two tabs: <strong>README</strong>, with how the test works, and <strong>TEST</strong>, where you listen and&nbsp;rate.</p>
+    </div>
+    <p class="lt-msg" id="start-msg"></p>
+    <div class="lt-row end">
+      <button class="lt-btn" type="button" id="start-over" hidden>Start again</button>
+      <button class="lt-btn primary" type="button" id="start-go">Begin</button>
+    </div>
+  </section>
+
+  <!-- 5. Trial -->
+  <section class="lt-panel lt-trial" id="lt-trial" aria-labelledby="trial-h" hidden>
+    <h2 id="trial-h" class="visually-hidden">Listening test</h2>
+    <div class="lt-tabs" role="tablist" aria-label="Listening test">
+      <button class="lt-tab" type="button" role="tab" id="tab-readme" aria-controls="pane-readme" aria-selected="true">README</button>
+      <button class="lt-tab" type="button" role="tab" id="tab-test" aria-controls="pane-test" aria-selected="false" tabindex="-1">TEST</button>
+    </div>
+    <div class="lt-pane" role="tabpanel" id="pane-readme" aria-labelledby="tab-readme" tabindex="0">
+      <div class="body">
+        <p>In each trial of this test, a soundscape is presented. Your task is to rate how “annoying, disturbing or bothersome” you consider each of these soundscapes to be and to consider which sources of noise were significant when rating annoyance. There are no correct or incorrect answers in this test, only personal judgements of subjective impressions.</p>
+        <p>Each sound is played back using the controls. To advance to the next trial, each sound must be played to completion once. When each sound has completed playing, the playback control will automatically switch off. Sounds can also be stopped prematurely using the controls. Each sound can be played back as many times as desired. Once you have entered your ratings and advanced to the next trial, you will not be able to return to a previous trial to change your ratings.</p>
+        <p>Please open the ‘TEST’ tab above to start the test. You can review this information at any time during the test by clicking on the ‘README’ tab above.</p>
+      </div>
+      <div class="lt-row"><button class="lt-btn primary" type="button" id="go-test">Open the TEST tab</button></div>
+    </div>
+    <div class="lt-pane" role="tabpanel" id="pane-test" aria-labelledby="tab-test" tabindex="-1" hidden>
+      <p class="lt-instr">When evaluating the scenes and providing your responses, please imagine yourself within each presented sound environment, as if you were undertaking a desirable activity within each scene (for example: taking a walk, shopping, sitting in a cafe, sightseeing, etc).</p>
+      <p class="lt-instr">You can listen to the sound more than once, but the sound must be played through at least once to advance.</p>
+
+      <div class="lt-player">
+        <div class="lt-play">
+          <span class="lt-play-l" id="play-l">Play sound</span>
+          <button class="lt-switch" type="button" role="switch" aria-checked="false" aria-labelledby="play-l" id="play" disabled><span class="off">Off</span><span class="knob" aria-hidden="true"></span><span class="on">On</span></button>
+          <button class="lt-btn" type="button" id="stop" disabled>Stop</button>
+        </div>
+        <div class="lt-meter" aria-hidden="true"><div class="lt-fill" id="fill"></div></div>
+        <p class="lt-status" id="status" role="status" aria-live="polite">Loading sound…</p>
+      </div>
+
+      <form id="rate" class="lt-rate">
+        <fieldset class="lt-q">
+          <legend id="q1">How annoying, disturbing or bothersome do you judge this sound environment to be?</legend>
+          <input type="range" min="0" max="10" step="any" value="5" name="annoy" aria-labelledby="q1">
+          <div class="lt-ticks" aria-hidden="true"></div>
+          <div class="lt-ends" aria-hidden="true"><span>Not at all</span><span>Highly Annoying</span></div>
+        </fieldset>
+        <fieldset class="lt-q">
+          <legend id="q2">How Pleasant or Unpleasant, and how Eventful or Uneventful, do you judge this sound environment to be?</legend>
+          <p class="lt-hint" id="q2-hint">Click or tap the grid to place your dot. Hold it down and drag to move it; let go to set it.</p>
+          <div class="lt-circ">
+            <div class="lt-edge top" aria-hidden="true"><span class="lt-quad">Chaotic</span><span class="lt-axis">Eventful</span><span class="lt-quad">Vibrant</span></div>
+            <span class="lt-axis left" aria-hidden="true">Unpleasant</span>
+            <div class="lt-grid" id="grid" tabindex="0" role="group" aria-labelledby="q2" aria-describedby="q2-hint q2-kb">
+              <svg viewBox="-5.6 -5.6 11.2 11.2" aria-hidden="true"><g class="g-lines"></g><g class="g-numbers"></g>
+                <g class="g-dot" style="display:none"><path class="g-guide" d=""/><circle class="g-halo" r=".62"/><circle class="g-point" r=".32"/></g></svg>
+            </div>
+            <span class="lt-axis right" aria-hidden="true">Pleasant</span>
+            <div class="lt-edge bottom" aria-hidden="true"><span class="lt-quad">Monotonous</span><span class="lt-axis">Uneventful</span><span class="lt-quad">Calm</span></div>
+          </div>
+          <p class="visually-hidden" id="q2-kb">With the keyboard, use the arrow keys to move the dot; hold Shift for bigger steps.</p>
+          <p class="visually-hidden" id="grid-live" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="lt-q">
+          <legend>When rating the annoyance, which sources of sound were most significant? (Tick as many as appropriate)</legend>
+          <div class="lt-checks">
+            <label><input type="checkbox" name="src" value="Road Traffic"> Road Traffic</label>
+            <label><input type="checkbox" name="src" value="Pedestrian"> Pedestrian</label>
+            <label><input type="checkbox" name="src" value="Music"> Music</label>
+            <label><input type="checkbox" name="src" value="Aircraft"> Aircraft</label>
+            <label><input type="checkbox" name="src" value="Other"> Other</label>
+          </div>
+        </fieldset>
+        <div class="lt-q">
+          <label for="other">If Other, Please provide a brief description of the Noise</label>
+          <input id="other" name="other" type="text" maxlength="300" autocomplete="off">
+        </div>
+        <div class="lt-next">
+          <span id="count" aria-live="polite">1 of 48 trials</span>
+          <button class="lt-btn primary" type="submit" id="next" disabled>Next</button>
+        </div>
+        <p class="lt-need" id="need" aria-live="polite"></p>
+      </form>
+      <p class="lt-msg bad" id="unsaved" role="alert" hidden>Could not save progress on this device: please download your ratings before you leave this page.</p>
+      <p class="lt-small"><button class="lt-link" type="button" id="dl-now">Download ratings so far</button> · <button class="lt-link" type="button" id="switch-user">Change participant</button></p>
+    </div>
+  </section>
+
+  <!-- 6. Finished -->
+  <section class="lt-panel" id="lt-done" aria-labelledby="done-h" hidden>
+    <h2 id="done-h">Thank you, <span class="who"></span></h2>
+    <div class="body"><p>You have rated all 48 sound environments. Your ratings have been downloaded as a CSV file; please send it to Max. If it didn’t download, use the button below.</p></div>
+    <div class="lt-row end"><button class="lt-btn" type="button" id="done-back">Finish</button><button class="lt-btn primary" type="button" id="dl-done">Download ratings (CSV)</button></div>
+  </section>
+  <audio id="aud" preload="auto" hidden></audio>
+</main>
+{% endblock %}

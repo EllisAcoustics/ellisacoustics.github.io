@@ -1,0 +1,28 @@
+/* The small pages: Privacy, Accessibility and Credits */
+.body :is(p + p, p + ul, ul + p) {
+  margin-top: 12px;
+}
+.body ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.body li + li {
+  margin-top: 6px;
+}
+.updated {
+  margin-top: 40px;
+}
+
+/* Wide windows: the sections run in two columns */
+@media (min-width: 1200px) {
+  main.wrap {
+    columns: 2;
+    column-gap: var(--mid);
+    margin-top: 44px;
+  }
+  .wrap > .section {
+    margin: 0;
+    padding-bottom: 44px;
+    break-inside: avoid;
+  }
+}

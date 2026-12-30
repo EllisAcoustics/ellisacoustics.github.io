@@ -1,0 +1,180 @@
+/* Every colour, typeface, size and timing on the site, with its value in light and dark mode.
+
+   Colours come from viridis, which steps evenly from dark to light, so they stay apart for red-,
+   green- and blue-blind visitors and even in grey. Those used for words read at 4.5:1 or better on
+   the page, those only drawn with at 3:1. */
+:root {
+  color-scheme: light;
+
+  /* The page */
+  --paper: #ffffff;
+  --ink: #0b0b0c;
+  --ink-2: #3d3d42; /* text that is read, rather than titles and names */
+  --rule: #6e6e73;
+  --hairline: #dcdcdf;
+  --accent: #2e6f8e; /* links, and the main button */
+  --on-accent: #ffffff;
+  --bar: #ececef; /* the navigation bar that comes back when scrolling up */
+
+  /* The logo's contour, from its edge to its centre. The same in light and dark */
+  --contour-1: #3c3776;
+  --contour-2: #2e6f8e;
+  --contour-3: #22a884;
+  --contour-4: #8fd14a;
+  --contour-5: #fde725;
+
+  /* Drawings: four colours that any two of which can be told apart, and seven steps for things that
+     change colour as they move */
+  --purple: #3c3776;
+  --teal: #1a676a;
+  --green: #287d33;
+  --gold: #a79401; /* never for words */
+  --gold-word: #7a6b00;
+  --step-1: #440154;
+  --step-2: #472a7a;
+  --step-3: #3c4f8a;
+  --step-4: #2e6f8e;
+  --step-5: #228b8d;
+  --step-6: #1e9478;
+  --step-7: #3aa45a;
+  --drone: #472a7a; /* the word, in the statement on Research */
+  --plum: #a23a7e;
+  --sky: #13b5cf;
+  --blue: #4a78c4;
+  --pink: #d6336c;
+  --amber: #c47f00;
+  --book: #9b111e;
+  --error: #b3261e;
+
+  /* The propellers on Home: the disc they sweep and the blur behind a blade */
+  --disc: rgb(60 55 118 / 0.1);
+  --trail: rgb(48 44 96 / 0.4);
+  --blades-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(35 34 58)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(121.5)'/><use href='%23b' transform='rotate(241.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(120.8)'/><use href='%23b' transform='rotate(240.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(120)'/><use href='%23b' transform='rotate(240)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.5)'/><use href='%23b' transform='rotate(118.5)'/><use href='%23b' transform='rotate(238.5)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3)'/><use href='%23b' transform='rotate(117)'/><use href='%23b' transform='rotate(237)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-4.5)'/><use href='%23b' transform='rotate(115.5)'/><use href='%23b' transform='rotate(235.5)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-6)'/><use href='%23b' transform='rotate(114)'/><use href='%23b' transform='rotate(234)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(112.5)'/><use href='%23b' transform='rotate(232.5)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-9)'/><use href='%23b' transform='rotate(111)'/><use href='%23b' transform='rotate(231)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-10.5)'/><use href='%23b' transform='rotate(109.5)'/><use href='%23b' transform='rotate(229.5)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-12)'/><use href='%23b' transform='rotate(108)'/><use href='%23b' transform='rotate(228)'/></g><circle r='8' opacity='.8'/></svg>");
+  --blades-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(35 34 58)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(181.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(180.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(180)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.9)'/><use href='%23b' transform='rotate(178.1)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3.8)'/><use href='%23b' transform='rotate(176.2)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-5.6)'/><use href='%23b' transform='rotate(174.4)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(172.5)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-9.4)'/><use href='%23b' transform='rotate(170.6)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-11.2)'/><use href='%23b' transform='rotate(168.8)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-13.1)'/><use href='%23b' transform='rotate(166.9)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-15)'/><use href='%23b' transform='rotate(165)'/></g><circle r='8' opacity='.8'/></svg>");
+
+  /* Logos: a pair of files shows one of them, and a logo in one ink turns white */
+  --light-only: block;
+  --dark-only: none;
+  --one-ink: none;
+
+  /* Type. The sizes are set in text.css */
+  --sans: "Inter", "Inter fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Sourcerer", "Sourcerer fallback", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Space */
+  --gutter: 16px; /* the least there is at the sides of the page */
+  --across: min(100vw - 2 * max(var(--gutter), 5.2vw), 1000px + 30vw); /* the width of everything */
+  --mid: clamp(40px, 4.4vw, 84px); /* between two columns of text */
+  --logo: 63.6px; /* the height of the contour in the top bar */
+  --radius: 2px;
+
+  /* Motion */
+  --quick: 150ms;
+  --slow: 250ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* how fast the opening on Home and the contour between pages play. page-change.js reads it too */
+  --pace: 1.05;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+@media (max-width: 899px) {
+  :root {
+    --logo: min(47px, (100vw - 112px) * 0.1583); /* as large as the space beside the menu button allows */
+  }
+}
+@media (max-width: 799px), (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --across: 100vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+    --slow: 0ms;
+  }
+}
+
+/* Dark mode, chosen in the menu or by the device (scripts/theme.js) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0b0b0c;
+  --ink: #f2f2f3;
+  --ink-2: #b9b9be;
+  --rule: #8e8e93;
+  --hairline: #2c2c2f;
+  --accent: #57a9d2;
+  --on-accent: #0b0b0c;
+  --bar: #212124;
+  --purple: #7a75bf;
+  --teal: #2db1b7;
+  --green: #76d181;
+  --gold: #d1e53c;
+  --gold-word: #d1e53c;
+  --step-1: #4568a0;
+  --step-2: #2a788e;
+  --step-3: #1f958b;
+  --step-4: #2cb17e;
+  --step-5: #63cb5f;
+  --step-6: #a8dc55;
+  --step-7: #fde725;
+  --drone: #a48be8;
+  --plum: #d873b5;
+  --blue: #8ab0f0;
+  --pink: #f783ac;
+  --amber: #f5b21b;
+  --book: #e44454;
+  --error: #f2b8b5;
+  --disc: rgb(201 204 232 / 0.1);
+  --trail: rgb(206 210 240 / 0.4);
+  --blades-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(236 238 250)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(121.5)'/><use href='%23b' transform='rotate(241.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(120.8)'/><use href='%23b' transform='rotate(240.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(120)'/><use href='%23b' transform='rotate(240)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.5)'/><use href='%23b' transform='rotate(118.5)'/><use href='%23b' transform='rotate(238.5)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3)'/><use href='%23b' transform='rotate(117)'/><use href='%23b' transform='rotate(237)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-4.5)'/><use href='%23b' transform='rotate(115.5)'/><use href='%23b' transform='rotate(235.5)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-6)'/><use href='%23b' transform='rotate(114)'/><use href='%23b' transform='rotate(234)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(112.5)'/><use href='%23b' transform='rotate(232.5)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-9)'/><use href='%23b' transform='rotate(111)'/><use href='%23b' transform='rotate(231)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-10.5)'/><use href='%23b' transform='rotate(109.5)'/><use href='%23b' transform='rotate(229.5)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-12)'/><use href='%23b' transform='rotate(108)'/><use href='%23b' transform='rotate(228)'/></g><circle r='8' opacity='.8'/></svg>");
+  --blades-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(236 238 250)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(181.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(180.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(180)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.9)'/><use href='%23b' transform='rotate(178.1)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3.8)'/><use href='%23b' transform='rotate(176.2)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-5.6)'/><use href='%23b' transform='rotate(174.4)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(172.5)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-9.4)'/><use href='%23b' transform='rotate(170.6)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-11.2)'/><use href='%23b' transform='rotate(168.8)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-13.1)'/><use href='%23b' transform='rotate(166.9)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-15)'/><use href='%23b' transform='rotate(165)'/></g><circle r='8' opacity='.8'/></svg>");
+  --light-only: none;
+  --dark-only: block;
+  --one-ink: invert(1) hue-rotate(180deg);
+}
+/* The same without JavaScript */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #0b0b0c;
+    --ink: #f2f2f3;
+    --ink-2: #b9b9be;
+    --rule: #8e8e93;
+    --hairline: #2c2c2f;
+    --accent: #57a9d2;
+    --on-accent: #0b0b0c;
+    --bar: #212124;
+    --purple: #7a75bf;
+    --teal: #2db1b7;
+    --green: #76d181;
+    --gold: #d1e53c;
+    --gold-word: #d1e53c;
+    --step-1: #4568a0;
+    --step-2: #2a788e;
+    --step-3: #1f958b;
+    --step-4: #2cb17e;
+    --step-5: #63cb5f;
+    --step-6: #a8dc55;
+    --step-7: #fde725;
+    --drone: #a48be8;
+    --plum: #d873b5;
+    --blue: #8ab0f0;
+    --pink: #f783ac;
+    --amber: #f5b21b;
+    --book: #e44454;
+    --error: #f2b8b5;
+    --disc: rgb(201 204 232 / 0.1);
+    --trail: rgb(206 210 240 / 0.4);
+    --blades-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(236 238 250)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(121.5)'/><use href='%23b' transform='rotate(241.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(120.8)'/><use href='%23b' transform='rotate(240.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(120)'/><use href='%23b' transform='rotate(240)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.5)'/><use href='%23b' transform='rotate(118.5)'/><use href='%23b' transform='rotate(238.5)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3)'/><use href='%23b' transform='rotate(117)'/><use href='%23b' transform='rotate(237)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-4.5)'/><use href='%23b' transform='rotate(115.5)'/><use href='%23b' transform='rotate(235.5)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-6)'/><use href='%23b' transform='rotate(114)'/><use href='%23b' transform='rotate(234)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(112.5)'/><use href='%23b' transform='rotate(232.5)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-9)'/><use href='%23b' transform='rotate(111)'/><use href='%23b' transform='rotate(231)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-10.5)'/><use href='%23b' transform='rotate(109.5)'/><use href='%23b' transform='rotate(229.5)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-12)'/><use href='%23b' transform='rotate(108)'/><use href='%23b' transform='rotate(228)'/></g><circle r='8' opacity='.8'/></svg>");
+    --blades-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='rgb(236 238 250)'><defs><path id='b' d='M6 3C22 7 60 6.4 88 3.2Q97 1.6 98.5-3Q92-5.2 84-5.6C60-7 22-8 6-4Z'/></defs><g opacity='.06'><use href='%23b' transform='rotate(1.5)'/><use href='%23b' transform='rotate(181.5)'/></g><g opacity='.11'><use href='%23b' transform='rotate(0.8)'/><use href='%23b' transform='rotate(180.8)'/></g><g opacity='.24'><use href='%23b' transform='rotate(0)'/><use href='%23b' transform='rotate(180)'/></g><g opacity='.22'><use href='%23b' transform='rotate(-1.9)'/><use href='%23b' transform='rotate(178.1)'/></g><g opacity='.20'><use href='%23b' transform='rotate(-3.8)'/><use href='%23b' transform='rotate(176.2)'/></g><g opacity='.18'><use href='%23b' transform='rotate(-5.6)'/><use href='%23b' transform='rotate(174.4)'/></g><g opacity='.16'><use href='%23b' transform='rotate(-7.5)'/><use href='%23b' transform='rotate(172.5)'/></g><g opacity='.14'><use href='%23b' transform='rotate(-9.4)'/><use href='%23b' transform='rotate(170.6)'/></g><g opacity='.12'><use href='%23b' transform='rotate(-11.2)'/><use href='%23b' transform='rotate(168.8)'/></g><g opacity='.10'><use href='%23b' transform='rotate(-13.1)'/><use href='%23b' transform='rotate(166.9)'/></g><g opacity='.08'><use href='%23b' transform='rotate(-15)'/><use href='%23b' transform='rotate(165)'/></g><circle r='8' opacity='.8'/></svg>");
+    --light-only: none;
+    --dark-only: block;
+    --one-ink: invert(1) hue-rotate(180deg);
+  }
+}

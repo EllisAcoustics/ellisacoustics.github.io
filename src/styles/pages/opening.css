@@ -1,0 +1,379 @@
+/* The opening of Home (scripts/home/opening.js).
+
+   Everything is in its final place from the first frame, at its final size, to the pixel: nothing
+   moves or changes size when it is uncovered. On a blue field the question comes in piece by piece,
+   in the order it is read, each along a clear way to its own place, never through another word or
+   behind the window. A window round the two aircraft shows them as a blueprint, coming together
+   part by part; then the finished ones come down over it like a sheet, already flying. Then the
+   window grows until it is the page. Nothing can cut it short. */
+.field,
+.blueprint {
+  display: none;
+}
+html.opening {
+  --field: var(--contour-1);
+  --blueprint: var(--contour-2);
+  --grows-at: calc(2.6s / var(--pace)); /* the window */
+  --grows-for: calc(0.9s / var(--pace));
+  --grown: calc(var(--grows-at) + var(--grows-for));
+  --covers-for: calc(0.66s / var(--pace)); /* the finished aircraft, over the blueprint */
+  --covered: calc(var(--grows-at) + 0.03s / var(--pace));
+  --covers-at: calc(var(--covered) - var(--covers-for));
+  --view: 100svh; /* the height of the window; the script knows it exactly */
+  overflow: hidden;
+}
+/* Everything waits until the page is looked at and all of it is here, and then sets off together */
+html.opening.waiting :is(.sheet, .field) {
+  visibility: hidden;
+}
+html.waiting *,
+html.waiting *::before,
+html.waiting *::after {
+  animation-play-state: paused !important;
+}
+
+/* The strips above and below the page on an iPhone (page-change.css), and behind a scroll bar that
+   takes up room, turn as the window reaches the edges */
+html.opening body {
+  background: var(--field);
+  transition: none;
+  animation: strips calc(0.34s / var(--pace)) ease-in-out calc(var(--grown) - 0.24s / var(--pace)) both;
+}
+html.opening body::before {
+  background: var(--field);
+}
+@keyframes strips {
+  from {
+    background-color: var(--field);
+  }
+  to {
+    background-color: var(--paper);
+  }
+}
+
+/* ---------- The words ----------
+   Each piece is a whole copy of the question, laid out by the page's own rules in a box of the
+   page's own size and place, with the other words out of sight. So its words cannot be anywhere but
+   on the page's. All a piece does is arrive: --from-x and --from-y are how far off it starts. The
+   layer that moves lies on the corner of the page, or the browser would round its place. No
+   will-change: Chrome would then draw the letters a hair differently from the page's. */
+html.opening .field {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: block;
+  height: var(--view);
+  overflow: hidden;
+  color: #fff;
+}
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  animation: arrive calc(0.79s / var(--pace)) cubic-bezier(0.22, 0.68, 0.3, 1)
+    calc((0.1s + var(--turn) * 0.79s) / var(--pace)) backwards;
+}
+.piece .question {
+  position: absolute;
+  text-wrap: balance;
+}
+.piece span {
+  visibility: hidden;
+}
+.piece .shown {
+  visibility: visible;
+}
+@keyframes arrive {
+  from {
+    transform: translate(var(--from-x, 0), var(--from-y, -200vh));
+  }
+}
+
+/* ---------- The window ----------
+   A rounded hole in the field, grown until the whole page shows. Its four edges are measured: round
+   the aircraft, and clear of the words. The page itself is blue for as long as the blueprint lies
+   on it, because Firefox and Safari soften the cut edge of each layer by itself, and the page's own
+   colour would show through all round as a thin pale line. So would specks of the words under it:
+   those are blue too, rather than hidden, so that they count as painted from the first frame. */
+html.opening .sheet {
+  padding-right: var(--scroll-bar, 0);
+  animation:
+    window var(--grows-for) cubic-bezier(0.73, 0, 0.56, 0.79) var(--grows-at) backwards,
+    blue var(--covered);
+}
+html.opening .scene {
+  animation: blue var(--covered);
+}
+html.opening .intro {
+  animation: blue-words var(--covered);
+}
+html.opening :is(.explore, .page-foot) {
+  animation: not-yet var(--covered);
+}
+@keyframes window {
+  from {
+    clip-path: inset(
+      var(--window-top, 50vh) calc(100% - var(--window-right, 50vw)) calc(100% - var(--window-bottom, 50vh))
+        var(--window-left, 50vw) round 18px
+    );
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - var(--view) - var(--past)) 0 round 0);
+  }
+}
+@keyframes blue {
+  from,
+  to {
+    border-color: var(--blueprint);
+    background-color: var(--blueprint);
+  }
+}
+@keyframes blue-words {
+  from,
+  to {
+    -webkit-text-fill-color: var(--blueprint);
+  }
+}
+@keyframes not-yet {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+/* No word on the page ever moves or fades itself, so none can shift or change weight when the
+   opening is over: all of it is in its place from the start, under the page's own colour behind the
+   aircraft (.finished::before), which fades off it. The horizon is there too: two strips over it
+   draw back from the middle. Everything below it lies under a sheet of the page's own colour with a
+   soft edge, which slides down off it (--horizon: how far down the page it is). Only the logo, the
+   menu and the pause button fade in. */
+html.opening :is(.masthead, .pause) {
+  animation: appear calc(0.42s / var(--pace)) ease-out calc(var(--grown) + 0.18s / var(--pace)) backwards;
+}
+html.opening .pause {
+  z-index: 5;
+}
+html.opening .scene::before,
+html.opening .scene::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -2px;
+  width: 50.1%;
+  height: 3px;
+  background: var(--paper);
+  opacity: 0;
+  transform-origin: 0 50%;
+  animation: draw-back calc(0.67s / var(--pace)) cubic-bezier(0.7, 0, 0.2, 1) calc(var(--grown) - 0.05s / var(--pace));
+}
+html.opening .scene::after {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 50%;
+}
+html.opening .sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: var(--horizon, 100%);
+  height: max(0px, var(--view) + var(--past) - var(--horizon, 100vh) + 40px);
+  background: linear-gradient(transparent, var(--paper) 40px);
+  opacity: 0;
+  animation: slide-off calc(0.6s / var(--pace)) cubic-bezier(0.45, 0, 0.4, 1) calc(var(--grown) - 0.06s / var(--pace))
+    forwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes draw-back {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+}
+@keyframes slide-off {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- The finished aircraft come down over the blueprint ----------
+   From just above the top edge of the window (12px clear of it, or it would show there as a white
+   line while it waits) to the bottom, so all of it is seen. --sheet-top and the others are the
+   window's edges on the vertiport, measured. The two lie exactly on each other and fly the same
+   flight on the same clock, so they match on every frame. */
+html.opening .blueprint {
+  z-index: 0;
+  display: block;
+  animation: put-away 1ms var(--covered) forwards;
+}
+html.opening .finished {
+  z-index: 1;
+  animation: cover var(--covers-for) cubic-bezier(0.45, 0, 0.42, 1) var(--covers-at) backwards;
+}
+html.opening .vertiport::before {
+  content: "";
+  position: absolute;
+  inset: -100vmax;
+  background: var(--blueprint);
+}
+html.opening .finished::before {
+  background: var(--paper); /* it covers the words until the window is open */
+  animation: fade-off calc(0.42s / var(--pace)) ease-out calc(var(--grown) - 0.05s / var(--pace)) forwards;
+}
+@keyframes put-away {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes cover {
+  from {
+    clip-path: inset(
+      -100vmax calc(100% - var(--sheet-right, 100%)) calc(100% - var(--sheet-top, 0%) + 12px) var(--sheet-left, 0%)
+        round 0 0 40px 40px
+    );
+  }
+  99% {
+    clip-path: inset(
+      -100vmax calc(100% - var(--sheet-right, 100%)) calc(100% - var(--sheet-bottom, 100%) - 42px) var(--sheet-left, 0%)
+        round 0 0 40px 40px
+    );
+  }
+  to {
+    clip-path: inset(-100vmax round 0);
+  }
+}
+@keyframes fade-off {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- The blueprint (src/drawings/home/blueprint.html) ----------
+   Each part slides home along its own axis: wheels, tail, glass, wing, pods, hubs, then the
+   propellers one after another; on the drone its skids, arms, case, camera, motors, propellers. */
+.drawing {
+  inset: 0;
+  animation: appear calc(0.5s / var(--pace)) ease-out calc(0.06s / var(--pace)) both;
+}
+.blueprint :is(.lines, .guide, svg) {
+  position: absolute;
+}
+.blueprint .ground {
+  transform: translateZ(0);
+}
+.blueprint :is(.ground, .guide svg) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lines {
+  will-change: transform;
+}
+.blueprint :is(path, circle) {
+  fill: var(--blueprint);
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.blueprint :is(.dashes, .ring, .grid, .sweep, .guide path) {
+  fill: none;
+}
+.blueprint .outlines {
+  opacity: 0.42;
+}
+.blueprint .grid {
+  opacity: 0.09;
+}
+.blueprint .taxi .part path {
+  stroke-width: 1.15;
+}
+.blueprint .sweep {
+  opacity: 0.4;
+  stroke-dasharray: 3 4;
+}
+.part {
+  --at: 0s;
+  will-change: transform;
+  animation: slide-home calc(0.62s / var(--pace)) cubic-bezier(0.62, 0, 0.16, 1) calc(var(--at) / var(--pace)) both;
+}
+.leg {
+  --at: 0.5s;
+}
+:is(.fin, .arm) {
+  --at: 0.55s;
+}
+:is(.canopy, .case) {
+  --at: 0.62s;
+}
+.wing {
+  --at: 0.7s;
+}
+.nacelle {
+  --at: 0.82s;
+}
+.hub {
+  --at: 0.92s;
+}
+:is(.rotor, .guide) {
+  --at: calc(1s + var(--i) * 0.04s);
+}
+@keyframes slide-home {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+/* The dashed line each propeller comes down along is used up as it comes: the box round the line
+   goes down with it, and the line inside goes up by as much, so it stands still */
+.guide {
+  overflow: hidden;
+}
+.guide path {
+  opacity: 0.5;
+  stroke-dasharray: 9 4 2 4;
+}
+.guide,
+.guide svg {
+  will-change: transform;
+  animation: use-up calc(0.62s / var(--pace)) cubic-bezier(0.62, 0, 0.16, 1) calc(var(--at) / var(--pace)) both;
+}
+.guide svg {
+  animation-name: hold-still;
+}
+@keyframes use-up {
+  to {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+}
+@keyframes hold-still {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@media print {
+  html.opening .sheet {
+    clip-path: none;
+  }
+  .field {
+    display: none !important;
+  }
+}

@@ -1,0 +1,5 @@
+# What tools/build.py needs:  pip install -r tools/requirements.txt
+brotli>=1.1
+fonttools>=4.50
+jinja2>=3.1
+tinycss2>=1.3

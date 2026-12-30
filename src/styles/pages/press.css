@@ -1,0 +1,80 @@
+/* The press kit: photos on the left, and beside them the credit line and the two bios to copy */
+.kit {
+  display: grid;
+  gap: 24px;
+}
+.kit figcaption {
+  margin-top: 10px;
+}
+.kit figcaption span {
+  display: block;
+  margin-bottom: 6px;
+}
+.kit img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  background: var(--hairline); /* holds the space while the photo loads */
+}
+.texts {
+  display: grid;
+  gap: 28px;
+}
+.text-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.text-head h3 span {
+  margin-left: 8px;
+}
+.copy {
+  flex: none;
+  min-height: 32px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  scroll-margin-top: 90px;
+  cursor: pointer;
+  transition: color var(--quick) var(--ease);
+}
+.copy:hover,
+.copy.done {
+  color: var(--ink);
+}
+.copy.done {
+  text-decoration: none;
+}
+@media (scripting: none) {
+  .copy {
+    display: none;
+  }
+}
+@media (min-width: 720px) {
+  .kit {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (min-width: 1200px) {
+  .kit {
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: var(--mid);
+  }
+  .kit img {
+    max-width: none;
+  }
+  .texts {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+    gap: 32px var(--mid);
+  }
+  .texts > :last-child {
+    grid-area: 1 / 2 / span 2;
+  }
+}

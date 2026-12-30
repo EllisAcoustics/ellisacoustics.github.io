@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% set title = 'About | Ellis Acoustics' %}
+{% set description = 'About Max Ellis: educator, acoustician and researcher, born in Glasgow and based in Manchester, from recording bands to training machines to predict how people respond to sound.' %}
+{% set styles = ['about'] %}
+
+{% block masthead %}
+<h1>About</h1>
+<p class="role">PhD Candidate in <em>Psychoacoustic Assessment of Advanced Air Mobility and Autonomous Modelling of Complex&nbsp;Soundscapes</em></p>
+<p class="home-town">Glasgow | Manchester</p>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+  <section class="ruled words" id="background" data-bar="Background" aria-labelledby="story-h">
+    <h2 id="story-h">My Background</h2>
+    <div class="body">
+      <p>I’m an early-career acoustician from Scotland who began building this website to share my research with the public. All of the recordings and sounds used in listening experiments will be available to hear very&nbsp;soon.</p>
+      <p>Whilst studying audio at university, I became fascinated by large language models like ChatGPT: <em>how</em> they work, <em>why</em> they work, and why they sometimes <em>don’t</em> work. Now, I train models to predict how people will respond to the sound environments of the&nbsp;future.</p>
+      <p>I care about how something actually sounds to the person hearing it, <em>in context</em>, not just what a meter says. Once we understand this, tools can be built and policy can be written to forge a better-sounding future for&nbsp;everyone.</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/images/max-ellis-dj-headphones-berkeley-suite-glasgow.jpg" srcset="assets/images/max-ellis-dj-headphones-berkeley-suite-glasgow-640.jpg 640w, assets/images/max-ellis-dj-headphones-berkeley-suite-glasgow.jpg 1280w" sizes="(min-width: 1200px) 52vw, (min-width: 960px) 90vw, calc(100vw - 32px)" width="1280" height="853" alt="Max Ellis at a booth in a dark club, head bowed over the equipment, wearing headphones and a patterned shirt and lit by two small lamps" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption>Say-So @ The Berkeley Suite, Glasgow</figcaption>
+    </figure>
+  </section>
+
+  <section class="ruled" id="experience" data-bar="Industry experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Industry Experience</h2>
+    <ol class="entries posts three">
+      <li class="whole">
+        <h3>Acoustic Consultant&nbsp;– Aviation Noise &amp; Data (PhD&nbsp;Placement)</h3>
+        <p class="date">Aug 2026 – Oct 2026</p>
+        <p class="org">{{ ui.logo('organisations/noise-consultants.svg', 'Noise Consultants Ltd. (part of Logika Group)', 128, 37, dark=True, tip=True) }}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ruled" id="academic" data-bar="Academic experience" aria-labelledby="academic-h">
+    <h2 id="academic-h">Academic Experience</h2>
+    <ol class="entries posts three">
+      <li>
+        <h3>Visiting Lecturer in Music Technology</h3>
+        <p class="date">Sep 2026 – May 2027</p>
+        <p class="org">{{ ui.logo('organisations/university-of-the-west-of-scotland.svg', 'University of the West of Scotland', 70, 48, dark=True, tip=True) }}</p>
+      </li>
+      <li>
+        <h3>Associate Lecturer in Computer Science</h3>
+        <p class="date">Mar 2026 – Present</p>
+        <p class="org">{{ ui.logo('organisations/st-marys-university-london.svg', 'St Mary’s University London', 96, 48, dark=True, tip=True) }}</p>
+      </li>
+      <li>
+        <h3>Teaching Assistant in Applied Acoustics</h3>
+        <p class="date">Jan 2026 – Dec 2026</p>
+        <p class="org">{{ ui.logo('organisations/university-of-salford-acoustics.png', 'University of Salford, Acoustics Innovation Institute', 128, 38, dark=True, tip=True) }}</p>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="ruled" id="education" data-bar="Education" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <ol class="entries posts three">
+      <li>
+        <h3>PhD Acoustics and Audio Engineering</h3>
+        <p class="date">2025 – 2028</p>
+        <div class="detail"><p>University of Salford Acoustics Innovation&nbsp;Institute</p><p>Year 3</p></div>
+      </li>
+      <li>
+        <h3>MSc Computer Science with Artificial Intelligence</h3>
+        <p class="date">2023 – 2024</p>
+        <div class="detail"><p>Abertay University</p><p>Distinction</p></div>
+      </li>
+      <li>
+        <h3>BDes (Hons) Sound for Moving Image</h3>
+        <p class="date">2021 – 2023</p>
+        <div class="detail"><p>University of Glasgow</p><p>2nd Class Honours, Upper-Division&nbsp;(2:1)</p></div>
+      </li>
+      <li>
+        <h3>DipHE Music Technology</h3>
+        <p class="date">2019 – 2021</p>
+        <div class="detail"><p>University of the West of&nbsp;Scotland</p><p>Distinction</p><p>Awarded BSc Level&nbsp;8 Court&nbsp;Medal</p></div>
+      </li>
+      <li>
+        <h3>BTEC Level 3 Digital Synthesis and Sampling</h3>
+        <p class="date">2019</p>
+        <div class="detail"><p>Fife College</p><p>Pass</p></div>
+      </li>
+      <li>
+        <h3>SCQF Level 6 Sound Production</h3>
+        <p class="date">2018 – 2019</p>
+        <div class="detail"><p>Glasgow Clyde College&nbsp;Anniesland</p><p>Pass</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ruled" id="collaborations" data-bar="Collaborations" aria-labelledby="collab-h">
+    <h2 id="collab-h">Research Collaborations</h2>
+    <ul class="entries marks">
+      <li>
+        <p class="org">{{ ui.logo('organisations/defra.png', 'Department for Environment, Food & Rural Affairs (Defra)', 80, 56, one_ink=True) }}</p>
+        <h3>Department for Environment, Food &amp; Rural Affairs</h3>
+        <p>PhD sponsor.</p>
+      </li>
+      <li>
+        <p class="org">{{ ui.logo('organisations/head-acoustics.svg', 'HEAD Acoustics GmbH', 31, 56, dark=True) }}</p>
+        <h3>HEAD Acoustics GmbH</h3>
+        <p>Conference paper.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled" id="memberships" data-bar="Working groups" aria-labelledby="groups-h">
+    <h2 id="groups-h">Working Groups and Committees</h2>
+    <ul class="entries marks three">
+      <li>
+        <p class="org">{{ ui.logo('organisations/institute-of-acoustics.svg', 'Institute of Acoustics: Scottish Branch and Early Careers Group committees', 142, 47, one_ink=True) }}</p>
+        <h3>Institute of Acoustics</h3>
+        <p>Scottish Branch Committee and Early Careers Group,&nbsp;member.</p>
+      </li>
+      <li>
+        <p class="org">{{ ui.logo('organisations/nasa.png', 'NASA Unmanned Aircraft Systems Noise Working Group (UNWG)', 75, 64) }}</p>
+        <h3>NASA</h3>
+        <p>Unmanned Aircraft Systems Noise Working Group (UNWG),&nbsp;member.</p>
+      </li>
+      <li>
+        <p class="org">{{ ui.logo('organisations/noise-network-plus.png', 'Noise Network Plus A.I. and Digital Working Group', 129, 58, dark=True) }}</p>
+        <h3>Noise Network Plus</h3>
+        <p>A.I. and Digital Working Group,&nbsp;member.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled" id="software" data-bar="Software" aria-labelledby="software-h">
+    <h2 id="software-h">Software Proficiencies</h2>
+    <ul class="entries tools three">
+      <li>
+        {{ ui.logo('software/max-msp.svg', 'Max/MSP', 40, 40) }}
+        <span class="name">Max/MSP</span>
+      </li>
+      <li>
+        {{ ui.logo('software/ableton-live.svg', 'Ableton Live', 40, 19, one_ink=True) }}
+        <span class="name">Ableton Live</span>
+      </li>
+      <li>
+        {{ ui.logo('software/artemis-suite.png', 'ArtemiS SUITE', 39, 40, one_ink=True) }}
+        <span class="name">ArtemiS SUITE</span>
+      </li>
+      <li>
+        {{ ui.logo('software/r-programming-language.svg', 'R', 40, 40) }}
+        <span class="name">R</span>
+      </li>
+      <li>
+        {{ ui.logo('software/python.svg', 'Python', 40, 40) }}
+        <span class="name">Python</span>
+      </li>
+      <li>
+        {{ ui.logo('software/qgis.svg', 'QGIS', 40, 40) }}
+        <span class="name">QGIS</span>
+      </li>
+      <li>
+        {{ ui.logo('software/overleaf.svg', 'LaTeX (Overleaf)', 36, 40) }}
+        <span class="name">LaTeX (Overleaf)</span>
+      </li>
+      <li>
+        {{ ui.logo('software/reaper.svg', 'REAPER', 37, 40) }}
+        <span class="name">REAPER</span>
+      </li>
+      <li>
+        {{ ui.logo('software/matlab.svg', 'MATLAB', 40, 40) }}
+        <span class="name">MATLAB</span>
+      </li>
+      <li>
+        {{ ui.logo('software/tensorflow.svg', 'TensorFlow', 38, 40) }}
+        <span class="name">TensorFlow</span>
+      </li>
+      <li>
+        {{ ui.logo('software/pytorch.svg', 'PyTorch', 34, 40) }}
+        <span class="name">PyTorch</span>
+      </li>
+      <li>
+        {{ drawing('logos/fme', 'Feature Manipulation Engine (FME) logo') }}
+        <span class="name">Feature Manipulation Engine (FME)</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled" id="certificates" data-bar="Certifications" aria-labelledby="cert-h">
+    <h2 id="cert-h">Certifications</h2>
+    <ul class="entries courses three">
+      <li>
+        <h3>Advanced Prompt Engineering</h3>
+        <p>Vanderbilt University</p>
+        {{ ui.credential('Advanced Prompt Engineering', 'https://coursera.org/verify/HZG8ASK3WT9J') }}
+      </li>
+      <li>
+        <h3>Advanced R Programming</h3>
+        <p>Johns Hopkins University</p>
+        {{ ui.credential('Advanced R Programming', 'https://coursera.org/verify/O91N91BH5BXS') }}
+      </li>
+      <li>
+        <h3>AI for Noise Pollution Control</h3>
+        <p>LSIB</p>
+        {{ ui.credential('AI for Noise Pollution Control', 'assets/badges/lsib-pgcert-ai-in-noise-pollution-control.jpg') }}
+      </li>
+      <li>
+        <h3>Applications of AI in Acoustics</h3>
+        <p>European Acoustics Association&nbsp;(EAA)</p>
+        {{ ui.credential('Applications of AI in Acoustics', 'assets/badges/eaa-summer-school-ai-in-acoustics-2025.jpg') }}
+      </li>
+      <li>
+        <h3>Auralization</h3>
+        <p>Autumn School Series in Acoustics&nbsp;(ASSA)</p>
+        {{ ui.credential('Auralization', 'assets/badges/assa-auralization-2026.pdf') }}
+      </li>
+      <li>
+        <h3>Digital Signal Processing</h3>
+        <p>EPFL</p>
+        {{ ui.credential('Digital Signal Processing', 'https://www.coursera.org/account/accomplishments/specialization/W1KKXJOZYH7B') }}
+      </li>
+      <li>
+        <h3>Ethics of Artificial&nbsp;Intelligence</h3>
+        <p>Politecnico di Milano</p>
+        {{ ui.credential('Ethics of Artificial Intelligence', 'https://coursera.org/verify/M70W08P4Y44D') }}
+      </li>
+      <li>
+        <h3>GPU Programming</h3>
+        <p>Johns Hopkins University</p>
+        {{ ui.credential('GPU Programming', 'https://www.coursera.org/account/accomplishments/specialization/FKHIR8C5KYGJ') }}
+      </li>
+      <li>
+        <h3>Mathematics for Machine Learning</h3>
+        <p>Imperial College London</p>
+        {{ ui.credential('Mathematics for Machine Learning', 'https://coursera.org/verify/specialization/NPFL1XP0PA99') }}
+      </li>
+      <li>
+        <h3>Responsible Research and&nbsp;Innovation</h3>
+        <p>ORBITRRI</p>
+        {{ ui.credential('Responsible Research and Innovation', 'assets/badges/orbit-responsible-research-and-innovation.jpg') }}
+      </li>
+      <li>
+        <h3>Transformer Models and BERT Model</h3>
+        <p>Google</p>
+        {{ ui.credential('Transformer Models and BERT Model', 'assets/badges/google-transformer-models-and-bert.png') }}
+      </li>
+      <li>
+        <h3>Trustworthy Generative AI</h3>
+        <p>Vanderbilt University</p>
+        {{ ui.credential('Trustworthy Generative AI', 'https://www.coursera.org/account/accomplishments/verify/5NAVIU4IMJIY') }}
+      </li>
+    </ul>
+  </section>
+
+  <section class="ruled words" aria-label="Where next">
+    <div class="next-steps">
+      <a class="btn" href="contact">Get in touch</a>
+      <a class="btn btn-quiet" href="research#publications">Read the research</a>
+      <a class="btn btn-quiet" href="cv/Max-Ellis-CV.pdf" download>CV (PDF)</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

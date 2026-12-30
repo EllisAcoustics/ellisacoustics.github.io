@@ -1,0 +1,9 @@
+<svg class="microphone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="3.5" width="8" height="14" rx="4"/>
+  <path d="M8 14.5A8 8 0 0 0 24 14.5M16 22.5V27.5M11.5 27.5H20.5"/>
+  <path d="M12 9H14.5M12 12H14.5"/>
+  <path class="wave" d="M5 8Q3.5 11 5 14" style="transform-origin: 8px 11px; animation-delay: 0s"/>
+  <path class="wave" d="M5 8Q3.5 11 5 14" style="transform-origin: 8px 11px; animation-delay: 0.7s"/>
+  <path class="wave" d="M27 8Q28.5 11 27 14" style="transform-origin: 24px 11px; animation-delay: 0s"/>
+  <path class="wave" d="M27 8Q28.5 11 27 14" style="transform-origin: 24px 11px; animation-delay: 0.7s"/>
+</svg>

@@ -1,0 +1,381 @@
+/* Home: one screen, divided by a horizon.
+
+   Above the line are the question and a vertiport at work (vertiport.css); below it, where to go
+   next. Everything keeps to one frame: the logo, the words and the first link start on its left
+   edge; the menu, the vertiport and the last link end on its right edge. It grows with the window,
+   and the margins outside it are always equal. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+}
+.sheet > .wrap {
+  width: 100%;
+}
+.sheet > .masthead {
+  z-index: 5; /* the menu opens over everything below it */
+}
+.sheet > .page-foot {
+  margin-top: 0;
+}
+.page-foot small {
+  grid-column: 1 / -1;
+}
+
+.home-page {
+  --question: clamp(44px, min(5.4vw, 9.2vh), 116px); /* the size of its letters */
+  --words: max(4.95 * var(--question), min(472px, 48vw)); /* the width of the words */
+  --gap: clamp(28px, 3.2vw, 72px); /* between the words and the aircraft */
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [text-start] minmax(0, var(--across))
+    [text-end] minmax(var(--gutter), 1fr)
+    [full-end];
+  grid-template-rows: minmax(min-content, 1fr) auto;
+}
+.home-page > * {
+  grid-column: text;
+}
+.scene {
+  /* See-through, and over the words: in the opening it covers them until they are due. Nothing in
+     it may be cut off at its edge: Safari would cut the line off with it at some zoom levels */
+  grid-area: 1 / full;
+  position: relative;
+  z-index: 2;
+  container-type: size;
+  border-bottom: 1px solid var(--ink);
+  pointer-events: none;
+}
+.home-page > .text {
+  grid-row: 1;
+  align-self: end;
+  max-width: var(--words);
+  padding-top: 28px;
+}
+
+/* The question: three lines, each starting exactly on the frame's left edge */
+.home-page h1 {
+  position: relative;
+  /* over the vertiport: as the opening's window grows over the words they change colour under its
+     edge */
+  z-index: 3;
+  font-size: var(--question);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.question > span {
+  display: block;
+  margin-left: -0.01em;
+  white-space: nowrap;
+}
+.question > span:last-child {
+  margin-left: -0.02em;
+}
+
+/* Why it matters, then who I am */
+.intro {
+  padding: 12px 0 34px;
+}
+.intro.why {
+  padding: 22px 0 0;
+}
+
+/* The pause button: threaded on the horizon, on the menu button's centre line */
+.pause {
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(50%);
+}
+.pause[hidden] {
+  display: none;
+}
+.pause circle {
+  fill: var(--paper);
+  stroke: currentColor;
+}
+.pause path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pause .play {
+  display: none;
+  fill: currentColor;
+}
+.pause.paused .play {
+  display: block;
+}
+.pause.paused .stop {
+  display: none;
+}
+@media (hover: hover) {
+  .pause:hover circle {
+    fill: currentColor;
+  }
+  .pause:hover path {
+    stroke: var(--paper);
+  }
+  .pause:hover .play {
+    fill: var(--paper);
+  }
+}
+
+/* Where to go. Only the name is the link; pointing at it draws a thick line along its rule */
+.home-page > .explore {
+  grid-row: 2;
+}
+.explore::before {
+  display: none; /* the horizon is its line */
+}
+.explore > h2 {
+  margin-left: -0.055em;
+}
+.explore li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 3px;
+  background: var(--colour);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-out);
+}
+.explore li:focus-within::before {
+  transform: none;
+}
+.explore li:has(a:hover)::before {
+  transform: none;
+}
+@media (min-width: 1200px) {
+  .explore > .entries {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Narrower windows, or tall ones for their width (a browser zoomed out, a large screen) ----------
+   The question runs large across the whole frame, in two lines, right under the logo. The words
+   stand on the horizon at the bottom left, and the aircraft fill the space beside them: up to the
+   question or, when they are small enough, up beside its second line. --air is the height between
+   the question and the horizon; what is left of it goes above and below them. */
+@media (min-width: 800px) and (max-width: 1199px),
+  (min-width: 1200px) and (max-aspect-ratio: 27/20),
+  (min-width: 1200px) and (min-height: 1400px) and (max-aspect-ratio: 8/5),
+  (min-width: 1200px) and (min-height: 1500px) and (max-aspect-ratio: 2/1),
+  (min-width: 1200px) and (min-height: 1800px) {
+  .home-page {
+    --question: min(var(--across) / 8.62, 15vh);
+    --words: clamp(330px, 41vw, 500px);
+  }
+  .home-page > .text {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    max-width: none;
+  }
+  .intro {
+    max-width: var(--words);
+  }
+  .intro.why {
+    margin-top: auto;
+  }
+  .home-page h1 {
+    line-height: 1;
+  }
+  .question > span:not(:last-child) {
+    display: inline;
+    margin-left: 0;
+  }
+  .vertiport {
+    --beside: calc(var(--words) + var(--gap));
+    --air: calc(100cqh - 28px - 2 * var(--question) - 54px);
+    --width: max(
+      min(var(--across) - max(var(--beside), 4.78 * var(--question)), (var(--air) + var(--question)) * var(--ratio)),
+      min(var(--across) - var(--beside), var(--air) * var(--ratio))
+    );
+    --foot: calc(24px + max(0px, var(--air) - var(--width) / var(--ratio)) / 2);
+  }
+}
+/* Taller still: the aircraft take the full width of the frame and stand on the horizon, with the
+   words below it in two columns, as on a tablet held upright. When there is height to spare the
+   question grows into it, in three lines. */
+@media (min-width: 1101px) and (max-width: 1199px) and (orientation: portrait),
+  (min-width: 1200px) and (min-height: 1560px) and (max-width: 1335px),
+  (min-width: 1200px) and (min-height: 1650px) and (max-width: 1490px),
+  (min-width: 1200px) and (min-height: 1750px) and (max-width: 1700px),
+  (min-width: 1200px) and (min-height: 1800px) and (max-width: 1980px),
+  (min-width: 1200px) and (min-height: 1850px) and (max-width: 2240px),
+  (min-width: 1200px) and (min-height: 1900px) and (max-width: 2500px),
+  (min-width: 1200px) and (min-height: 2000px) and (max-width: 3020px),
+  (min-width: 1200px) and (min-height: 2200px) and (max-width: 4060px),
+  (min-width: 1200px) and (min-height: 2400px) {
+  .home-page {
+    --three-lines: min(var(--across) / 4.95, (100vh - var(--across) / var(--ratio) - 790px) / 3);
+    /* that, or the size for two lines when there is no room for three */
+    --question: max(var(--across) / 8.62, min(var(--three-lines), (var(--three-lines) - 0.17 * var(--across)) * 9999));
+    grid-template-rows: auto minmax(calc(var(--least, 0.7) * var(--across) / var(--ratio) + 54px), 1fr) auto auto;
+  }
+  .home-page > .text {
+    display: contents;
+  }
+  .home-page h1 {
+    grid-area: 1 / text;
+    margin-top: 28px;
+  }
+  .scene,
+  .pause {
+    grid-row: 2;
+  }
+  .vertiport {
+    --width: min(var(--across), (100cqh - 54px) * var(--ratio));
+    --foot: 24px;
+  }
+  .intro,
+  .intro.why {
+    grid-area: 3 / text;
+    width: calc(50% - var(--gap) / 2);
+    max-width: none;
+    margin: 0;
+    padding: 30px 0 40px;
+  }
+  .intro:not(.why) {
+    justify-self: end;
+  }
+  .home-page > .explore {
+    grid-row: 4;
+  }
+  .explore::before {
+    display: block;
+  }
+}
+@media (max-width: 1199px) {
+  .home-page {
+    --least: 1; /* where the page scrolls anyway, the aircraft are always full width */
+  }
+}
+
+/* ---------- Phones, and tablets held upright: question, aircraft, words, links ---------- */
+@media (max-width: 799px), (max-width: 1100px) and (orientation: portrait) {
+  .home-page {
+    --question: clamp(38px, 11.5vw, 76px);
+    grid-template-rows: repeat(5, auto);
+    align-content: start;
+  }
+  .home-page > .text {
+    display: contents;
+  }
+  .home-page h1 {
+    grid-area: 1 / text;
+    margin: 30px 0 0 -0.01em;
+    line-height: 1.06;
+  }
+  .question > span,
+  .question > span:last-child {
+    display: inline;
+    margin-left: 0;
+    white-space: normal;
+  }
+  .scene {
+    grid-row: 2;
+    height: calc((100vw - 2 * var(--gutter)) / var(--ratio) + 28px);
+    margin-top: 18px;
+  }
+  .vertiport {
+    --side: var(--gutter);
+    --width: calc(100cqw - 2 * var(--gutter));
+    --foot: 20px;
+  }
+  .pause {
+    grid-row: 2;
+  }
+  .intro {
+    grid-area: 4 / text;
+    max-width: none;
+    padding: 14px 0 0;
+  }
+  .intro.why {
+    grid-row: 3;
+    margin-top: 0;
+    padding-top: 26px;
+  }
+  .home-page > .explore {
+    grid-row: 5;
+    margin-top: 44px;
+  }
+  .explore::before {
+    display: block;
+  }
+}
+/* Tablets: the question in two lines across the page, and the words in two columns */
+@media (min-width: 600px) and (max-width: 799px),
+  (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .home-page {
+    --question: calc((100vw - 2 * var(--gutter)) / 8.62);
+  }
+  .home-page h1 {
+    line-height: 1;
+  }
+  .question > span:last-child {
+    display: block;
+    margin-left: -0.02em;
+  }
+  .intro,
+  .intro.why {
+    grid-row: 3;
+    width: calc(50% - 18px);
+    padding-top: 26px;
+  }
+  .intro:not(.why) {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore li::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .explore li::before {
+    background: Highlight;
+  }
+}
+@media print {
+  .scene,
+  .pause,
+  .page-foot {
+    display: none !important;
+  }
+  .home-page > .text {
+    display: block;
+    max-width: none;
+  }
+  .home-page h1 {
+    margin-top: 40px;
+  }
+  .intro,
+  .intro.why {
+    width: auto;
+    max-width: none;
+  }
+}

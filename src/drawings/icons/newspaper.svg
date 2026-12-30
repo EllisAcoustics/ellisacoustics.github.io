@@ -1,0 +1,9 @@
+<svg class="newspaper" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 6H26V24.5A2.5 2.5 0 0 1 23.5 27H6.5A2.5 2.5 0 0 1 4 24.5V11H7"/>
+  <path d="M7 6V24.5A2.5 2.5 0 0 1 4.5 27"/>
+  <rect x="10.5" y="9.5" width="6.5" height="6"/>
+  <path class="line" d="M19.5 10H22.5"/>
+  <path class="line" d="M19.5 13H22.5"/>
+  <path class="line" d="M10.5 18.5H22.5"/>
+  <path class="line" d="M10.5 21.5H22.5"/>
+</svg>

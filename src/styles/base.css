@@ -1,0 +1,137 @@
+/* What plain HTML looks like here */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  hanging-punctuation: first allow-end last; /* opening quotes stand in the margin (Safari) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body {
+  overflow-x: clip; /* nothing can ever cause sideways scrolling */
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/24px var(--sans);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+.name,
+.value {
+  text-wrap: balance;
+}
+p,
+li,
+figcaption,
+td,
+th,
+label {
+  text-wrap: pretty; /* never one word alone on the last line */
+}
+img,
+svg {
+  display: block;
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a[href^="mailto:"] {
+  hyphens: manual;
+}
+main:focus {
+  outline: none; /* focus goes there after "Skip to content", but there is nothing to press */
+}
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+  box-shadow: 0 0 0 6px var(--paper);
+}
+
+/* Every block on every page keeps to one frame, so the logo, the headings and the menu button stand
+   on the same lines everywhere */
+.wrap {
+  max-width: calc(var(--across) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  z-index: 200;
+  left: var(--gutter);
+  top: -100px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The contour: in the logo, and on the circumplex on Research */
+.layer-1 {
+  fill: var(--contour-1);
+}
+.layer-2 {
+  fill: var(--contour-2);
+}
+.layer-3 {
+  fill: var(--contour-3);
+}
+.layer-4 {
+  fill: var(--contour-4);
+}
+.layer-5 {
+  fill: var(--contour-5);
+}
+
+/* Windows high contrast and other forced colours: the system picks them; states stay visible */
+@media (forced-colors: active) {
+  [aria-checked="true"],
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}

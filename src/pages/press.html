@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set title = 'Press kit | Ellis Acoustics' %}
+{% set description = 'Press kit for Max Ellis, psychoacoustics researcher at the University of Salford: how to credit him, short and full bios to copy, and photos to download.' %}
+{% set styles = ['press'] %}
+{% set scripts = ['copy-text'] %}
+
+{% block masthead %}
+<h1 style="--ink-edge: -0.055em">Press Kit</h1>
+<p class="lede">Available for comment on drone and air taxi noise, and on how sound affects health and wellbeing. Bios, a credit line and photos are below; for interviews and deadlines, <a href="contact">get&nbsp;in&nbsp;touch</a>.</p>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+  <section class="section" id="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h">Photos and Bios</h2>
+    <div class="kit">
+      <figure>
+        <img src="assets/images/max-ellis-portrait-conference-talk.jpg" width="700" height="700" alt="Max Ellis, in glasses and a dark zip-neck jumper, speaking from behind a laptop at a conference" loading="lazy" decoding="async">
+        <figcaption><a href="assets/images/max-ellis-portrait-conference-talk.jpg" download="Max-Ellis-headshot.jpg">Download headshot</a> <span>JPG, 700 × 700 pixels</span><a href="assets/images/max-ellis-speaking-forum-acusticum-2025.jpg" download="Max-Ellis-presenting.jpg">Download landscape photo</a> <span>JPG, 1070 × 740 pixels</span></figcaption>
+      </figure>
+      <div class="texts">
+        <div>
+          <div class="text-head"><h3>How to credit me</h3><button class="copy" type="button" data-copy="credit-line" aria-label="Copy credit line">Copy</button></div>
+          <p id="credit-line">Max Ellis, PhD Candidate in psychoacoustics, University of&nbsp;Salford</p>
+        </div>
+        <div>
+          <div class="text-head"><h3>Short bio <span>45 words</span></h3><button class="copy" type="button" data-copy="short-bio" aria-label="Copy short bio">Copy</button></div>
+          <p id="short-bio">Max Ellis is a Defra-funded PhD candidate in psychoacoustics at the University of Salford. He studies how people will perceive future sound environments and Net Zero noise sources (delivery drones and air taxis) before they arrive, and trains A.I. models to predict the human&nbsp;response.</p>
+        </div>
+        <div>
+          <div class="text-head"><h3>Full bio <span>135 words</span></h3><button class="copy" type="button" data-copy="full-bio" aria-label="Copy full bio">Copy</button></div>
+          <p id="full-bio">Max Ellis is a psychoacoustics researcher from Glasgow, based in Manchester, and a Defra-funded PhD candidate at the University of Salford’s Acoustics Innovation Institute. His research recreates future soundscapes, with delivery drones and air taxis added to real places, and plays them to listening panels. Machine learning models trained on those responses predict who will be annoyed, by how much and why, giving regulators evidence to set standards and engineers a target for quieter machines. He came to acoustics through music, recording and mixing bands before studying music technology, sound for film and artificial intelligence. He teaches at the University of Salford, the University of the West of Scotland and St Mary’s University, London, and is a member of the NASA Unmanned Aircraft Systems Noise Working Group and the Institute of Acoustics Scottish Branch&nbsp;committee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

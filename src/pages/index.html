@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set title = 'Max Ellis - Psychoacoustics Researcher | Ellis Acoustics' %}
+{% set share_title = 'Max Ellis, Psychoacoustician' %}
+{% set description = 'Max Ellis is a Defra-funded PhD candidate in psychoacoustics at the University of Salford, researching how people perceive drones and eVTOL aircraft in complex soundscapes.' %}
+{% set styles = ['vertiport', 'home', 'opening'] %}
+{% set preload_images = ['assets/images/electric-air-taxi.svg', 'assets/images/medical-delivery-drone.svg'] %}
+{% set head_scripts = ['home/old-links', 'home/opening-gate'] %}
+{% set scripts = ['home/opening', 'home/vertiport'] %}
+
+{% block before %}
+<div class="sheet">
+  {% endblock %}
+
+  {% block main %}
+  <main id="main" class="home-page" tabindex="-1">
+    <div class="scene">
+      {% include "drawings/home/vertiport.html" %}
+      {% include "drawings/home/blueprint.html" %}
+    </div>
+    <button class="pause" type="button" aria-label="Pause the animation" hidden>
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="13.5"/>
+        <path class="stop" d="M11.3 10v8M16.7 10v8"/>
+        <path class="play" d="M11.6 9.6v8.8l7-4.4z"/>
+      </svg>
+    </button>
+    <div class="text">
+      <h1 class="question"><span>What does</span> <span>the future</span> <span><em>sound</em> like?</span></h1>
+      <p class="intro why">Electric aircraft are being rolled out across the globe: air&nbsp;taxi trials in Texas and Guangzhou, medical deliveries in London and Rwanda, food deliveries in Dublin and Helsinki. Human response to their noise is not yet fully understood, leaving policymakers and consultants unprepared.</p>
+      <p class="intro">Max Ellis is a Defra-sponsored researcher at Salford Acoustics. He&nbsp;studies how people respond to new electric vehicles&nbsp;– including drones and air&nbsp;taxis&nbsp;– then trains A.I. on the results to build prediction tools.</p>
+    </div>
+    <section class="explore ruled" aria-labelledby="explore">
+      <h2 id="explore">Explore</h2>
+      <ul class="entries">
+        <li style="--colour: var(--purple)">
+          <h3><a href="research">Research{{ ui.arrow() }}</a></h3>
+          <p>How future soundscapes are developed ecologically.</p>
+        </li>
+        <li style="--colour: var(--accent)">
+          <h3><a href="about">About{{ ui.arrow() }}</a></h3>
+          <p>Working with students, researchers, consultants and NASA.</p>
+        </li>
+        <li style="--colour: var(--teal)">
+          <h3><a href="listen">Listen{{ ui.arrow() }}</a></h3>
+          <p>The listening test, for invited participants. Recordings for everyone are coming soon.</p>
+        </li>
+        <li style="--colour: var(--green)">
+          <h3><a href="contact">Contact{{ ui.arrow() }}</a></h3>
+          <p>Open to interviews, talks and research collaboration. Journalists can use the <a href="press">press kit{{ ui.arrow() }}</a>.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  {% endblock %}
+
+  {% block after %}
+</div>
+{% endblock %}

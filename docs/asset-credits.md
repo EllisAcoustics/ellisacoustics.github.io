@@ -8,23 +8,23 @@ writing are covered by the licences in the repository root.
 `assets/fonts/sourcerer-*.woff` are Latin subsets of **Sourcerer**, from Nico Verbruggen's
 [ebook-fonts](https://github.com/nicoverbruggen/ebook-fonts) collection, a heavier take on
 Adobe's Source Serif 4. Both are released under the [SIL Open Font License 1.1](https://openfontlicense.org).
-The build step cuts them down to the characters each page uses (`assets/fonts/sub/`).
+The build cuts them down to the characters the site uses (`assets/fonts/sub/`).
 
 ## Software logos
 
 These marks are trademarks of their owners and are used here only to name the
 software listed on this CV.
 
-| File (`assets/logos/software/`) | Source                                           | Licence of the icon file          |
-| ------------ | ------------------------------------------------ | --------------------------------- |
-| python.svg   | Simple Icons (simple-icons/simple-icons)         | CC0 1.0. Python logo per python.org/community/logos |
-| r.svg        | Simple Icons, from r-project.org/logo            | CC BY-SA 4.0, © The R Foundation  |
-| max.svg      | Simple Icons (Max by Cycling '74)                | CC0 1.0 (Simple Icons)            |
-| qgis.svg     | Simple Icons, from the QGIS style guide          | CC0 1.0 (Simple Icons)            |
-| matlab.svg   | Devicon (devicons/devicon), matlab-plain         | MIT, see below                    |
-| fme.png      | Supplied by Max (design/originals/software/FME.png)              | FME is a trademark of Safe Software |
-| reaper.png   | Supplied by Max (design/originals/software/REAPER_logo.png)      | REAPER is a trademark of Cockos   |
-| artemis.png  | Supplied by Max (design/originals/software/maxresdefault.jpg), trimmed to the A mark | ArtemiS SUITE is a trademark of HEAD acoustics GmbH |
+| File (`assets/logos/software/`) | Source | Licence of the icon file |
+| --- | --- | --- |
+| python-logo.svg | Simple Icons (simple-icons/simple-icons) | CC0 1.0. Python logo per python.org/community/logos |
+| r-programming-language-logo.svg | Simple Icons, from r-project.org/logo | CC BY-SA 4.0, © The R Foundation |
+| max-msp-logo.svg | Simple Icons (Max by Cycling '74) | CC0 1.0 (Simple Icons) |
+| qgis-logo.svg | Simple Icons, from the QGIS style guide | CC0 1.0 (Simple Icons) |
+| matlab-logo.svg | Devicon (devicons/devicon), matlab-plain | MIT, see below |
+| reaper-logo.svg | Supplied by Max (design/originals/software/reaper.png) | REAPER is a trademark of Cockos |
+| artemis-suite-logo.png | Supplied by Max (design/originals/software/artemis-suite.jpg), trimmed to the A mark | ArtemiS SUITE is a trademark of HEAD acoustics GmbH |
+| FME, drawn in src/drawings/logos/fme.svg | Supplied by Max (design/originals/software/fme.png) | FME is a trademark of Safe Software |
 
 Supplied logos were recoloured to the site's ink (#1A1A18) on a transparent background; the unmodified files are kept in `design/originals/`.
 

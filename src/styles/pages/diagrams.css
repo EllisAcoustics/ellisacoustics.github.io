@@ -1,0 +1,368 @@
+/* The two diagrams on Research (src/drawings/diagrams).
+
+   Each is drawn twice. Top to bottom for phones and narrow windows; left to right once the figure
+   is 780px wide, so its words are at least as large as those of the tall one on a phone, or on a
+   phone turned sideways, where it can be swiped. */
+.diagram {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+.diagram-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.diagram svg {
+  width: 100%;
+  height: auto;
+  color: var(--ink-2);
+  font-family: var(--sans);
+}
+.wide {
+  display: none;
+  min-width: 780px;
+}
+.tall {
+  max-width: 470px;
+  margin-inline: auto;
+}
+@container (min-width: 780px) {
+  .wide {
+    display: block;
+  }
+  .tall {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .wide {
+    display: block;
+    min-width: 820px;
+  }
+  .tall {
+    display: none;
+  }
+}
+.diagram-hint {
+  display: none;
+  margin-top: 6px;
+}
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 879px) {
+  .diagram-hint {
+    display: block;
+  }
+}
+.diagram figcaption {
+  margin-top: 12px;
+}
+
+/* ---------- The drawing ---------- */
+.purple {
+  --colour: var(--purple);
+}
+.teal {
+  --colour: var(--teal);
+}
+.green {
+  --colour: var(--green);
+}
+.gold {
+  --colour: var(--gold);
+}
+.stage {
+  fill: var(--colour);
+  font: 700 16px var(--serif);
+}
+.stage.gold {
+  fill: var(--gold-word);
+}
+.flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.branch {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+.step {
+  cursor: help;
+}
+.step > :is(rect, path) {
+  fill: var(--paper);
+  stroke: var(--colour);
+  stroke-width: 1.3;
+  transition: stroke-width var(--slow) var(--ease);
+}
+.step.key > rect {
+  stroke-width: 2.2;
+}
+.step text {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.step .formula {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.step:focus {
+  outline: none;
+}
+.step:is(.on, :focus-visible) > :is(rect, path) {
+  stroke-width: 3;
+}
+.step.on > :is(rect, path) {
+  stroke: var(--accent);
+}
+/* where a diagram begins and ends */
+.terminal rect {
+  fill: var(--ink);
+}
+.terminal text {
+  fill: var(--paper);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The small signs in the steps: --ink, with one part in the step's colour */
+.sign {
+  color: var(--ink);
+  pointer-events: none;
+}
+.sign * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}
+.sign .tinted {
+  stroke: var(--colour);
+}
+.sign .tint {
+  fill: var(--colour);
+  stroke: none;
+}
+.sign .blank {
+  fill: var(--paper);
+}
+.sign .slice {
+  fill: var(--colour);
+  stroke: none;
+}
+
+/* The circumplex, and the prediction that forms on it (scripts/research/circumplex.js) */
+.circumplex {
+  pointer-events: none;
+}
+.disc {
+  fill: var(--paper);
+}
+.guide {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 0.75;
+}
+.axis {
+  fill: none;
+  stroke: var(--ink-2);
+}
+.rim {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.3;
+}
+.corner {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-weight: 400;
+}
+.corner.end {
+  fill: var(--ink);
+  font-weight: 500;
+}
+.answer {
+  fill: color-mix(in oklab, var(--of) var(--much, 80%), var(--ink));
+}
+.outline {
+  fill: none;
+  stroke: color-mix(in oklab, var(--of) var(--much, 80%), var(--ink));
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.of-1 {
+  --of: var(--contour-1);
+  --much: 52%;
+}
+.of-2 {
+  --of: var(--contour-2);
+  --much: 64%;
+}
+.of-3 {
+  --of: var(--contour-3);
+}
+.of-4 {
+  --of: var(--contour-4);
+}
+.of-5 {
+  --of: var(--contour-5);
+}
+
+.tall .stage {
+  font-size: 20px;
+}
+.tall .step text {
+  font-size: 17px;
+}
+.tall .corner {
+  font-size: 16px;
+}
+.tall :is(.branch, .step .formula, .terminal text) {
+  font-size: 15px;
+}
+
+/* ---------- The note beside a step, in plain English (scripts/research/diagram-notes.js) ---------- */
+.note {
+  position: absolute;
+  z-index: 5;
+  width: min(300px, calc(100% - 16px));
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  opacity: 0;
+  translate: 0 4px;
+  pointer-events: none;
+  transition:
+    opacity var(--slow) var(--ease),
+    translate var(--slow) var(--ease);
+}
+.note.on {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+.note :is(a, button) {
+  pointer-events: auto;
+}
+.note h3 {
+  margin-bottom: 4px;
+}
+.note .reading {
+  margin-top: 16px;
+}
+.note .reading b {
+  display: block;
+  margin-bottom: 8px;
+}
+.note ul {
+  display: grid;
+  gap: 8px;
+}
+.note li span {
+  display: block;
+}
+.note .close {
+  display: none;
+}
+/* in a low window it is wider and flatter: the reading goes beside the text */
+.note.flat:not([hidden]):has(.reading:not([hidden])) {
+  display: grid;
+  grid-template: auto 1fr / 3fr 2fr;
+  column-gap: 28px;
+}
+.note.flat .reading {
+  grid-area: 1 / 2 / span 2;
+  margin-top: 0;
+}
+.note.swap :is(h3, p) {
+  animation: note-in var(--slow) var(--ease-out);
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@media (min-width: 1200px) {
+  .note {
+    width: 390px;
+  }
+}
+/* On phones and tablets it is a panel at the bottom of the screen */
+@media (max-width: 879px), (pointer: coarse) {
+  .note {
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    right: 0;
+    top: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 560px;
+    margin: 0 var(--gutter);
+    padding: 14px 52px 14px 16px;
+    translate: 0 12px;
+  }
+  .note.on {
+    pointer-events: none;
+  }
+  .note .close {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink-2);
+    font: 400 24px/1 var(--sans);
+    cursor: pointer;
+  }
+  .note .close:hover {
+    background: var(--hairline);
+    color: var(--ink);
+  }
+  @media (min-width: 592px) {
+    .note {
+      margin: 0 auto;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .note.on {
+      pointer-events: auto; /* a narrow window with a mouse: the panel stays while the pointer is on it */
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .step > :is(rect, path) {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  :is(.stage, .branch, .corner, .step text),
+  .sign .tint {
+    fill: CanvasText;
+  }
+  .sign .tinted {
+    stroke: CanvasText;
+  }
+  :is(.rim, .guide, .axis) {
+    fill: none;
+    stroke: CanvasText;
+  }
+}
+@media print {
+  .note {
+    display: none;
+  }
+  .diagram svg {
+    max-height: 225mm;
+  }
+}

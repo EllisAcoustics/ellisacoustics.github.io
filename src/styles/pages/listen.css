@@ -1,0 +1,576 @@
+/* The listening test (scripts/listening-test.js). The rating screen is a measuring instrument: its
+   text and sizes are set here and nowhere else, and do not change with the window. */
+.lt-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 32px 0 16px;
+}
+.lt-panel > h2:focus {
+  /* the script moves focus to a new panel's heading, so that a screen reader starts there */
+  outline: none;
+  box-shadow: none;
+}
+#lt-gate,
+#lt-who,
+#lt-admin {
+  margin-top: 36px;
+  padding: 0;
+}
+#lt-trial {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.lt-panel .body p + p {
+  margin-top: 12px;
+}
+.lt-panel strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+[hidden] {
+  display: none !important;
+}
+main:has(#lt-gate[hidden]) ~ .page-foot .onward {
+  visibility: hidden; /* nothing invites anyone to leave a test in progress */
+}
+.lt-nojs {
+  margin-top: 40px;
+}
+@media (scripting: none) {
+  #lt-gate {
+    display: none;
+  }
+}
+
+/* ---------- Forms and buttons ---------- */
+.lt-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.lt-row,
+.lt-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lt-row.end {
+  justify-content: flex-end;
+}
+main input:is([type="password"], [type="text"]) {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.lt-msg {
+  min-height: 24px;
+  color: var(--ink-2);
+}
+.lt-msg.bad {
+  color: var(--error);
+}
+.lt-btn {
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--quick),
+    border-color var(--quick),
+    opacity var(--quick);
+}
+.lt-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.lt-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.lt-btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.lt-btn.primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--accent) 85%, var(--ink));
+}
+.lt-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lt-names .lt-btn {
+  min-width: 120px;
+}
+.lt-names [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.lt-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.lt-link:hover {
+  color: var(--ink);
+}
+.lt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.lt-table :is(th, td) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+.lt-table .lt-btn + .lt-btn {
+  margin-left: 8px;
+}
+
+/* ---------- The volume: a bar that stays at the top through the trials ---------- */
+.lt-vol {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+.lt-vol > .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 52px;
+  padding-block: 6px;
+}
+.lt-vol svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.lt-vol svg path {
+  transition: opacity var(--quick);
+}
+.lt-vol[data-level="0"] .near,
+.lt-vol:is([data-level="0"], [data-level="1"]) .far {
+  opacity: 0;
+}
+.lt-vol label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.lt-vol input {
+  flex: 1 1 160px;
+  max-width: 320px;
+}
+.lt-vol :is(output, .lt-vol-tip) {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lt-vol output {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+/* it takes the navigation bar's place, unless that has the focus or the menu is open */
+.lt-vol:not([hidden]) ~ .masthead .topnav.bar.show:not(:focus-within, .open) {
+  top: -96px;
+}
+.lt-vol:not([hidden]) ~ .masthead .topnav.open:not(.bar) .links {
+  max-height: calc(100vh - 230px);
+  max-height: calc(100svh - 230px);
+}
+html.menu-open .lt-vol {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+/* ---------- A trial: README and TEST ---------- */
+.lt-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.lt-tab {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lt-tab:hover {
+  color: var(--ink);
+}
+.lt-tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+.lt-pane {
+  display: grid;
+  gap: 20px;
+}
+.lt-instr {
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 27px;
+}
+.lt-instr + .lt-instr {
+  margin-top: -8px;
+}
+
+/* The player */
+.lt-player {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.lt-play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.lt-play-l {
+  font-weight: 600;
+}
+.lt-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lt-switch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.knob {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius);
+  background: var(--hairline);
+  transition: background var(--slow);
+}
+.knob::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition: transform var(--slow) var(--ease-out);
+}
+[aria-checked="true"] > .knob {
+  background: var(--accent);
+}
+[aria-checked="true"] > .knob::after {
+  transform: translateX(20px);
+}
+[aria-checked="false"] > .off,
+[aria-checked="true"] > .on {
+  color: var(--ink);
+}
+.lt-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--hairline);
+}
+.lt-fill {
+  width: 0;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+.lt-status {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The questions */
+.lt-rate {
+  display: grid;
+  gap: 24px;
+  margin-top: 8px;
+}
+.lt-q {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lt-q > :is(legend, label) {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 25px;
+}
+.lt-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -4px;
+  padding: 0 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lt-ticks span {
+  display: flex;
+  justify-content: center;
+  width: 0;
+}
+.lt-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.lt-hint {
+  margin-top: -6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 23px;
+}
+.lt-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.lt-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.lt-checks input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* The circumplex: pleasant from left to right, eventful from bottom to top */
+.lt-circ {
+  --side: min(460px, calc(100% - 220px));
+  display: grid;
+  grid-template:
+    ". top ." auto
+    "left grid right" auto
+    ". bottom ." auto / 1fr var(--side) 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.lt-edge {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+}
+.lt-edge.top {
+  grid-area: top;
+}
+.lt-edge.bottom {
+  grid-area: bottom;
+}
+.lt-edge > :last-child {
+  justify-self: end;
+}
+.lt-quad {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+.lt-axis {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lt-axis:is(.left, .right) {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.lt-axis.left {
+  grid-area: left;
+  justify-self: end;
+}
+.lt-axis.right {
+  grid-area: right;
+  justify-self: start;
+}
+.lt-grid {
+  grid-area: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+.lt-grid.drag {
+  cursor: grabbing;
+}
+.lt-grid svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.g-square {
+  fill: color-mix(in oklab, var(--accent) 4%, var(--paper));
+  stroke: var(--rule);
+  stroke-width: 0.04;
+}
+.g-line {
+  stroke: var(--hairline);
+  stroke-width: 0.025;
+}
+.g-axis {
+  stroke: var(--rule);
+  stroke-width: 0.05;
+}
+.g-numbers {
+  fill: var(--ink-2);
+  font: 0.36px var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.g-guide {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.04;
+  stroke-dasharray: 0.14 0.12;
+  opacity: 0.7;
+}
+.g-halo {
+  fill: var(--accent);
+  opacity: 0.18;
+}
+.drag .g-halo {
+  opacity: 0.3;
+}
+.g-point {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 0.08;
+}
+
+.lt-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.lt-next .lt-btn {
+  min-width: 140px;
+}
+.lt-next span,
+.lt-small,
+.lt-need {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.lt-next span {
+  font-variant-numeric: tabular-nums;
+}
+.lt-need {
+  min-height: 20px;
+  margin-top: -16px;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .lt-circ {
+    grid-template:
+      "top top" auto
+      "grid grid" auto
+      "left right" auto
+      "bottom bottom" auto / 1fr 1fr;
+    gap: 6px;
+  }
+  .lt-quad {
+    font-size: 14px;
+  }
+  .lt-axis {
+    font-size: 12px;
+  }
+  .lt-axis.left {
+    justify-self: start;
+  }
+  .lt-axis.left::before {
+    content: "\2190\00a0";
+  }
+  .lt-axis.right {
+    justify-self: end;
+  }
+  .lt-axis.right::after {
+    content: "\00a0\2192";
+  }
+}
+@media (min-width: 1200px) {
+  #lt-gate {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mid);
+  }
+  #lt-gate .lt-form {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+@media (forced-colors: active) {
+  .knob,
+  .lt-meter {
+    border: 1px solid ButtonText;
+  }
+}

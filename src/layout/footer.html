@@ -1,0 +1,12 @@
+<footer class="wrap page-foot">
+  {% if next %}
+    <a class="onward" href="{{ './' if next == 'index' else next }}" rel="next" aria-label="Next page: {{ NAMES[next] }}">{{ NAMES[next] }}{{ ui.arrow() }}</a>
+  {% endif %}
+  <small>© 2026 Max Ellis{% if page == 'index' %} <a href="contact">Contact</a>{% endif %}</small>
+  <nav class="legal" aria-label="Site information">
+    {% for key in ['privacy', 'accessibility', 'credits'] %}
+      <a href="{{ key }}"{% if page == key %} aria-current="page"{% endif %}>{{ NAMES[key] }}</a>
+    {% endfor %}
+  </nav>
+  <p id="new-tab" hidden>Opens in a new tab</p>
+</footer>

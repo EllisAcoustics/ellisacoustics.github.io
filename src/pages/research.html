@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% set title = 'Research | Ellis Acoustics' %}
+{% set description = 'How people respond to drones and air taxis: auralizations, listening tests and machine learning models that predict annoyance, with papers. PhD research by Max Ellis at the University of Salford.' %}
+{% set styles = ['icons', 'research', 'diagrams'] %}
+{% set scripts = ['research/section-links', 'rest-icons', 'research/scatter-plot', 'research/circumplex', 'research/diagram-notes'] %}
+
+{% block masthead %}
+<h1 style="--ink-edge: -0.055em">Research</h1>
+
+<div class="hero">
+  <p class="statement"><span class="green">Net Zero</span> technology will bring <span class="blue">sounds</span> we’ve never lived with into our towns and cities: <span class="purple">delivery drones</span> and <span class="teal">air taxis</span>. I research how these noise sources affect us, <em>before</em> they arrive.</p>
+  <p class="why-now">Noise is a “silent killer”, second only to air pollution in its burden on health in Europe{{ ui.cite((1, 'https://www.who.int/europe/news/item/30-03-2011-new-evidence-from-who-on-health-effects-of-traffic-related-noise-in-europe', 'WHO, 2011')) }}. The next wave of technology will introduce noise that loudness alone cannot accurately judge{{ ui.cite((2, 'https://committees.parliament.uk/event/17423', 'House of Lords, 2023')) }}: the high-pitched whine of a rotor and rumbles of large aircraft{{ ui.cite((3, 'https://www.caa.co.uk/publication/download/16373', 'CAA, 2018'), (4, 'https://www.gov.uk/government/publications/aviation-night-noise-effects-anne-study', 'DfT, 2026')) }}. My PhD research, sponsored by the Department for Environment, Food and Rural Affairs (Defra), seeks to accurately simulate these future soundscapes to gather response data from listening panels, for machine learning models to predict who will be annoyed, to what extent, and why. These results give policymakers &amp; regulators evidence to set standards on, and engineers targets for quieter machines, before they roll out en masse.</p>
+</div>
+{% endblock %}
+
+{% block main %}
+<main id="main" class="wrap" tabindex="-1">
+
+  <section class="ruled" id="method" data-bar="Research scope" aria-labelledby="method-h">
+    <h2 id="method-h">Research Scope</h2>
+    <ol class="entries with-icons">
+      <li>
+        {{ drawing('icons/drone-over-receiver', 'A drone above a receiver on the ground. A solid line marks its sound recorded from 25 metres; a dashed line marks the same sound recreated at 50 metres', 'icon') }}
+        <h3>Auralizations</h3>
+        <p>Real places are recorded, then drones and eVTOL aircraft are added at realistic levels.</p>
+      </li>
+      <li>
+        {{ drawing('icons/ring-of-loudspeakers', 'A listener at the centre of a ring of eight loudspeakers, which play in turn', 'icon') }}
+        <h3>Ambisonics</h3>
+        <p>Each scene is rendered spatially, so listeners hear it as they would standing there.</p>
+      </li>
+      <li>
+        {{ drawing('icons/listener-in-headphones', 'A listener wearing headphones. Reactions appear above in turn: a question mark, a happy face, a sad face and an exclamation mark', 'icon') }}
+        <h3>Jury Testing</h3>
+        <p>Participants rate annoyance in controlled jury tests, across different ambiences and contexts.</p>
+      </li>
+      <li>
+        {{ drawing('icons/neural-network-wide', 'A small neural network: signals travel from two inputs, through three nodes, to one output', 'icon') }}
+        <h3>Machine Learning</h3>
+        <p>Models learn which acoustic, operational and contextual factors drive the ratings.</p>
+      </li>
+      <li>
+        {{ drawing('icons/scatter-plot', 'A scatter plot. Its dots rise from left to right and light up at random', 'icon') }}
+        <h3>Prediction</h3>
+        <p>Annoyance can be estimated for scenarios that do not exist yet, giving regulators evidence and engineers a target.</p>
+      </li>
+      <li>
+        {{ drawing('icons/findings', 'A page of written findings, stamped with a green tick', 'icon') }}
+        <h3>Findings</h3>
+        <p>Models trained on listener ratings predict drone and aircraft annoyance more reliably than traditional metrics alone. <a href="#publications">See the papers{{ ui.arrow() }}</a></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ruled words" id="ethos" data-bar="Perception-influenced design" data-bar-short="Design" aria-labelledby="ethos-h">
+    <h2 id="ethos-h">Perception-Influenced Design</h2>
+    <div class="with-diagram">
+      <p class="body">Quieter isn’t always better. What matters is how a sound is heard: by whom, where, and alongside what. Perception-driven engineering puts listeners inside the design loop, so products are shaped by the people who’ll live with them, not just by a sound level meter. First set out by Davies as perception-based engineering{{ ui.cite((5, 'https://www.nae.edu/7680/perception-based-engineering-integrating-human-responses-into-product-and-system-design', 'Davies, 2007')) }}, it spans sound acquisition, sound evaluation and design implementation, weighing how people respond to a machine’s sound alongside its other engineering parameters to reach robust, optimised designs{{ ui.cite((6, 'https://doi.org/10.3389/facou.2026.1802446', 'Torija et al., 2026')) }}. <span class="by-mouse">Hover over</span><span class="by-touch">Tap</span> any step in the diagram below to see what each part of the process involves.</p>
+      <figure class="diagram">
+        <div class="diagram-scroll">
+          {{ drawing('diagrams/design-loop-wide', classes='wide') }}
+          {{ drawing('diagrams/design-loop-tall', classes='tall') }}
+        </div>
+        <p class="diagram-hint" aria-hidden="true">Swipe to follow the loop →</p>
+        <figcaption>Adapted from <a href="https://doi.org/10.17866/rd.salford.27861930.v1">Snellen et al. (2024)</a>, as included in Yupa-Villanueva et al., unpublished manuscript.</figcaption>
+      </figure>
+      <p class="body">It’s already how the best-sounding products are made. <a href="https://www.salford.ac.uk/news/skoda-and-salford-reinvent-the-bike-bell-for-the-noise-cancelling-era">Škoda’s DuoBell</a>, developed with acousticians at the University of Salford, rings in a narrow band that noise-cancelling headphones let through. <a href="https://blogs.salford.ac.uk/research/2015/09/25/university-of-salford-helps-to-make-dyson-appliances-quieter/">Dyson</a> appliances such as vacuums and hairdryers are shaped by how they sound, with Salford’s auralization letting engineers hear new designs before they are built. <a href="https://www.open-access.bcu.ac.uk/14813/1/AASQ_West_Kendrick_FKFS-Conference-2019.pdf">Bentley</a> has put listeners in a full-vehicle simulator to judge the wind noise inside its cabins. My research brings the same loop to drones and air taxis, before they arrive in our skies.</p>
+    </div>
+  </section>
+
+  <section class="ruled words" id="outcome" data-bar="Predictive models" aria-labelledby="outcome-h">
+    <h2 id="outcome-h">Predictive Models</h2>
+    <div class="with-diagram">
+      <p class="body">From a single recording, a sound event detection (SED) model works out the setting and the aircraft within it, weighs how the two interact, then predicts how annoying the scene would be and where it sits on the soundscape circumplex.</p>
+      <figure class="diagram">
+        <div class="diagram-scroll">
+          {{ drawing('diagrams/sound-event-model-wide', classes='wide') }}
+          {{ drawing('diagrams/sound-event-model-tall', classes='tall') }}
+        </div>
+        <p class="diagram-hint" aria-hidden="true">Swipe to follow the model →</p>
+      </figure>
+      <p class="body">Automating these steps lets weeks of recordings be assessed consistently, without anyone listening back and logging each factor by hand. Machine learning also makes the predictions more accurate, because the weightings are learned from how listeners respond rather than fixed in advance. CoCoNet{{ ui.cite((7, 'https://arxiv.org/abs/2610.24246', 'Moradi et al., 2026')) }}, already open source, will handle the circumplex predictions, and the two models I’ll build, AAMbience and OverHEAR, will eventually be deployed and released as open source on GitHub.</p>
+    </div>
+  </section>
+
+  <section class="ruled" id="publications" data-bar="Papers" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Papers</h2>
+    <ol class="entries papers" reversed>
+      <li>
+        <span class="date">2026</span>
+        <div>
+          <h3>Comparing a General Sound Quality Metric for Aircraft Noise Using a Pre-Trained Neural Network Model to Traditional Psychoacoustics</h3>
+          <p class="authors">T. Lobato, T. Kamper-Schley, R. Sottek, M. C. Green, <strong>M. W. Ellis</strong>, A. J. Torija</p>
+          <p class="venue">Quiet Drones 2026, Delft. Human Response to UAS and UAM Noise. With HEAD Acoustics GmbH.</p>
+          <p class="paper-links"><a href="https://doi.org/10.17866/rd.salford.34893057">doi:10.17866/rd.salford.34893057{{ ui.arrow() }}</a><a href="papers/Lobato-et-al-2026-QuietDrones.pdf" aria-label="PDF of the Quiet Drones 2026 paper">PDF{{ ui.arrow() }}</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="date">2025</span>
+        <div>
+          <h3>Comparison of Deep Learning and Psychoacoustic Models to Predict UAV Noise Impact in Soundscapes</h3>
+          <p class="authors"><strong>M. W. Ellis</strong>, M. C. Green, M. J. B. Lotinga, A. J. Torija</p>
+          <p class="venue">Forum Acusticum EuroNoise 2025, 11th Convention of the European Acoustics Association, Málaga, pp.&nbsp;2121–2127.</p>
+          <p class="paper-links"><a href="https://doi.org/10.61782/fa.2025.0235">doi:10.61782/fa.2025.0235{{ ui.arrow() }}</a><a href="https://dael.euracoustics.org/confs/fa2025/data/articles/000235.pdf" aria-label="PDF of the Forum Acusticum EuroNoise 2025 paper">PDF{{ ui.arrow() }}</a></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ruled words" id="references" data-bar="References" aria-labelledby="refs-h">
+    <h2 id="refs-h">References</h2>
+    <ol class="references">
+      <li id="ref-1"><span class="number" aria-hidden="true">1.</span><p>WHO Regional Office for Europe (2011). {{ ui.new_tab('https://www.who.int/europe/news/item/30-03-2011-new-evidence-from-who-on-health-effects-of-traffic-related-noise-in-europe', 'New evidence from WHO on health effects of traffic-related noise in Europe') }}. News release, 30 March 2011.</p></li>
+      <li id="ref-2"><span class="number" aria-hidden="true">2.</span><p>House of Lords Science and Technology Committee (2023). {{ ui.new_tab('https://committees.parliament.uk/event/17423', 'The effects of artificial light and noise on human health') }}. Oral evidence, 28 February 2023.</p></li>
+      <li id="ref-3"><span class="number" aria-hidden="true">3.</span><p>Civil Aviation Authority (2018). {{ ui.new_tab('https://www.caa.co.uk/publication/download/16373', 'Aircraft Noise and Annoyance: Recent findings') }}. CAP 1588.</p></li>
+      <li id="ref-4"><span class="number" aria-hidden="true">4.</span><p>Department for Transport and Civil Aviation Authority (2026). {{ ui.new_tab('https://www.gov.uk/government/publications/aviation-night-noise-effects-anne-study', 'Aviation Night Noise Effects (ANNE) study') }}. 10 June 2026.</p></li>
+      <li id="ref-5"><span class="number" aria-hidden="true">5.</span><p>Davies, P. (2007). {{ ui.new_tab('https://www.nae.edu/7680/perception-based-engineering-integrating-human-responses-into-product-and-system-design', 'Perception-based engineering: integrating human responses into product and system design') }}. <i>The Bridge</i> 37(3), 18–24. National Academy of Engineering.</p></li>
+      <li id="ref-6"><span class="number" aria-hidden="true">6.</span><p>Torija, A. J., Krishnamurthy, S. and Merino-Martinez, R. (2026). {{ ui.new_tab('https://doi.org/10.3389/facou.2026.1802446', 'Editorial: perception-driven acoustic engineering') }}. <i>Frontiers in Acoustics</i> 4, 1802446. doi:10.3389/facou.2026.1802446</p></li>
+      <li id="ref-7"><span class="number" aria-hidden="true">7.</span><p>Moradi, A., Bruys, T., Van Hentenryck, P. and Zandehshahvar, R. (2026). {{ ui.new_tab('https://arxiv.org/abs/2610.24246', 'CoCoNet: convex conformal network for multi-dimensional uncertainty regions') }}. Preprint, arXiv:2610.24246.</p></li>
+    </ol>
+  </section>
+
+</main>
+{% endblock %}

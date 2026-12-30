@@ -1,0 +1,148 @@
+<svg class="scatter-plot" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 3V30H37"/>
+  <g class="dot" style="--colour: var(--step-1)">
+    <circle class="ring" cx="6.1" cy="23" r="1.7"/>
+    <circle class="off" cx="6.1" cy="23" r="0.66"/>
+    <circle class="on" cx="6.1" cy="23" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-1)">
+    <circle class="ring" cx="6.6" cy="25.8" r="1.7"/>
+    <circle class="off" cx="6.6" cy="25.8" r="0.66"/>
+    <circle class="on" cx="6.6" cy="25.8" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-1)">
+    <circle class="ring" cx="8" cy="20.8" r="1.7"/>
+    <circle class="off" cx="8" cy="20.8" r="0.66"/>
+    <circle class="on" cx="8" cy="20.8" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-1)">
+    <circle class="ring" cx="8.4" cy="26.2" r="1.7"/>
+    <circle class="off" cx="8.4" cy="26.2" r="0.66"/>
+    <circle class="on" cx="8.4" cy="26.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-1)">
+    <circle class="ring" cx="9" cy="22.6" r="1.7"/>
+    <circle class="off" cx="9" cy="22.6" r="0.66"/>
+    <circle class="on" cx="9" cy="22.6" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-2)">
+    <circle class="ring" cx="10.2" cy="27.9" r="1.7"/>
+    <circle class="off" cx="10.2" cy="27.9" r="0.66"/>
+    <circle class="on" cx="10.2" cy="27.9" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-2)">
+    <circle class="ring" cx="12.4" cy="17.7" r="1.7"/>
+    <circle class="off" cx="12.4" cy="17.7" r="0.66"/>
+    <circle class="on" cx="12.4" cy="17.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-2)">
+    <circle class="ring" cx="14.2" cy="18.7" r="1.7"/>
+    <circle class="off" cx="14.2" cy="18.7" r="0.66"/>
+    <circle class="on" cx="14.2" cy="18.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-3)">
+    <circle class="ring" cx="15.5" cy="22" r="1.7"/>
+    <circle class="off" cx="15.5" cy="22" r="0.66"/>
+    <circle class="on" cx="15.5" cy="22" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-3)">
+    <circle class="ring" cx="16.2" cy="15.4" r="1.7"/>
+    <circle class="off" cx="16.2" cy="15.4" r="0.66"/>
+    <circle class="on" cx="16.2" cy="15.4" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-3)">
+    <circle class="ring" cx="17.8" cy="21.4" r="1.7"/>
+    <circle class="off" cx="17.8" cy="21.4" r="0.66"/>
+    <circle class="on" cx="17.8" cy="21.4" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-3)">
+    <circle class="ring" cx="18.6" cy="13.2" r="1.7"/>
+    <circle class="off" cx="18.6" cy="13.2" r="0.66"/>
+    <circle class="on" cx="18.6" cy="13.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-4)">
+    <circle class="ring" cx="20" cy="14.4" r="1.7"/>
+    <circle class="off" cx="20" cy="14.4" r="0.66"/>
+    <circle class="on" cx="20" cy="14.4" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-4)">
+    <circle class="ring" cx="20.3" cy="22.2" r="1.7"/>
+    <circle class="off" cx="20.3" cy="22.2" r="0.66"/>
+    <circle class="on" cx="20.3" cy="22.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-4)">
+    <circle class="ring" cx="20.7" cy="19.6" r="1.7"/>
+    <circle class="off" cx="20.7" cy="19.6" r="0.66"/>
+    <circle class="on" cx="20.7" cy="19.6" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-4)">
+    <circle class="ring" cx="22.8" cy="15.2" r="1.7"/>
+    <circle class="off" cx="22.8" cy="15.2" r="0.66"/>
+    <circle class="on" cx="22.8" cy="15.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-4)">
+    <circle class="ring" cx="23.4" cy="9.2" r="1.7"/>
+    <circle class="off" cx="23.4" cy="9.2" r="0.66"/>
+    <circle class="on" cx="23.4" cy="9.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-5)">
+    <circle class="ring" cx="25.4" cy="22.7" r="1.7"/>
+    <circle class="off" cx="25.4" cy="22.7" r="0.66"/>
+    <circle class="on" cx="25.4" cy="22.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-5)">
+    <circle class="ring" cx="26.5" cy="12.7" r="1.7"/>
+    <circle class="off" cx="26.5" cy="12.7" r="0.66"/>
+    <circle class="on" cx="26.5" cy="12.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-5)">
+    <circle class="ring" cx="26.7" cy="15.5" r="1.7"/>
+    <circle class="off" cx="26.7" cy="15.5" r="0.66"/>
+    <circle class="on" cx="26.7" cy="15.5" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="27.9" cy="14.2" r="1.7"/>
+    <circle class="off" cx="27.9" cy="14.2" r="0.66"/>
+    <circle class="on" cx="27.9" cy="14.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="28.7" cy="10.7" r="1.7"/>
+    <circle class="off" cx="28.7" cy="10.7" r="0.66"/>
+    <circle class="on" cx="28.7" cy="10.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="28.8" cy="4.2" r="1.7"/>
+    <circle class="off" cx="28.8" cy="4.2" r="0.66"/>
+    <circle class="on" cx="28.8" cy="4.2" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="30.7" cy="11.4" r="1.7"/>
+    <circle class="off" cx="30.7" cy="11.4" r="0.66"/>
+    <circle class="on" cx="30.7" cy="11.4" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="31.7" cy="13" r="1.7"/>
+    <circle class="off" cx="31.7" cy="13" r="0.66"/>
+    <circle class="on" cx="31.7" cy="13" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-6)">
+    <circle class="ring" cx="32.1" cy="15.6" r="1.7"/>
+    <circle class="off" cx="32.1" cy="15.6" r="0.66"/>
+    <circle class="on" cx="32.1" cy="15.6" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-7)">
+    <circle class="ring" cx="34.2" cy="20.7" r="1.7"/>
+    <circle class="off" cx="34.2" cy="20.7" r="0.66"/>
+    <circle class="on" cx="34.2" cy="20.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-7)">
+    <circle class="ring" cx="34.9" cy="8.7" r="1.7"/>
+    <circle class="off" cx="34.9" cy="8.7" r="0.66"/>
+    <circle class="on" cx="34.9" cy="8.7" r="0.66"/>
+  </g>
+  <g class="dot" style="--colour: var(--step-7)">
+    <circle class="ring" cx="34.9" cy="12.7" r="1.7"/>
+    <circle class="off" cx="34.9" cy="12.7" r="0.66"/>
+    <circle class="on" cx="34.9" cy="12.7" r="0.66"/>
+  </g>
+</svg>

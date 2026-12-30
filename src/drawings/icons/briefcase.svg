@@ -1,0 +1,7 @@
+<svg class="briefcase" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.2 10.6V8.4Q12.2 6.6 14 6.6H18Q19.8 6.6 19.8 8.4V10.6"/>
+  <rect x="4" y="10.6" width="24" height="16" rx="2.6"/>
+  <path d="M4.4 17.6H13.8M18.2 17.6H27.6"/>
+  <circle class="pulse" cx="16" cy="17.6" r="1.8"/>
+  <rect class="lock" x="14.4" y="16" width="3.2" height="3.2" rx="0.9" fill="currentColor" stroke="none"/>
+</svg>

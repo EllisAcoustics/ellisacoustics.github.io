@@ -1,0 +1,37 @@
+/* On paper every page looks as it does in light mode, without the menu (scripts/theme-switch.js
+   changes the theme) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .topnav,
+  .drop,
+  .pass,
+  .skip,
+  .diagram-hint,
+  body > footer {
+    display: none !important;
+  }
+  html.leaving body::after {
+    content: none;
+  }
+  .masthead {
+    padding-top: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  figure,
+  .entries > li {
+    break-inside: avoid;
+  }
+}

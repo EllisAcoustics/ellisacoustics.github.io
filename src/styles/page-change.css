@@ -1,0 +1,171 @@
+/* Between pages (scripts/page-change.js): the contour takes shape on one of its own colours
+   (--ground), then goes to its corner.
+
+   On an iPhone, Safari fills the strip behind the clock and the one behind its own buttons with one flat colour: that of the
+   first full-screen layer that is fixed to the window or, when there is none, the background of <body>. So:
+     - the page's own colour is a layer (body::before), and the background of <body> does nothing but colour the strips;
+     - whatever fills the window sets it, and it always fades, in step with what is moving;
+     - no layer that fills the window is fixed: each is placed over the window, and reaches past its edges on phones (--past),
+       because some versions of Safari show the page itself behind their buttons.
+   tools/qa/strips.py checks all three through every animation. */
+:root {
+  --past: 0px;
+}
+@media (hover: none) {
+  :root {
+    --past: 220px;
+  }
+}
+@media screen {
+  body {
+    position: relative;
+    min-height: 100vh;
+    transition: background-color 0.3s ease-out;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--paper);
+  }
+  html.menu-open body {
+    background: var(--contour-2);
+    transition: background-color 0.4s ease-in-out 0.16s; /* as the last sheet of the menu comes down */
+  }
+}
+
+/* ---------- Leaving: the next page's colour covers this one ---------- */
+html.leaving body {
+  background: var(--ground);
+  transition: background-color calc(0.17s / var(--pace)) ease-out;
+}
+html.leaving body::after {
+  content: "";
+  /* over the whole page, not just the part in view: it may still be scrolling, or change size */
+  position: absolute;
+  z-index: 999;
+  inset: calc(-1 * var(--past)) 0;
+  background: var(--ground, var(--paper));
+  animation: clear calc(0.17s / var(--pace)) ease-out both;
+}
+@keyframes clear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Arriving: the colour lifts off like a sheet, and the page moves up behind it ---------- */
+html.arriving body {
+  background: var(--ground);
+  transition: none;
+}
+html.arriving.landing body {
+  background: var(--paper);
+  transition: background-color calc(0.46s / var(--pace)) ease-in-out calc(0.1s / var(--pace));
+}
+html.arriving:not(.landed) .home .contour {
+  visibility: hidden;
+  transition: none;
+}
+@media (hover: hover) {
+  html.arriving body {
+    /* the page rises from below its own end: that must not bring out a scroll bar for a moment */
+    overflow: clip;
+  }
+}
+html.landing:not(.to-home) :is(main, footer),
+html.landing:not(.to-home) .masthead > :not(.topnav) {
+  animation: rise calc(0.78s / var(--pace)) var(--ease-out) calc(0.08s / var(--pace)) both;
+}
+@keyframes rise {
+  from {
+    translate: 0 13vh;
+  }
+}
+.pass {
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+}
+.pass i {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--past));
+  background: var(--ground);
+  will-change: transform;
+}
+.pass :is(svg, b) {
+  /* b marks the middle, for the script */
+  --size: clamp(140px, 24vmin, 230px);
+  position: absolute;
+  left: calc(50% - var(--size) * 0.5);
+  top: calc(46% - var(--size) * 0.4535);
+  width: var(--size);
+  height: auto;
+  overflow: visible;
+}
+.pass svg {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+html.landing .pass svg {
+  animation: fly calc(0.56s / var(--pace)) cubic-bezier(0.66, 0, 0.2, 1) both;
+}
+@keyframes fly {
+  from {
+    transform: var(--from);
+  }
+}
+html.landing .pass i {
+  animation: lift-off calc(0.66s / var(--pace)) cubic-bezier(0.66, 0, 0.2, 1) both;
+}
+@keyframes lift-off {
+  14% {
+    border-radius: 0 0 56px 56px;
+  }
+  to {
+    transform: translateY(-101%);
+    border-radius: 0 0 56px 56px;
+  }
+}
+
+/* ---------- Going home ----------
+   The page is still, already in its place. The contour goes to its corner first, on the plain blue,
+   so it never crosses the words; then the blue slides down off the page. The two pieces above the
+   blue give the page's edge its round corners. */
+html.to-home:not(.shown) .sheet {
+  visibility: hidden; /* drawn while the contour is at rest */
+}
+html.to-home .pass i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 56px;
+  background:
+    radial-gradient(circle at 100% 0, transparent 55.5px, var(--ground) 56px) 0 0 / 56px 56px no-repeat,
+    radial-gradient(circle at 0 0, transparent 55.5px, var(--ground) 56px) 100% 0 / 56px 56px no-repeat;
+}
+html.to-home.landing .pass i {
+  animation: slide-down calc(0.74s / var(--pace)) cubic-bezier(0.6, 0, 0.2, 1) calc(0.28s / var(--pace)) both;
+}
+html.to-home.landing body {
+  transition: background-color calc(0.46s / var(--pace)) ease-in-out calc(0.44s / var(--pace));
+}
+@keyframes slide-down {
+  to {
+    transform: translateY(calc(100% + 57px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.leaving body::after {
+    content: none;
+  }
+}

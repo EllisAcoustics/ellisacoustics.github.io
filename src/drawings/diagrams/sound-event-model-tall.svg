@@ -1,0 +1,203 @@
+<svg viewBox="0 -13 448 1301" role="group" aria-label="Sound event detection model" aria-describedby="sound-event-model-tall">
+  <desc id="sound-event-model-tall">A recording of the scene goes into a sound event detection model, which feeds nine factors in two groups. Ambient conditions: the location, time of day, dominant sound category and background level. Source conditions: whether it is a drone or an eVTOL, and its height, payload, speed and operation, such as hovering, taking off or landing. All nine combine, with masking, in an interaction effect, expressed as gamma weights, from which the perceived annoyance is predicted and a contour is projected onto the soundscape circumplex.</desc>
+  <defs>
+    <marker id="arrowhead-sound-event-model-tall" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <text class="stage green" x="54" y="198">Ambient conditions</text>
+  <text class="stage teal" x="54" y="448">Source conditions</text>
+  <path class="flow" d="M224 148V168H30V680"/>
+  <path class="flow" d="M30 238H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 286H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 334H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 382H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 488H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 536H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 584H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 632H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M30 680H52" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M394 238H418"/>
+  <path class="flow" d="M394 286H418"/>
+  <path class="flow" d="M394 334H418"/>
+  <path class="flow" d="M394 382H418"/>
+  <path class="flow" d="M394 488H418"/>
+  <path class="flow" d="M394 536H418"/>
+  <path class="flow" d="M394 584H418"/>
+  <path class="flow" d="M394 632H418"/>
+  <path class="flow" d="M394 680H418"/>
+  <path class="flow" d="M418 238V799H351" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M224 60V80" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <g class="step gold" data-step="audio" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Audio input">
+    <desc>A recording of the scene, made the way a person would hear it, with a drone or air taxi somewhere in the mix.</desc>
+    <rect x="124" y="8" width="200" height="52" rx="2"/>
+    <g class="sign" transform="translate(161.05 22) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10.5v3M7 7.5v9M13 8.5v7M19 10v4"/>
+      <path class="tinted" d="M10 4v16M16 6v12"/>
+    </g>
+    <text x="194.05" y="40" text-anchor="start">Audio input</text>
+  </g>
+  <g class="step gold key" data-step="detection" data-reading="https://arxiv.org/abs/2107.05463|Sound event detection: a tutorial|Mesaros et al., IEEE Signal Processing Magazine, 2021" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Sound event detection model">
+    <desc>A machine-learning model that listens to the recording and works out what is making each sound and when, the way a trained ear picks a drone out from traffic and birdsong.</desc>
+    <rect x="99" y="82" width="250" height="66" rx="2"/>
+    <g class="sign" transform="translate(141.84 103) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7.5L12 4.5M4 7.5L12 12M4 7.5L12 19.5M4 16.5L12 4.5M4 16.5L12 12M4 16.5L12 19.5M12 4.5L20 9M12 12L20 9M12 19.5L20 9M12 4.5L20 15M12 12L20 15M12 19.5L20 15" opacity=".6"/>
+      <circle class="blank" cx="4" cy="7.5" r="1.7"/>
+      <circle class="blank" cx="4" cy="16.5" r="1.7"/>
+      <circle class="blank" cx="12" cy="4.5" r="1.7"/>
+      <circle class="blank" cx="12" cy="12" r="1.7"/>
+      <circle class="blank" cx="12" cy="19.5" r="1.7"/>
+      <circle class="tint" cx="20" cy="9" r="2.1"/>
+      <circle class="tint" cx="20" cy="15" r="2.1"/>
+    </g>
+    <text text-anchor="start"><tspan x="174.84" y="111">Sound event</tspan><tspan x="174.84"> </tspan><tspan x="174.84" y="131">detection model</tspan></text>
+  </g>
+  <g class="step green" data-step="location" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Location">
+    <desc>Where the sound is heard: a busy high street, a park, a quiet suburb or open countryside. The same aircraft can be judged very differently in each.</desc>
+    <rect x="54" y="218" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 226) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21.5s-6.5-6-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11.3-6.5 11.3z"/>
+      <circle class="tinted" cx="12" cy="10.2" r="2.4"/>
+    </g>
+    <text x="99" y="244" text-anchor="start">Location</text>
+  </g>
+  <g class="step green" data-step="time-of-day" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Time of day">
+    <desc>When it is heard. A flight early in the morning or late in the evening can bother people more than the same flight at midday.</desc>
+    <rect x="54" y="266" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 274) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.6"/>
+      <path class="tinted" d="M12 7v5l3.4 2.1"/>
+    </g>
+    <text x="99" y="292" text-anchor="start">Time of day</text>
+  </g>
+  <g class="step green" data-step="sound-category" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Dominant sound category">
+    <desc>What the scene is mostly made of, such as road traffic, voices, birdsong or running water. It changes how much the aircraft stands out, and how out of place it feels.</desc>
+    <rect x="54" y="314" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 322) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="slice green" d="M12.75 11.90L12.75 2.50A9.53 9.53 0 0 1 15.18 20.98Z"/>
+      <path class="slice purple" d="M11.41 12.69L13.73 21.37A9.53 9.53 0 0 1 2.47 11.75Z"/>
+      <path class="slice gold" d="M11.25 11.17L2.63 10.26A9.53 9.53 0 0 1 11.25 2.50Z"/>
+    </g>
+    <text x="99" y="340" text-anchor="start">Dominant sound category</text>
+  </g>
+  <g class="step green" data-step="background" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Background level">
+    <desc>How loud the scene is without the aircraft. The quieter the setting, the more an aircraft stands out above it.</desc>
+    <rect x="54" y="362" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 370) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 20.5h18M5 19.6v-5.1M8.5 19.6v-7.6M12 19.6v-4.6M15.5 19.6v-6.6M19 19.6v-5.1"/>
+      <path class="tinted" d="M3 8h3.4M10.3 8h3.4M17.6 8h3.4"/>
+    </g>
+    <text x="99" y="388" text-anchor="start">Background level</text>
+  </g>
+  <g class="step teal" data-step="aircraft" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Drone or eVTOL">
+    <desc>Which kind of aircraft it is: a small delivery drone or a larger electric air taxi (eVTOL). Each has a sound of its own.</desc>
+    <rect x="54" y="468" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 476) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.4 9.4L7.2 7.2M14.6 9.4l2.2-2.2M9.4 14.6l-2.2 2.2M14.6 14.6l2.2 2.2"/>
+      <rect x="9.4" y="9.4" width="5.2" height="5.2" rx="1.2"/>
+      <circle class="tinted blank" cx="5.6" cy="5.6" r="2.9"/>
+      <circle class="tinted blank" cx="18.4" cy="5.6" r="2.9"/>
+      <circle class="tinted blank" cx="5.6" cy="18.4" r="2.9"/>
+      <circle class="tinted blank" cx="18.4" cy="18.4" r="2.9"/>
+    </g>
+    <text x="99" y="494" text-anchor="start">Drone or eVTOL</text>
+  </g>
+  <g class="step teal" data-step="height" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Height">
+    <desc>How high it is flying. Higher flights are quieter on the ground but can be heard over a wider area.</desc>
+    <rect x="54" y="516" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 524) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18M8 3.6h8M12 3.6v1.6"/>
+      <path class="tinted" d="M12 8.35v9.5M9.4 10.95L12 8.35l2.6 2.6M9.4 15.25L12 17.85l2.6-2.6"/>
+    </g>
+    <text x="99" y="542" text-anchor="start">Height</text>
+  </g>
+  <g class="step teal" data-step="payload" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Payload">
+    <desc>What it is carrying. A heavier load makes the rotors work harder, which changes how it sounds.</desc>
+    <rect x="54" y="564" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 572) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="tinted" d="M12 1.4v1.9a2.5 2.5 0 1 1-2.5 2.5M12 8.3L5.2 12M12 8.3L18.8 12"/>
+      <rect x="4.2" y="12" width="15.6" height="10.5" rx="0.6"/>
+      <path class="tint" d="M9.08 17.93V16.68H9.24L10.51 15.19H11.71L10.04 17.13H9.79ZM8.14 19.07V13.9H9.18V19.07ZM10.56 19.07 9.4 17.37 10.09 16.63 11.79 19.07ZM13.98 20.6Q13.5 20.6 13.14 20.48Q12.78 20.35 12.55 20.14Q12.33 19.92 12.24 19.65L13.13 19.4Q13.18 19.51 13.29 19.61Q13.39 19.71 13.56 19.78Q13.73 19.84 13.98 19.84Q14.37 19.84 14.6 19.66Q14.83 19.48 14.83 19.09V18.38H14.75Q14.68 18.54 14.55 18.68Q14.42 18.83 14.2 18.92Q13.99 19.01 13.67 19.01Q13.24 19.01 12.88 18.81Q12.52 18.6 12.31 18.18Q12.1 17.76 12.1 17.12Q12.1 16.47 12.31 16.03Q12.53 15.59 12.89 15.36Q13.25 15.14 13.68 15.14Q14 15.14 14.23 15.25Q14.45 15.36 14.58 15.53Q14.72 15.69 14.79 15.84H14.83V15.19H15.86V19.03Q15.86 19.56 15.62 19.91Q15.38 20.25 14.95 20.43Q14.53 20.6 13.98 20.6ZM14 18.22Q14.27 18.22 14.45 18.09Q14.64 17.96 14.74 17.71Q14.83 17.46 14.83 17.12Q14.83 16.77 14.74 16.52Q14.64 16.26 14.45 16.12Q14.27 15.98 14 15.98Q13.73 15.98 13.54 16.12Q13.35 16.27 13.26 16.53Q13.16 16.78 13.16 17.12Q13.16 17.45 13.26 17.7Q13.36 17.95 13.54 18.09Q13.73 18.22 14 18.22Z"/>
+    </g>
+    <text x="99" y="590" text-anchor="start">Payload</text>
+  </g>
+  <g class="step teal" data-step="speed" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Speed">
+    <desc>How fast it is moving, which shapes how long it is heard for and how its sound changes as it passes.</desc>
+    <rect x="54" y="612" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 620) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 8h7M2 12h9.5M4 16h6"/>
+      <path class="tinted" d="M13.5 6.5L19 12l-5.5 5.5"/>
+    </g>
+    <text x="99" y="638" text-anchor="start">Speed</text>
+  </g>
+  <g class="step teal" data-step="operation" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Operation">
+    <desc>What it is doing: hovering, taking off, landing or flying past. Each manoeuvre sounds different.</desc>
+    <rect x="54" y="660" width="340" height="40" rx="2"/>
+    <g class="sign" transform="translate(66 668) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="tinted" d="M7.5 19.5V5M4.5 8l3-3 3 3"/>
+      <path d="M16.5 4.5V19M13.5 16l3 3 3-3"/>
+    </g>
+    <text x="99" y="686" text-anchor="start">Operation</text>
+  </g>
+  <g class="terminal">
+    <rect x="134" y="-12" width="55.25" height="25" rx="12.5"/>
+    <text x="161.62" y="5.8" text-anchor="middle">Start</text>
+  </g>
+  <text class="stage gold" x="54" y="746">Masking</text>
+  <text class="stage purple" x="54" y="878">Prediction</text>
+  <path class="flow" d="M224 832V896" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <path class="flow" d="M224 954V974" marker-end="url(#arrowhead-sound-event-model-tall)"/>
+  <g class="step gold" data-step="integration" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Interaction effect γ weights">
+    <desc>The two groups come together, because the same aircraft is heard differently in different places and at different times. Each pairing becomes a weighting (γ), a penalty or a bonus, such as a penalty for a drone hovering over a quiet park in the evening.</desc>
+    <rect x="99" y="766" width="250" height="66" rx="2"/>
+    <g class="sign" transform="translate(137.38 787) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 4.5C6.5 4.5 5.5 12 7.6 12M2 19.5C6.5 19.5 5.5 12 7.6 12M16.4 12H22M19.8 9.8L22 12l-2.2 2.2"/>
+      <circle class="tinted" cx="12" cy="12" r="4.4"/>
+      <path class="tinted" d="M9.9 9.9l4.2 4.2M14.1 9.9l-4.2 4.2"/>
+    </g>
+    <text x="170.38" y="795" text-anchor="start">Interaction effect</text>
+    <text class="formula" x="170.38" y="815">γ weights</text>
+  </g>
+  <g class="step purple" data-step="annoyance" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Perceived annoyance">
+    <desc>The model’s prediction of how annoying people would find the scene, learned from listeners’ ratings in psychoacoustic tests.</desc>
+    <rect x="99" y="898" width="250" height="56" rx="2"/>
+    <g class="sign" transform="translate(119.41 914) scale(1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.2"/>
+      <path class="tinted" d="M9.1 9.4a2.95 2.95 0 1 1 4.6 2.5c-1.1.75-1.7 1.3-1.7 2.4"/>
+      <circle class="tint" cx="12" cy="17.15" r="1.15"/>
+    </g>
+    <text x="152.41" y="932" text-anchor="start">Perceived annoyance</text>
+  </g>
+  <g class="step purple key" data-step="circumplex" data-reading="https://doi.org/10.1121/10.0009794|How to analyse and represent quantitative soundscape data|Mitchell, Aletta and Kang, JASA Express Letters, 2022" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Soundscape circumplex projection">
+    <desc>The prediction is also placed on the soundscape circumplex, which maps how pleasant and how eventful a place feels. The contour shows where most listeners would put the scene, from calm or vibrant to chaotic or monotonous.</desc>
+    <rect x="30" y="976" width="388" height="290" rx="2"/>
+    <text x="224" y="1243" text-anchor="middle">Soundscape circumplex projection</text>
+  </g>
+  <g class="circumplex">
+    <circle class="disc" cx="224" cy="1102" r="84"/>
+    <circle class="guide" cx="224" cy="1102" r="28.00"/>
+    <circle class="guide" cx="224" cy="1102" r="56.00"/>
+    <path class="guide" d="M164.6 1042.6L283.4 1161.4M164.6 1161.4L283.4 1042.6"/>
+    <path class="axis" d="M140 1102H308M224 1018V1186"/>
+    <g class="contour" transform="translate(160.438 1045.244) scale(0.7784)">
+      <path class="layer-1" d="M95.42 35.72C95.17 37.36 94.79 39 94.31 40.58C93.82 42.16 93.21 43.71 92.52 45.2C91.83 46.69 91.03 48.13 90.18 49.5C89.33 50.87 88.38 52.18 87.42 53.43C86.45 54.68 85.42 55.86 84.38 56.99C83.35 58.12 82.26 59.19 81.2 60.22C80.13 61.25 79.05 62.23 77.99 63.19C76.93 64.15 75.87 65.06 74.83 65.98C73.78 66.9 72.76 67.79 71.73 68.69C70.71 69.59 69.7 70.48 68.68 71.37C67.65 72.26 66.64 73.15 65.6 74.03C64.55 74.92 63.5 75.81 62.41 76.67C61.32 77.53 60.2 78.38 59.03 79.18C57.87 79.98 56.67 80.78 55.43 81.49C54.18 82.21 52.9 82.89 51.57 83.5C50.24 84.1 48.87 84.66 47.48 85.11C46.08 85.57 44.64 85.95 43.19 86.23C41.74 86.51 40.25 86.71 38.77 86.8C37.29 86.9 35.78 86.9 34.3 86.8C32.82 86.69 31.33 86.48 29.87 86.17C28.42 85.87 26.97 85.46 25.57 84.97C24.18 84.47 22.8 83.87 21.49 83.2C20.18 82.52 18.9 81.76 17.69 80.93C16.48 80.1 15.32 79.19 14.23 78.23C13.14 77.27 12.1 76.24 11.14 75.18C10.18 74.12 9.28 72.99 8.46 71.85C7.63 70.71 6.86 69.52 6.16 68.33C5.47 67.13 4.84 65.9 4.27 64.67C3.7 63.44 3.19 62.19 2.74 60.95C2.29 59.7 1.91 58.45 1.57 57.2C1.24 55.95 0.96 54.7 0.74 53.46C0.52 52.21 0.35 50.97 0.23 49.75C0.11 48.52 0.04 47.31 0.02 46.11C-0.01 44.91 0.02 43.71 0.09 42.54C0.15 41.37 0.27 40.21 0.43 39.08C0.58 37.94 0.79 36.82 1.03 35.72C1.27 34.63 1.56 33.55 1.88 32.5C2.2 31.44 2.57 30.41 2.97 29.41C3.37 28.41 3.81 27.43 4.28 26.48C4.75 25.53 5.26 24.61 5.8 23.72C6.33 22.83 6.9 21.97 7.5 21.14C8.1 20.31 8.73 19.52 9.38 18.75C10.02 17.99 10.7 17.25 11.39 16.55C12.09 15.85 12.81 15.19 13.54 14.56C14.28 13.92 15.02 13.31 15.79 12.74C16.55 12.17 17.33 11.63 18.12 11.12C18.91 10.6 19.71 10.12 20.52 9.67C21.33 9.21 22.15 8.78 22.98 8.37C23.81 7.97 24.64 7.59 25.48 7.23C26.32 6.87 27.17 6.52 28.02 6.2C28.88 5.87 29.74 5.57 30.61 5.28C31.48 4.98 32.36 4.71 33.25 4.45C34.15 4.18 35.05 3.93 35.97 3.68C36.89 3.44 37.81 3.2 38.77 2.96C39.72 2.73 40.69 2.5 41.69 2.28C42.7 2.06 43.72 1.85 44.78 1.65C45.84 1.44 46.93 1.24 48.06 1.06C49.19 0.87 50.36 0.7 51.57 0.55C52.79 0.4 54.05 0.26 55.35 0.17C56.65 0.08 58 0.01 59.39 0.01C60.78 -0 62.22 0.03 63.68 0.15C65.14 0.26 66.65 0.43 68.16 0.7C69.66 0.97 71.21 1.31 72.72 1.77C74.24 2.22 75.78 2.77 77.26 3.43C78.73 4.09 80.21 4.86 81.59 5.74C82.98 6.61 84.32 7.61 85.57 8.7C86.81 9.79 88 10.99 89.06 12.27C90.12 13.55 91.08 14.94 91.91 16.38C92.73 17.82 93.44 19.36 94.01 20.92C94.58 22.48 95.01 24.12 95.31 25.75C95.6 27.39 95.75 29.07 95.77 30.74C95.79 32.4 95.66 34.08 95.42 35.72Z"/>
+      <path class="layer-2" d="M80.5 35.72C80.37 36.93 80.16 38.14 79.87 39.32C79.59 40.49 79.21 41.66 78.78 42.78C78.35 43.9 77.84 44.99 77.29 46.04C76.74 47.09 76.12 48.11 75.47 49.08C74.83 50.05 74.13 50.98 73.42 51.88C72.71 52.77 71.96 53.63 71.21 54.45C70.46 55.28 69.68 56.06 68.91 56.82C68.13 57.59 67.34 58.32 66.55 59.04C65.77 59.75 64.97 60.45 64.18 61.13C63.38 61.81 62.58 62.48 61.77 63.13C60.96 63.79 60.14 64.43 59.31 65.06C58.47 65.68 57.63 66.3 56.76 66.89C55.9 67.48 55.01 68.06 54.1 68.6C53.19 69.15 52.26 69.67 51.3 70.14C50.34 70.62 49.35 71.07 48.35 71.46C47.34 71.85 46.3 72.2 45.25 72.5C44.2 72.79 43.13 73.03 42.05 73.21C40.97 73.39 39.87 73.5 38.77 73.55C37.67 73.6 36.56 73.59 35.46 73.51C34.37 73.43 33.26 73.28 32.18 73.07C31.11 72.85 30.03 72.56 28.99 72.22C27.95 71.87 26.92 71.46 25.93 70.99C24.94 70.52 23.98 69.99 23.06 69.41C22.14 68.83 21.26 68.18 20.42 67.51C19.58 66.83 18.78 66.1 18.03 65.34C17.28 64.58 16.58 63.77 15.92 62.95C15.27 62.12 14.66 61.26 14.11 60.39C13.55 59.51 13.04 58.6 12.59 57.69C12.13 56.78 11.72 55.85 11.36 54.91C11 53.98 10.68 53.04 10.42 52.09C10.15 51.15 9.93 50.2 9.75 49.25C9.57 48.31 9.43 47.37 9.34 46.43C9.24 45.5 9.2 44.57 9.18 43.65C9.17 42.73 9.19 41.82 9.25 40.93C9.32 40.03 9.42 39.15 9.55 38.28C9.68 37.41 9.85 36.56 10.05 35.72C10.25 34.89 10.48 34.07 10.74 33.27C10.99 32.47 11.28 31.69 11.6 30.93C11.91 30.17 12.26 29.43 12.62 28.72C12.99 28 13.38 27.3 13.79 26.63C14.2 25.96 14.64 25.31 15.09 24.68C15.54 24.05 16.01 23.45 16.49 22.86C16.98 22.28 17.49 21.72 18 21.18C18.52 20.64 19.05 20.13 19.59 19.63C20.14 19.14 20.7 18.67 21.27 18.22C21.83 17.77 22.41 17.34 22.99 16.92C23.58 16.51 24.18 16.12 24.78 15.74C25.38 15.37 25.99 15.01 26.61 14.67C27.23 14.33 27.86 14.01 28.5 13.7C29.14 13.39 29.78 13.1 30.43 12.81C31.08 12.53 31.74 12.26 32.41 12C33.08 11.74 33.76 11.5 34.46 11.26C35.15 11.02 35.85 10.8 36.57 10.58C37.29 10.36 38.02 10.15 38.77 9.95C39.52 9.75 40.28 9.57 41.07 9.39C41.86 9.22 42.67 9.05 43.5 8.91C44.33 8.76 45.18 8.62 46.06 8.5C46.94 8.39 47.85 8.29 48.78 8.22C49.71 8.15 50.67 8.1 51.65 8.09C52.64 8.08 53.65 8.09 54.68 8.16C55.71 8.23 56.77 8.34 57.83 8.5C58.89 8.67 59.98 8.87 61.06 9.16C62.14 9.44 63.23 9.78 64.3 10.19C65.37 10.6 66.45 11.08 67.48 11.63C68.51 12.18 69.54 12.81 70.5 13.5C71.47 14.2 72.41 14.97 73.27 15.8C74.14 16.64 74.95 17.55 75.69 18.51C76.43 19.46 77.12 20.49 77.7 21.55C78.29 22.62 78.79 23.74 79.2 24.89C79.62 26.03 79.95 27.22 80.19 28.42C80.43 29.61 80.57 30.84 80.62 32.06C80.67 33.28 80.62 34.51 80.5 35.72Z"/>
+      <path class="layer-3" d="M66.97 35.72C66.92 36.54 66.81 37.36 66.65 38.16C66.5 38.96 66.29 39.76 66.04 40.53C65.79 41.3 65.49 42.06 65.17 42.8C64.84 43.53 64.48 44.25 64.08 44.94C63.69 45.63 63.26 46.29 62.81 46.93C62.37 47.58 61.89 48.19 61.4 48.79C60.91 49.38 60.41 49.96 59.89 50.51C59.37 51.06 58.83 51.59 58.29 52.1C57.75 52.61 57.2 53.11 56.64 53.59C56.08 54.07 55.5 54.53 54.92 54.97C54.34 55.42 53.75 55.85 53.15 56.27C52.55 56.68 51.95 57.09 51.32 57.47C50.7 57.85 50.07 58.21 49.41 58.55C48.76 58.89 48.1 59.21 47.42 59.5C46.75 59.79 46.06 60.06 45.35 60.3C44.65 60.53 43.93 60.74 43.21 60.91C42.49 61.09 41.75 61.22 41.01 61.32C40.27 61.42 39.52 61.49 38.77 61.51C38.02 61.53 37.27 61.51 36.52 61.45C35.77 61.4 35.02 61.3 34.28 61.16C33.55 61.02 32.82 60.83 32.1 60.6C31.39 60.38 30.68 60.12 30 59.82C29.32 59.51 28.65 59.17 28.01 58.8C27.37 58.42 26.75 58.01 26.16 57.56C25.57 57.12 25 56.64 24.47 56.14C23.94 55.64 23.43 55.12 22.96 54.57C22.48 54.02 22.04 53.44 21.64 52.86C21.23 52.27 20.86 51.65 20.52 51.03C20.18 50.42 19.87 49.78 19.6 49.14C19.33 48.5 19.1 47.85 18.89 47.2C18.69 46.55 18.52 45.89 18.38 45.23C18.24 44.58 18.13 43.92 18.05 43.26C17.97 42.61 17.93 41.96 17.91 41.31C17.9 40.67 17.91 40.02 17.95 39.39C17.99 38.76 18.05 38.14 18.14 37.53C18.23 36.92 18.35 36.31 18.49 35.72C18.63 35.13 18.79 34.55 18.96 33.99C19.14 33.43 19.35 32.87 19.57 32.34C19.78 31.8 20.03 31.28 20.28 30.77C20.54 30.26 20.81 29.77 21.09 29.29C21.38 28.81 21.68 28.35 21.99 27.9C22.31 27.45 22.64 27.02 22.97 26.6C23.31 26.18 23.66 25.78 24.02 25.39C24.37 25 24.74 24.63 25.12 24.27C25.49 23.91 25.88 23.56 26.27 23.23C26.67 22.9 27.07 22.58 27.48 22.27C27.89 21.96 28.31 21.67 28.73 21.39C29.15 21.1 29.58 20.83 30.02 20.57C30.46 20.31 30.9 20.06 31.35 19.82C31.8 19.58 32.27 19.36 32.73 19.14C33.2 18.92 33.67 18.7 34.15 18.5C34.64 18.3 35.13 18.11 35.63 17.93C36.13 17.75 36.64 17.57 37.17 17.41C37.69 17.25 38.22 17.1 38.77 16.96C39.32 16.82 39.87 16.69 40.44 16.58C41.02 16.46 41.6 16.35 42.2 16.26C42.8 16.17 43.41 16.1 44.04 16.05C44.67 15.99 45.31 15.95 45.97 15.94C46.62 15.93 47.29 15.94 47.97 15.98C48.65 16.02 49.35 16.09 50.05 16.18C50.75 16.28 51.46 16.41 52.17 16.58C52.88 16.75 53.6 16.95 54.31 17.2C55.02 17.45 55.73 17.73 56.43 18.07C57.12 18.4 57.81 18.77 58.47 19.19C59.13 19.61 59.79 20.07 60.4 20.57C61.02 21.08 61.61 21.63 62.16 22.22C62.71 22.8 63.23 23.44 63.7 24.1C64.17 24.76 64.61 25.46 64.99 26.18C65.36 26.9 65.7 27.66 65.97 28.43C66.24 29.21 66.46 30.01 66.63 30.81C66.79 31.61 66.9 32.44 66.96 33.26C67.02 34.07 67.02 34.9 66.97 35.72Z"/>
+      <path class="layer-4" d="M54.7 35.72C54.68 36.18 54.63 36.65 54.56 37.1C54.49 37.56 54.4 38.01 54.28 38.46C54.16 38.9 54.01 39.34 53.85 39.76C53.68 40.19 53.5 40.61 53.3 41.01C53.09 41.41 52.87 41.81 52.64 42.19C52.4 42.57 52.15 42.94 51.89 43.3C51.63 43.65 51.34 43.99 51.06 44.33C50.77 44.66 50.47 44.98 50.17 45.29C49.86 45.59 49.54 45.88 49.21 46.17C48.89 46.45 48.56 46.72 48.22 46.98C47.88 47.24 47.53 47.49 47.17 47.72C46.82 47.96 46.45 48.18 46.08 48.39C45.71 48.6 45.34 48.8 44.95 48.98C44.57 49.16 44.18 49.34 43.78 49.49C43.38 49.64 42.98 49.78 42.57 49.9C42.16 50.02 41.74 50.13 41.33 50.22C40.91 50.31 40.48 50.38 40.06 50.43C39.63 50.48 39.2 50.51 38.77 50.52C38.34 50.53 37.91 50.52 37.48 50.49C37.05 50.45 36.62 50.4 36.19 50.33C35.77 50.25 35.35 50.16 34.93 50.04C34.52 49.92 34.11 49.78 33.71 49.62C33.31 49.46 32.92 49.27 32.54 49.07C32.17 48.87 31.8 48.65 31.44 48.41C31.09 48.17 30.75 47.91 30.42 47.64C30.1 47.37 29.79 47.08 29.49 46.78C29.2 46.47 28.93 46.15 28.67 45.82C28.42 45.49 28.18 45.14 27.96 44.79C27.74 44.44 27.54 44.08 27.36 43.71C27.18 43.34 27.02 42.97 26.88 42.59C26.74 42.21 26.61 41.83 26.51 41.44C26.4 41.06 26.33 40.66 26.26 40.27C26.2 39.89 26.15 39.5 26.13 39.11C26.1 38.72 26.09 38.34 26.09 37.96C26.1 37.58 26.13 37.2 26.17 36.83C26.21 36.45 26.27 36.08 26.34 35.72C26.41 35.36 26.5 35.01 26.6 34.66C26.69 34.31 26.81 33.97 26.93 33.64C27.06 33.3 27.2 32.98 27.34 32.66C27.49 32.34 27.65 32.03 27.81 31.73C27.98 31.43 28.15 31.14 28.34 30.86C28.52 30.58 28.72 30.3 28.92 30.04C29.12 29.77 29.34 29.52 29.55 29.27C29.77 29.02 29.99 28.78 30.22 28.55C30.45 28.32 30.69 28.1 30.93 27.88C31.17 27.67 31.41 27.46 31.67 27.26C31.92 27.06 32.17 26.86 32.44 26.68C32.7 26.49 32.97 26.32 33.24 26.15C33.52 25.98 33.79 25.82 34.08 25.66C34.36 25.51 34.65 25.37 34.95 25.23C35.24 25.09 35.54 24.95 35.85 24.83C36.16 24.7 36.47 24.59 36.79 24.48C37.1 24.37 37.43 24.26 37.76 24.17C38.09 24.07 38.43 23.99 38.77 23.91C39.11 23.84 39.46 23.77 39.82 23.72C40.18 23.66 40.54 23.62 40.91 23.59C41.28 23.56 41.65 23.54 42.04 23.53C42.42 23.53 42.8 23.54 43.19 23.56C43.59 23.59 43.98 23.63 44.38 23.7C44.77 23.76 45.17 23.84 45.57 23.94C45.97 24.03 46.38 24.15 46.78 24.29C47.17 24.43 47.57 24.59 47.96 24.77C48.35 24.95 48.74 25.15 49.11 25.38C49.49 25.6 49.86 25.85 50.21 26.12C50.57 26.39 50.91 26.69 51.23 27C51.55 27.31 51.86 27.65 52.15 28C52.44 28.35 52.71 28.72 52.95 29.11C53.2 29.5 53.42 29.9 53.62 30.32C53.81 30.73 53.99 31.17 54.14 31.6C54.28 32.04 54.4 32.5 54.49 32.95C54.58 33.41 54.64 33.87 54.68 34.33C54.71 34.79 54.72 35.26 54.7 35.72Z"/>
+      <path class="layer-5" d="M44.43 35.72C44.42 35.89 44.4 36.05 44.37 36.21C44.34 36.37 44.31 36.53 44.26 36.69C44.22 36.85 44.17 37 44.11 37.15C44.05 37.31 43.99 37.45 43.93 37.6C43.86 37.75 43.79 37.89 43.71 38.03C43.63 38.16 43.54 38.3 43.45 38.43C43.36 38.56 43.27 38.68 43.17 38.8C43.07 38.92 42.97 39.05 42.87 39.16C42.76 39.28 42.65 39.39 42.54 39.49C42.42 39.6 42.3 39.69 42.18 39.79C42.06 39.89 41.94 39.98 41.81 40.07C41.69 40.16 41.56 40.24 41.42 40.32C41.29 40.4 41.16 40.48 41.02 40.54C40.88 40.61 40.74 40.67 40.59 40.73C40.45 40.79 40.3 40.85 40.16 40.9C40.01 40.95 39.86 40.99 39.7 41.03C39.55 41.07 39.4 41.1 39.24 41.12C39.09 41.15 38.93 41.17 38.77 41.18C38.61 41.2 38.45 41.2 38.29 41.2C38.13 41.2 37.97 41.2 37.81 41.19C37.64 41.17 37.48 41.15 37.32 41.12C37.16 41.09 37 41.06 36.84 41.01C36.69 40.97 36.53 40.92 36.37 40.86C36.22 40.8 36.06 40.74 35.91 40.67C35.76 40.59 35.62 40.51 35.48 40.42C35.33 40.34 35.19 40.24 35.06 40.14C34.93 40.04 34.8 39.93 34.67 39.82C34.55 39.7 34.44 39.58 34.33 39.45C34.22 39.32 34.11 39.19 34.01 39.05C33.91 38.92 33.82 38.77 33.74 38.63C33.65 38.48 33.58 38.33 33.51 38.17C33.44 38.02 33.38 37.86 33.33 37.7C33.28 37.54 33.23 37.38 33.2 37.22C33.16 37.05 33.14 36.89 33.12 36.72C33.1 36.55 33.09 36.39 33.08 36.22C33.08 36.05 33.08 35.89 33.09 35.72C33.1 35.56 33.12 35.39 33.15 35.23C33.18 35.07 33.21 34.91 33.25 34.75C33.3 34.59 33.34 34.44 33.4 34.28C33.45 34.13 33.51 33.98 33.58 33.83C33.65 33.69 33.72 33.55 33.8 33.41C33.88 33.27 33.97 33.13 34.06 33C34.15 32.87 34.24 32.74 34.34 32.62C34.44 32.5 34.54 32.38 34.65 32.26C34.75 32.15 34.86 32.04 34.98 31.93C35.09 31.83 35.21 31.73 35.34 31.63C35.46 31.54 35.58 31.44 35.71 31.36C35.84 31.27 35.97 31.18 36.1 31.11C36.24 31.03 36.38 30.96 36.52 30.89C36.66 30.82 36.8 30.76 36.94 30.7C37.09 30.65 37.23 30.59 37.38 30.55C37.53 30.5 37.68 30.46 37.83 30.42C37.99 30.39 38.14 30.36 38.3 30.33C38.45 30.31 38.61 30.29 38.77 30.27C38.93 30.26 39.09 30.25 39.25 30.25C39.41 30.25 39.57 30.26 39.73 30.28C39.89 30.29 40.05 30.31 40.21 30.34C40.37 30.37 40.53 30.41 40.69 30.45C40.85 30.49 41 30.54 41.16 30.6C41.31 30.66 41.46 30.72 41.61 30.79C41.76 30.87 41.91 30.94 42.06 31.03C42.2 31.11 42.34 31.21 42.47 31.31C42.6 31.41 42.73 31.52 42.86 31.64C42.98 31.75 43.1 31.87 43.21 31.99C43.32 32.12 43.43 32.25 43.53 32.39C43.63 32.53 43.72 32.67 43.8 32.82C43.88 32.96 43.96 33.12 44.03 33.27C44.09 33.43 44.16 33.58 44.21 33.74C44.26 33.9 44.31 34.07 44.34 34.23C44.38 34.39 44.4 34.56 44.42 34.73C44.44 34.89 44.45 35.06 44.45 35.23C44.45 35.39 44.44 35.56 44.43 35.72Z"/>
+    </g>
+    <circle class="rim" cx="224" cy="1102" r="84"/>
+    <text class="corner end" x="224" y="1008" text-anchor="middle">Eventful</text>
+    <text class="corner end" x="224" y="1207" text-anchor="middle">Uneventful</text>
+    <text class="corner end" x="315" y="1107.5" text-anchor="start">Pleasant</text>
+    <text class="corner end" x="133" y="1107.5" text-anchor="end">Unpleasant</text>
+    <text class="corner" x="290" y="1039" text-anchor="start">Vibrant</text>
+    <text class="corner" x="290" y="1177" text-anchor="start">Calm</text>
+    <text class="corner" x="158" y="1039" text-anchor="end">Chaotic</text>
+    <text class="corner" x="158" y="1177" text-anchor="end">Monotonous</text>
+  </g>
+  <g class="terminal">
+    <rect x="358.84" y="1261" width="48.16" height="25" rx="12.5"/>
+    <text x="382.92" y="1278.8" text-anchor="middle">End</text>
+  </g>
+</svg>

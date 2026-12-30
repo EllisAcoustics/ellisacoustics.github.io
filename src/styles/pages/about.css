@@ -1,0 +1,183 @@
+/* ---------- My background: the words on the left and the photograph on the right, like Home ---------- */
+#background p + p {
+  margin-top: 20px;
+}
+.photo {
+  margin-top: 40px;
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  background: var(--hairline); /* holds the space while the photo loads */
+}
+.photo figcaption {
+  margin-top: 8px;
+}
+.role {
+  margin-top: 22px;
+}
+.role em {
+  font-style: italic; /* a title, like those of the papers */
+}
+.home-town {
+  margin-top: 8px;
+}
+
+/* ---------- Entries in a row share their lines, so names, dates and text start level ---------- */
+.ruled > .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@supports (grid-template-rows: subgrid) {
+  :is(.posts, .marks, .courses) > li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-content: start;
+  }
+}
+.on-light {
+  display: var(--light-only);
+}
+.on-dark {
+  display: var(--dark-only);
+}
+.one-ink {
+  filter: var(--one-ink);
+}
+
+/* ---------- Posts and degrees: what it was, when, then whose it is or the detail ---------- */
+.posts .date {
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.posts .detail {
+  margin-top: 19px;
+}
+.posts .detail p {
+  text-wrap: balance;
+}
+.org {
+  display: flex;
+  align-items: center;
+}
+/* The logo closes the entry, so its box is no taller than the logo (in a row, than the tallest of
+   them) */
+.posts .org {
+  margin-top: 12px;
+}
+.marks .org {
+  height: 72px;
+  margin: 0 0 10px;
+}
+.marks > li > p:last-child {
+  margin-top: 19px;
+}
+
+/* ---------- Software and courses ---------- */
+.tools > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  column-gap: 18px;
+  padding: 18px 0 26px;
+}
+.tools > li > :first-child {
+  justify-self: center;
+}
+.courses > li {
+  padding-bottom: 34px;
+}
+.courses > li > p {
+  margin-top: 12px;
+}
+.credential {
+  justify-self: start;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+
+/* ---------- Narrow windows ----------
+   Sections with three entries stand three to a row, or on phones one below the other: never two and
+   one, which leaves a hole */
+@media (max-width: 759px) {
+  .ruled > .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .role {
+    margin-top: 21px;
+  }
+  .ruled:is(#academic, #memberships) > .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .ruled > .three:not(.tools) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* two to a line, or one where that wouldn't hold the longest names: the smallest screens, or
+     large text */
+  .ruled > .tools {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.3em, 50% - 10px)), 1fr));
+    column-gap: 20px;
+  }
+  .tools > li {
+    column-gap: 12px;
+  }
+}
+@media (min-width: 640px) {
+  .ruled:is(#academic, #memberships) > .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #academic .org {
+    height: 48px;
+  }
+  /* The one industry post fills its row on the same three columns: the logo in the last, its name
+     and dates over the first two */
+  #experience li {
+    display: grid;
+    grid-template: auto auto / repeat(3, minmax(0, 1fr));
+    grid-row: auto;
+    align-items: baseline;
+    column-gap: 28px;
+  }
+  #experience h3 {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  #experience .date {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  #experience .org {
+    grid-area: 1 / 3 / 3 / 4;
+    align-self: start;
+    margin-top: 5px;
+  }
+}
+@media (min-width: 760px) {
+  /* wider still: name, dates and logo, one to a column */
+  #experience h3 {
+    grid-area: 1 / 1;
+  }
+  #experience .date {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+}
+@media (min-width: 1200px) {
+  #background {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mid);
+  }
+  #background > h2 {
+    grid-column: 1 / -1;
+  }
+  .photo {
+    margin-top: 8px;
+  }
+  .ruled > :is(.tools, .courses) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
