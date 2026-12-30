@@ -266,8 +266,8 @@
   /* ---------- The opening ----------
      Everything is in its final place from the first frame, at its final size, to the pixel: nothing moves or changes size when
      it is uncovered. The question comes in piece by piece, in the order it is read, each along a clear way to its own place, never
-     through another word or behind the window. What does drops down. On a phone the drops down beside it as future comes in from
-     the left on the line below and then sound like? from the right. On a computer the future comes in from the left, and sound like?
+     through another word or behind the window. What does drops down. On a phone the comes in from the right beside it as future comes
+     in from the left on the line below, and then sound like? from the right. On a computer the future comes in from the left, and sound like?
      rises. Each lands exactly on the words of the page. A window round the two aircraft shows them as drawings, then finished. Then the window grows until it is the page. */
   .field { display: none; }
   html.opening { --field: #3C3776; --go: calc(2.6s / var(--pace)); --open: calc(.9s / var(--pace)); --vh: 100svh; overflow: hidden; }
@@ -706,12 +706,12 @@
         if (q.r <= w.l || q.l >= w.r || q.b <= w.t || q.t >= w.b) continue;
         const above = q.b - w.t, beside = q.r - w.l; if (q.b <= top + 2 && (above <= beside || q.r > left)) w.t = q.b; else if (q.r <= left + 2) w.l = q.r;
       }
-      // Which way each piece comes. Every one has a clear way in: down onto the first line, in from the side its line is open on, or up from below
+      // Which way each piece comes. Every one has a clear way in: down from the top, in from the side its line is open on, or up from below
       const [what, the, future, sound] = bits, level = (a, b) => Math.abs(a[a.length - 1].top - b[0].top) < tall / 2, least = (p, k) => Math.min(...p.map((r) => r[k])), most = (p, k) => Math.max(...p.map((r) => r[k]));
       const come = (n, x, y) => { words[n].style.setProperty('--x0', x.toFixed(1) + 'px'); words[n].style.setProperty('--y0', y.toFixed(1) + 'px'); }, fromLeft = (p) => -most(p, 'right') - .2 * tall, fromRight = (p) => vw - least(p, 'left') + .2 * tall;
       come(0, 0, -most(what, 'bottom'));
       if (level(the, future)) for (const n of [1, 2]) come(n, level(what, the) ? fromRight(the) : fromLeft(future), 0);      // side by side they keep together
-      else { come(1, 0, -most(the, 'bottom')); come(2, fromLeft(future), 0); }
+      else { come(1, fromRight(the), 0); come(2, fromLeft(future), 0); }
       const under = sound.some((r) => r.right > w.l && r.left < w.r), back = level(what, the) && level(the, future);      // the window lies under it on a phone and a tablet, beside it on a computer; on a tablet it answers the future, from the other side
       if (under) come(3, back ? fromLeft(sound) : fromRight(sound), 0); else come(3, 0, vh - least(sound, 'top'));
       for (const k in w) set('--w' + k, w[k]);
