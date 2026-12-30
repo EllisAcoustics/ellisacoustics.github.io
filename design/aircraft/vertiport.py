@@ -95,6 +95,7 @@ CRAFT = {                               # where each aircraft lands, which way i
     'drone': dict(at=(7.15, 9.35), heading=188, air=4.4, down=1.305, S=260, size=(9, 7), pad=3.05, mark=55),
 }
                                         # mark: the angle of the cross and H; the larger pad's is turned 2 degrees more, which looks level with the other
+BOXES = {}                              # the finished pictures' own frames (left, top, width, height, in metres), once they are drawn: the blueprint lies on them
 FILES = {'taxi': 'air-taxi.svg', 'drone': 'delivery-drone.svg'}
 
 def spin(kind, x, y):
@@ -111,7 +112,7 @@ def build(site):
     boxes = {}
     for k, v in CRAFT.items():
         svg, box = export(k, v['heading'], v['S'], int(v['S'] * v['size'][0]), int(v['S'] * v['size'][1]), 60, YAW, SP)
-        boxes[k] = [float(b) for b in box]; open(os.path.join(site, 'assets/images', FILES[k]), 'w').write(svg)
+        BOXES[k] = boxes[k] = [float(b) for b in box]; open(os.path.join(site, 'assets/images', FILES[k]), 'w').write(svg)
     # the frame round everything: aircraft at full height above, pads below
     xs, ys = [], []
     for k, v in CRAFT.items():
@@ -155,7 +156,9 @@ def build(site):
             q = P(hx * math.cos(hd) - hy * math.sin(hd), hx * math.sin(hd) + hy * math.cos(hd), hz)
             r_.append((q[1], f'<i class="prop {spin(k, hx, hy)}" style="left:{pc((q[0] - r - x0) / w * 100)};top:{pc((q[1] - r * SP - y0) / h * 100)};width:{pc(2 * r / w * 100)};--at:{-(i * 37 % 100) / 100:.2f}"><b></b></i>'))
         img = f'<img src="assets/images/{FILES[k]}" alt="" width="{w * 40:.0f}" height="{h * 40:.0f}" decoding="sync" fetchpriority="high">'
-        return (f'<div class="craft {name}" style="left:{pc((px + x0 - X0) / W * 100)};top:{pc((py + y0 - Y0) / H * 100)};width:{pc(w / W * 100)}">{img}'
+        # a whole number of the screen's pixels wide and high (--px: one of them), because browsers round a picture to that and a line drawing not: so the blueprint lies on it exactly
+        size = ''.join(f'{side}:{v};{side}:round({v},var(--px,1px));' for side, v in (('width', pc(w / W * 100)), ('height', pc(round(h * 40) / round(w * 40) * w / H * 100))))
+        return (f'<div class="craft {name}" style="left:{pc((px + x0 - X0) / W * 100)};top:{pc((py + y0 - Y0) / H * 100)};{size}">{img}'
                 + ''.join(t for _, t in sorted(r_)) + '</div>')
 
     html = ('<div class="art port">\n    <svg class="pads" viewBox="%s %s %s %s" focusable="false">' % tuple(n2(v) for v in (X0, Y0, W, H))
@@ -178,4 +181,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import vertiport; vertiport.main()      # by name, so that blueprint.py finds the same BOXES

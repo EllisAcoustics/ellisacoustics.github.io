@@ -44,7 +44,8 @@ static hit drone(v3 p){hit h={1e9f,0};v3 q=V(fabsf(p.x),fabsf(p.y),p.z);
   U(&h,cap(q,V(.55f,.62f,-.05f),V(.62f,.98f,-1.2f),.05f,.05f),DARK); U(&h,cap(q,V(-.0f,.98f,-1.24f),V(1.02f,.98f,-1.24f),.065f,.065f),DARK);
   U(&h,cap(p,V(.86f,0,-.02f),V(1.0f,0,-.05f),.13f,.11f),DARK);
   return h;}
-// One part of the air taxi on its own, for the blueprint: body, wing, then each pod, hub, fin and wheel
+// One part of an aircraft on its own, for the blueprint. The air taxi: body, wing, then each pod, hub, fin and wheel. The drone, from 50: body,
+// four arms, four motors, the case, two skids, the camera
 static int PARTNO=-1;
 static hit one(v3 p){hit h={1e9f,0};int n=PARTNO;
   if(n==0){float cab=ell(sub(p,V(.95f,0,0)),V(1.85f,.98f,.96f));float aft=cap(p,V(-.2f,0,.26f),V(-4.35f,0,.62f),.56f,.13f);U(&h,smin(cab,aft,.95f)*.8f,HULL);return h;}
@@ -56,6 +57,13 @@ static hit one(v3 p){hit h={1e9f,0};int n=PARTNO;
   if(n==34||n==35){v3 q=V(p.x,n==35?-p.y:p.y,p.z);U(&h,cap(q,V(-3.98f,1.95f,2.0f),V(-3.98f,1.95f,2.34f),.19f,.13f),HULL);U(&h,cap(q,V(-3.98f,1.95f,2.36f),V(-3.98f,1.95f,2.5f),.08f,.08f),DARK);return h;}
   if(n==40){U(&h,cap(p,V(1.55f,0,-.8f),V(1.6f,0,-1.38f),.07f,.07f),HULL);U(&h,cap(p,V(1.6f,-.07f,-1.42f),V(1.6f,.07f,-1.42f),.19f,.19f),DARK);return h;}
   if(n==41||n==42){v3 q=V(p.x,n==42?-p.y:p.y,p.z);U(&h,cap(q,V(-.55f,.45f,-.7f),V(-.6f,.95f,-1.36f),.07f,.07f),HULL);U(&h,cap(q,V(-.6f,.9f,-1.42f),V(-.6f,1.04f,-1.42f),.19f,.19f),DARK);return h;}
+  if(n==50){float b=rbox(sub(p,V(0,0,.05f)),V(.92f,.68f,.27f),.25f);U(&h,smin(b,ell(sub(p,V(.1f,0,.25f)),V(.72f,.5f,.27f)),.12f),HULL);return h;}
+  if(n>=51&&n<59){int k=(n-51)&3;v3 q=V(k<2?p.x:-p.x,k&1?-p.y:p.y,p.z);
+    if(n<55)U(&h,cap(q,V(.5f,.4f,.1f),V(1.72f,1.5f,.2f),.13f,.095f),HULL);
+    else{U(&h,cylz(sub(q,V(1.75f,1.53f,.28f)),.2f,.2f,.05f),ACC);U(&h,cap(q,V(1.75f,1.53f,.48f),V(1.75f,1.53f,.6f),.07f,.07f),DARK);}return h;}
+  if(n==59){U(&h,rbox(sub(p,V(0,0,-.78f)),V(.66f,.58f,.5f),.07f),BOX);return h;}
+  if(n==60||n==61){v3 q=V(fabsf(p.x),n==61?-p.y:p.y,p.z);U(&h,cap(q,V(.55f,.62f,-.05f),V(.62f,.98f,-1.2f),.05f,.05f),DARK);U(&h,cap(q,V(-.0f,.98f,-1.24f),V(1.02f,.98f,-1.24f),.065f,.065f),DARK);return h;}
+  if(n==62){U(&h,cap(p,V(.86f,0,-.02f),V(1.0f,0,-.05f),.13f,.11f),DARK);return h;}
   return h;}
 static hit map(v3 p){return PARTNO>=0?one(p):WHICH?drone(p):taxi(p);}
 static int paint(int m,v3 p){                                     // windows and markings, painted on the surface
@@ -65,7 +73,7 @@ static int paint(int m,v3 p){                                     // windows and
     if(ay>4.75f&&ay<5.3f&&p.z>1.0f&&p.x<.62f&&p.x>-.62f)return ACC;}
   if(WHICH&&m==BOX&&p.y<-.5f){float u=fabsf(p.x),v=fabsf(p.z+.78f);if((u<.115f&&v<.33f)||(u<.33f&&v<.115f))return MARK;}      // a plus on the side that faces the viewer
   return m;}
-int main(int c,char**a){WHICH=!strcmp(a[1],"drone");if(!strncmp(a[1],"part",4))PARTNO=atoi(a[1]+4);int W=atoi(a[2]),H=atoi(a[3]);float S=atof(a[4]),cx=atof(a[5]),cy=atof(a[6]),head=atof(a[7])*M_PI/180,yaw=atof(a[8])*M_PI/180,sp=atof(a[9]),bank=atof(a[10])*M_PI/180;float cp=sqrtf(1-sp*sp);
+int main(int c,char**a){WHICH=!strcmp(a[1],"drone");if(!strncmp(a[1],"part",4))PARTNO=atoi(a[1]+4);if(PARTNO>=50)WHICH=1;int W=atoi(a[2]),H=atoi(a[3]);float S=atof(a[4]),cx=atof(a[5]),cy=atof(a[6]),head=atof(a[7])*M_PI/180,yaw=atof(a[8])*M_PI/180,sp=atof(a[9]),bank=atof(a[10])*M_PI/180;float cp=sqrtf(1-sp*sp);
   v3 R=V(cosf(yaw),sinf(yaw),0),D=V(-sinf(yaw)*sp,cosf(yaw)*sp,-cp),N=V(-sinf(yaw)*cp,cosf(yaw)*cp,sp);v3 L=V(-.52f,.36f,.78f);L=mul(L,1/len(L));
   unsigned char*o=calloc(W*H,1);float*z=calloc(W*H,4);float ch=cosf(head),sh=sinf(head),cb=cosf(bank),sb=sinf(bank);
   #pragma omp parallel for schedule(dynamic,8)

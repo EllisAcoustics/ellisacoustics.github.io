@@ -35,10 +35,10 @@ FACES = {  # face key -> (source file, weight, style)
 # Faces each page sets in the serif (found by checking computed styles on every element)
 USES = {'research': ['regular', 'italic', 'bold']}
 OUT = 'assets/fonts/sub'
-# Sans and mono, shared by every page: (key, source, family, style, preload)
+# Sans and mono, shared by every page: (key, source, family, style, preload: on every page, or on which)
 SHARED = [
     ('sans', 'assets/fonts/inter-variable.woff2', 'Inter', 'normal', True),
-    ('sans-italic', 'assets/fonts/inter-variable-italic.woff2', 'Inter', 'italic', False),
+    ('sans-italic', 'assets/fonts/inter-variable-italic.woff2', 'Inter', 'italic', ['index']),      # Home's opening waits for its headline's typeface
     ('mono', 'assets/fonts/geist-mono-variable.woff2', 'Geist Mono', 'normal', False),   # code samples only, so not preloaded
 ]
 SHARED_EXTRA = set('–—‘’“”…·×→←↗↘↑↓°±²³µ€£©®™−≈≤≥✓')
@@ -216,7 +216,7 @@ def main():
         for key, name, fam, style, preload in shared:
             ff.append(f'  @font-face {{ font-family: "{fam}"; src: url("{root}{OUT}/{name}") format("woff2"); '
                       f'font-weight: 100 900; font-style: {style}; font-display: swap; }}')
-            if preload:
+            if preload is True or preload and page in preload:
                 pre.append(f'<link rel="preload" href="{root}{OUT}/{name}" as="font" type="font/woff2" crossorigin>')
         faces = USES.get(page, [])
         if faces:

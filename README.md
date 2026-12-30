@@ -41,6 +41,8 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
   names in black or white, everything that is read in grey, links in blue. `tools/qa/type.py` checks every word on every page.
 - **The whole screen of a phone.** Safari colours the strips behind the clock and its own buttons itself; `tools/qa/strips.py`
   follows its rule through every animation, so they always match and fade with the page.
+- **An opening that never shifts.** On Home the words and the blueprints of both aircraft appear exactly where the finished page has them,
+  and fly on the same clock; `tools/qa/exact.js` compares the two pixel by pixel in three browser engines.
 - **Colour-blind safe.** All data colours come from the viridis family.
 - **Private by default.** No cookies, analytics or third-party hosts. The light/dark choice and any
   listening-test progress are kept in `localStorage` on the visitor's device.
@@ -72,7 +74,7 @@ plain HTML, one stylesheet, one script, no bundler, no runtime dependencies and 
 │   ├── cv.html                 The CV itself: a two-page A4 document, written separately from the website
 │   ├── make_cv.py              Typesets the CV and lists anything on the site that it is missing
 │   ├── make_card.py            Renders the link-preview card (assets/images/og-card.png)
-│   └── qa/                     HTML lint, browser smoke test, contrast audit, text styles, next-page links, the way home
+│   └── qa/                     HTML lint, browser smoke test, contrast audit, text styles, next-page links, the opening, the way home
 ├── favicon*, apple-touch-icon.png
 ├── robots.txt, sitemap.xml, llms.txt   For search engines and AI assistants (generated)
 └── Makefile                    Shortcuts for the commands below
