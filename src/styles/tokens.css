@@ -74,8 +74,8 @@
   --slow: 250ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* how fast the opening on Home and the contour between pages play. page-change.js reads it too */
-  --pace: 1.05;
+  --opening-pace: 1.05; /* how fast the opening on Home plays */
+  --pace: 1.05; /* how fast the contour between pages plays. scripts/page-change/arrive.js reads it too */
 }
 
 @media (min-width: 720px) {

@@ -25,8 +25,7 @@
       if (trip !== current || current.decided) return;
       current.decided = true;
       if (!isHere) {
-        prefetch.cancel(current.href);
-        trip = null;
+        trip = null; // what has come of it so far is not lost: the browser carries on from there
         location.href = current.href;
         return;
       }
@@ -36,7 +35,7 @@
       later(stay, 2700); // it never came after all: this page comes back
     };
     prefetch.load(current.href).then(decide);
-    later(() => decide(false), 160);
+    later(() => decide(false), 100);
   };
 
   const homeAgain = (link) => {
@@ -64,7 +63,7 @@
   addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href]');
     const plain = !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-    if (!link || !plain || event.defaultPrevented || link.target || link.download || link.hash) return;
+    if (!link || !plain || event.defaultPrevented || link.target || link.hasAttribute('download') || link.hash) return;
     const to = site.pageAt(link);
     if (!to) return;
     if (to === page) {

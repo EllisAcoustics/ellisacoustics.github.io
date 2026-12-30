@@ -13,11 +13,11 @@
 html.opening {
   --field: var(--contour-1);
   --blueprint: var(--contour-2);
-  --grows-at: calc(2.6s / var(--pace)); /* the window */
-  --grows-for: calc(0.9s / var(--pace));
+  --grows-at: calc(2.6s / var(--opening-pace)); /* the window */
+  --grows-for: calc(0.9s / var(--opening-pace));
   --grown: calc(var(--grows-at) + var(--grows-for));
-  --covers-for: calc(0.66s / var(--pace)); /* the finished aircraft, over the blueprint */
-  --covered: calc(var(--grows-at) + 0.03s / var(--pace));
+  --covers-for: calc(0.66s / var(--opening-pace)); /* the finished aircraft, over the blueprint */
+  --covered: calc(var(--grows-at) + 0.03s / var(--opening-pace));
   --covers-at: calc(var(--covered) - var(--covers-for));
   --view: 100svh; /* the height of the window; the script knows it exactly */
   overflow: hidden;
@@ -37,7 +37,7 @@ html.waiting *::after {
 html.opening body {
   background: var(--field);
   transition: none;
-  animation: strips calc(0.34s / var(--pace)) ease-in-out calc(var(--grown) - 0.24s / var(--pace)) both;
+  animation: strips calc(0.34s / var(--opening-pace)) ease-in-out calc(var(--grown) - 0.24s / var(--opening-pace)) both;
 }
 html.opening body::before {
   background: var(--field);
@@ -73,8 +73,8 @@ html.opening .field {
   top: 0;
   width: 100%;
   height: 0;
-  animation: arrive calc(0.79s / var(--pace)) cubic-bezier(0.22, 0.68, 0.3, 1)
-    calc((0.1s + var(--turn) * 0.79s) / var(--pace)) backwards;
+  animation: arrive calc(0.79s / var(--opening-pace)) cubic-bezier(0.22, 0.68, 0.3, 1)
+    calc((0.1s + var(--turn) * 0.79s) / var(--opening-pace)) backwards;
 }
 .piece .question {
   position: absolute;
@@ -151,7 +151,8 @@ html.opening :is(.explore, .page-foot) {
    soft edge, which slides down off it (--horizon: how far down the page it is). Only the logo, the
    menu and the pause button fade in. */
 html.opening :is(.masthead, .pause) {
-  animation: appear calc(0.42s / var(--pace)) ease-out calc(var(--grown) + 0.18s / var(--pace)) backwards;
+  animation: appear calc(0.42s / var(--opening-pace)) ease-out calc(var(--grown) + 0.18s / var(--opening-pace))
+    backwards;
 }
 html.opening .pause {
   z-index: 5;
@@ -168,7 +169,8 @@ html.opening .scene::after {
   background: var(--paper);
   opacity: 0;
   transform-origin: 0 50%;
-  animation: draw-back calc(0.67s / var(--pace)) cubic-bezier(0.7, 0, 0.2, 1) calc(var(--grown) - 0.05s / var(--pace));
+  animation: draw-back calc(0.67s / var(--opening-pace)) cubic-bezier(0.7, 0, 0.2, 1)
+    calc(var(--grown) - 0.05s / var(--opening-pace));
 }
 html.opening .scene::after {
   left: auto;
@@ -185,8 +187,8 @@ html.opening .sheet::after {
   height: max(0px, var(--view) + var(--past) - var(--horizon, 100vh) + 40px);
   background: linear-gradient(transparent, var(--paper) 40px);
   opacity: 0;
-  animation: slide-off calc(0.6s / var(--pace)) cubic-bezier(0.45, 0, 0.4, 1) calc(var(--grown) - 0.06s / var(--pace))
-    forwards;
+  animation: slide-off calc(0.6s / var(--opening-pace)) cubic-bezier(0.45, 0, 0.4, 1)
+    calc(var(--grown) - 0.06s / var(--opening-pace)) forwards;
 }
 @keyframes appear {
   from {
@@ -234,7 +236,8 @@ html.opening .vertiport::before {
 }
 html.opening .finished::before {
   background: var(--paper); /* it covers the words until the window is open */
-  animation: fade-off calc(0.42s / var(--pace)) ease-out calc(var(--grown) - 0.05s / var(--pace)) forwards;
+  animation: fade-off calc(0.42s / var(--opening-pace)) ease-out calc(var(--grown) - 0.05s / var(--opening-pace))
+    forwards;
 }
 @keyframes put-away {
   to {
@@ -269,7 +272,7 @@ html.opening .finished::before {
    propellers one after another; on the drone its skids, arms, case, camera, motors, propellers. */
 .drawing {
   inset: 0;
-  animation: appear calc(0.5s / var(--pace)) ease-out calc(0.06s / var(--pace)) both;
+  animation: appear calc(0.5s / var(--opening-pace)) ease-out calc(0.06s / var(--opening-pace)) both;
 }
 .blueprint :is(.lines, .guide, svg) {
   position: absolute;
@@ -311,7 +314,8 @@ html.opening .finished::before {
 .part {
   --at: 0s;
   will-change: transform;
-  animation: slide-home calc(0.62s / var(--pace)) cubic-bezier(0.62, 0, 0.16, 1) calc(var(--at) / var(--pace)) both;
+  animation: slide-home calc(0.62s / var(--opening-pace)) cubic-bezier(0.62, 0, 0.16, 1)
+    calc(var(--at) / var(--opening-pace)) both;
 }
 .leg {
   --at: 0.5s;
@@ -352,7 +356,8 @@ html.opening .finished::before {
 .guide,
 .guide svg {
   will-change: transform;
-  animation: use-up calc(0.62s / var(--pace)) cubic-bezier(0.62, 0, 0.16, 1) calc(var(--at) / var(--pace)) both;
+  animation: use-up calc(0.62s / var(--opening-pace)) cubic-bezier(0.62, 0, 0.16, 1)
+    calc(var(--at) / var(--opening-pace)) both;
 }
 .guide svg {
   animation-name: hold-still;

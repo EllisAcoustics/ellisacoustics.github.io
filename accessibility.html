@@ -1302,41 +1302,36 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
         site.browserBar.paint();
       })();
 
-      // A page of the site starts loading the moment its link is pointed at, pressed or focused, and once
-      // this page has settled, so do the pages in the menu, one after another. The browser keeps what it
-      // is given for ten minutes, so a page fetched here opens at once
+      // Pages are here before they are asked for. As soon as this one can be seen, the pages in the menu are
+      // fetched, with the typefaces and drawings that they start with, and so is the CV wherever there is
+      // a button for it. Any other page is fetched the moment its link is pointed at, pressed or focused.
+      // The browser keeps what it is given for ten minutes, so all of it opens at once
       (() => {
         const FRESH = 540_000; // milliseconds: nine minutes
-        const requests = new Map(); // address: { at, done, page, abort }
+        const requests = new Map(); // address: { at, body }
 
-        site.prefetch = {
-          /** Fetches a page unless it is here already. Resolves to whether all of it has come */
-          load(href) {
-            const address = href.split('#')[0];
-            const earlier = requests.get(address);
-            if (earlier && Date.now() - earlier.at < FRESH) return earlier.page;
-            const controller = new AbortController();
-            const request = { at: Date.now(), done: false, abort: () => controller.abort() };
-            request.page = fetch(address, { signal: controller.signal, priority: 'low' })
-              .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
-              .then(() => (request.done = true))
-              .catch(() => {
-                requests.delete(address);
-                return false;
-              });
-            requests.set(address, request);
-            return request.page;
-          },
-          /** Gives up on a page that is still on its way */
-          cancel(href) {
-            const request = requests.get(href.split('#')[0]);
-            if (request && !request.done) request.abort();
-          },
+        /** Fetches a file unless it is here already. Resolves to its text once all of it has come, or to nothing */
+        const get = (href) => {
+          const address = href.split('#')[0];
+          const earlier = requests.get(address);
+          if (earlier && Date.now() - earlier.at < FRESH) return earlier.body;
+          const body = fetch(address, { priority: 'low' })
+            .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
+            .catch(() => void requests.delete(address));
+          requests.set(address, { at: Date.now(), body });
+          return body;
         };
 
+        site.prefetch = {
+          /** Fetches a page. Resolves to whether all of it has come */
+          load: async (href) => Boolean(await get(href)),
+        };
+
+        const isCV = (link) => link.pathname.startsWith('/cv/');
         const warm = (link) => {
-          const page = link && site.pageAt(link);
-          return page && page !== site.page ? site.prefetch.load(link.href) : undefined;
+          if (!link) return;
+          const page = site.pageAt(link);
+          if (page ? page !== site.page : isCV(link)) return get(link.href);
         };
         for (const kind of ['pointerover', 'touchstart', 'focusin']) {
           document.addEventListener(kind, (event) => warm(event.target.closest?.('a[href]')), {
@@ -1348,11 +1343,15 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
         const { saveData, effectiveType = '' } = navigator.connection ?? {};
         const spare = saveData || effectiveType.includes('2g');
         if (spare || site.page === 'listen') return; // never beside the listening test's own sounds
-        addEventListener('load', () => {
-          setTimeout(async () => {
-            for (const link of document.querySelectorAll('.home, .links .main a')) await warm(link);
-          }, 1200);
-        });
+
+        const warmMenu = async () => {
+          const links = [...document.querySelectorAll('.home, .links .main a')];
+          const pages = await Promise.all(links.map(warm));
+          const starts = pages.flatMap((page) => [...(page ?? '').matchAll(/<link rel="preload" href="([^"]+)"/g)]);
+          await Promise.all(starts.map(([, file]) => get(new URL(file, location.origin).href)));
+          warm(document.querySelector('main a[href$="CV.pdf"]'));
+        };
+        addEventListener('load', () => setTimeout(warmMenu, 100));
       })();
 
       // The logo's contour as numbers: five rings round one centre, each given by its distance from it
@@ -1792,8 +1791,7 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
             if (trip !== current || current.decided) return;
             current.decided = true;
             if (!isHere) {
-              prefetch.cancel(current.href);
-              trip = null;
+              trip = null; // what has come of it so far is not lost: the browser carries on from there
               location.href = current.href;
               return;
             }
@@ -1803,7 +1801,7 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
             later(stay, 2700); // it never came after all: this page comes back
           };
           prefetch.load(current.href).then(decide);
-          later(() => decide(false), 160);
+          later(() => decide(false), 100);
         };
 
         const homeAgain = (link) => {
@@ -1831,7 +1829,7 @@ Source: https://github.com/EllisAcoustics/ellisacoustics.github.io/tree/main/src
         addEventListener('click', (event) => {
           const link = event.target.closest?.('a[href]');
           const plain = !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-          if (!link || !plain || event.defaultPrevented || link.target || link.download || link.hash) return;
+          if (!link || !plain || event.defaultPrevented || link.target || link.hasAttribute('download') || link.hash) return;
           const to = site.pageAt(link);
           if (!to) return;
           if (to === page) {
