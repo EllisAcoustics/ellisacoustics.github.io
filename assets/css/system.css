@@ -195,11 +195,7 @@ h1, .masthead h1, .topnav .home .home-label, .lt-tab, .lt-quad, .honour, .output
 @media (max-width: 899px) { :root { --lh: min(47px, (100vw - 112px) * 0.1583); } }
 :root { --lg1: #3C3776; --lg2: #2E6F8E; --lg3: #22A884; --lg4: #8FD14A; --lg5: #FDE725; }
 .logo-mark .l1, .cr .l1 { fill: var(--lg1); } .logo-mark .l2, .cr .l2 { fill: var(--lg2); } .logo-mark .l3, .cr .l3 { fill: var(--lg3); } .logo-mark .l4, .cr .l4 { fill: var(--lg4); } .logo-mark .l5, .cr .l5 { fill: var(--lg5); }   /* .cr: the same contour, on the circumplex */
-.logo-word { fill: var(--ink); }
-@media (forced-colors: active) { .logo-word { fill: CanvasText; } }   /* drawings keep their own colours, which already follow light and dark; lines drawn in the text colour take the visitor's */
-nav.topnav .home { gap: calc(var(--lh) * 0.261); }                                   /* the logo's own gap: half a cap-height */
 nav.topnav .home .logo-mark { width: auto; height: var(--lh); }
-nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * .261); top: 50%; width: auto; height: calc(var(--lh) * 0.6116); display: block; margin-top: calc(var(--lh) * -0.3522); visibility: hidden; opacity: 0; transform: translateX(-10px); }   /* the name shows only over the open menu; lower case carries its weight low, so it sits a touch high */
 .menu-btn { display: none; }
 /* ---------- The strips above and below the page ----------
    On an iPhone, Safari fills the strip behind the clock and the one behind its own buttons with one flat colour: that of the
@@ -234,7 +230,7 @@ nav.topnav .home .logo-word { position: absolute; left: calc(100% + var(--lh) * 
   .menu-btn span { display: block; width: 28px; height: 2px; background: currentColor; transition: transform .35s var(--drop); }
   .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px); } .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px); }
   .menu-btn { transition: color .3s, top .35s var(--ease-out); }
-  nav.open .menu-btn { color: #fff; } nav.topnav.open .home .logo-word { fill: #fff; visibility: visible; opacity: 1; transform: none; transition: opacity .4s .55s, transform .6s var(--ease-out) .55s; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
+  nav.open .menu-btn { color: #fff; } nav.open :focus-visible { outline-color: #fff; box-shadow: none; }
 
   /* the sheets, added by site.js: yellow, light green, green, purple, then the blue the links sit on */
   .drop { position: absolute; z-index: 49; width: 100vw; height: calc(100vh + 2 * var(--past)); height: calc(100dvh + 2 * var(--past)); overflow: hidden; pointer-events: none; }      /* placed over the window by the script */
@@ -325,7 +321,7 @@ html.to-home .pass i::before { content: ""; position: absolute; left: 0; right: 
 html.to-home:not(.shown) .sheet { visibility: hidden; }      /* drawn while the contour is at rest (pass.js) */
 html.to-home.landing .pass i { animation: slide-down calc(.74s / var(--pace)) cubic-bezier(.6, 0, .2, 1) calc(.28s / var(--pace)) both; } html.to-home.landing body { transition: background-color calc(.46s / var(--pace)) ease-in-out calc(.44s / var(--pace)); } @keyframes slide-down { to { transform: translateY(calc(100% + 57px)); } }
 @media (prefers-reduced-motion: reduce) { html.leaving body::after { content: none; } }
-@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, nav.topnav.open .home .logo-word, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn, nav.topnav, nav.topnav::before, nav.topnav .logo-mark, .drop i, .drop.open i, nav.topnav .links, .links .up::after, .links .up:hover::after { transition: none; } nav.open .links .up { animation: none; opacity: 1; } }
 @media (forced-colors: active) { .menu-btn span { background: ButtonText; } }
 
 /* ---------- One layout for every section on every page: the heading sits above its content ----------
@@ -489,7 +485,7 @@ html.to-home.landing .pass i { animation: slide-down calc(.74s / var(--pace)) cu
 .hero-sub .g, .hero-sub .t { white-space: nowrap; }   /* a coloured term never splits across two lines */
 
 /* The logo's shapes touch the edge of their box; without this, pixel rounding shaves a sliver off on phones */
-.logo-mark, .logo-word { overflow: visible; }
+.logo-mark { overflow: visible; }
 
 /* ---------- On paper: every page prints as it looks in light mode, without the menu (site.js switches the theme) ---------- */
 @media print {
