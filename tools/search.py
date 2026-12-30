@@ -225,6 +225,7 @@ SITE = {
     '@type': 'WebSite',
     '@id': BASE + '/#website',
     'name': 'Ellis Acoustics',
+    'description': 'Ellis Acoustics is the website of Max Ellis, a psychoacoustics researcher.',
     'alternateName': ['Max Ellis', BASE.split('//')[1]],
     'url': BASE + '/',
     'inLanguage': 'en-GB',
