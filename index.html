@@ -694,7 +694,7 @@
       const box = title.getBoundingClientRect(), twins = [...title.children].map((t) => [...t.getClientRects()].map((r) => ({ left: r.left, right: r.right, top: r.top + down, bottom: r.bottom + down, height: r.height })));      // each piece, line by line
       for (const t of field.querySelectorAll('.ask')) { t.style.left = box.left + 'px'; t.style.top = box.top + down + 'px'; t.style.width = box.width + 'px'; }
       const tall = parseFloat(type.fontSize), off = (n, x, y) => { words[n].style.setProperty('--x0', x.toFixed(1) + 'px'); words[n].style.setProperty('--y0', y.toFixed(1) + 'px'); };
-      off(0, 0, -Math.max(...twins[0].map((r) => r.bottom))); off(1, vw - Math.min(...twins[1].map((r) => r.left)) + .2 * tall, 0); off(2, 0, vh - Math.min(...twins[2].map((r) => r.top)));
+      off(0, 0, -Math.max(...twins[0].map((r) => r.bottom))); const right = (n) => off(n, vw - Math.min(...twins[n].map((r) => r.left)) + .2 * tall, 0); right(1);
       // The window: round the aircraft with an even margin, but clear of the words and of the edges of the screen
       const on = port.offsetParent.getBoundingClientRect(), css = getComputedStyle(port), width = parseFloat(css.width), height = parseFloat(css.height), left = on.right - parseFloat(css.right) - width, top = on.bottom + down - parseFloat(css.bottom) - height - (on.height - port.offsetParent.clientHeight);
       const pad = Math.min(44, Math.max(14, .026 * vw)), gap = .2 * tall, w = { l: left - Math.min(pad, left / 2), r: left + width + Math.min(pad, (vw - left - width) / 2), t: top - 1.4 * pad, b: top + height + pad };
@@ -705,6 +705,9 @@
         if (q.r <= w.l || q.l >= w.r || q.b <= w.t || q.t >= w.b) continue;
         const above = q.b - w.t, beside = q.r - w.l; if (q.b <= top + 2 && (above <= beside || q.r > left)) w.t = q.b; else if (q.r <= left + 2) w.l = q.r;
       }
+      // The last words rise from the bottom of the screen, unless the window is in their way, as it is on a phone: then they follow the others in from the right
+      letters.selectNodeContents(title.lastElementChild);
+      if ([...letters.getClientRects()].some((r) => r.right > w.l && r.left < w.r)) right(2); else off(2, 0, vh - Math.min(...twins[2].map((r) => r.top)));
       for (const k in w) set('--w' + k, w[k]);
       set('--pl', w.l - left); set('--pr', w.r - left); set('--pt', w.t - top); set('--pb', w.b - top);
       // The faint grid, a line every 2 m, without any that would run along the window's edge and look like a border
