@@ -6,6 +6,9 @@
 .kit figcaption {
   margin-top: 10px;
 }
+.kit figcaption br {
+  display: none; /* for reading modes */
+}
 .kit figcaption span {
   display: block;
   margin-bottom: 6px;

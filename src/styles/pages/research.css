@@ -82,6 +82,9 @@ sup {
 #ethos .diagram + .body {
   margin-top: 9px;
 }
+.how-to {
+  display: inline; /* it is `hidden`, so that reading modes, where nothing can be tapped, leave it out */
+}
 .by-touch {
   display: none;
 }

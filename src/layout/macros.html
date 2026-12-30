@@ -4,11 +4,12 @@
 {%- endmacro %}
 
 {# The logo of an organisation or a tool, by its file in assets/logos without "-logo". With dark=True there is a second file for dark
-   mode, and only one of them is ever shown; with one_ink=True it is in one colour, and turns white by itself #}
+   mode, and only one of them is ever shown (`hidden` keeps the
+   other out of reading modes too, which know nothing of the stylesheet); with one_ink=True it is in one colour, and turns white by itself #}
 {% macro logo(file, name, width, height, dark=False, one_ink=False, tip=False) -%}
 {% set stem, kind = file.rsplit('.', 1) -%}
 {% for class, suffix in ([('on-light', ''), ('on-dark', '-dark')] if dark else [('one-ink' if one_ink else '', '')]) -%}
-<img{% if class %} class="{{ class }}"{% endif %} src="assets/logos/{{ stem }}-logo{{ suffix }}.{{ kind }}" width="{{ width }}" height="{{ height }}" alt="{{ name | e }} logo"{% if tip %} title="{{ name | e }}"{% endif %} loading="lazy" decoding="async">
+<img{% if class %} class="{{ class }}"{% endif %} src="assets/logos/{{ stem }}-logo{{ suffix }}.{{ kind }}" width="{{ width }}" height="{{ height }}" alt="{{ name | e }} logo"{% if tip %} title="{{ name | e }}"{% endif %}{% if class == 'on-dark' %} hidden{% endif %} loading="lazy" decoding="async">
 {%- if not loop.last %}
 
 {% endif %}

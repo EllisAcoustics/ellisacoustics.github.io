@@ -272,7 +272,7 @@ def graph(page, name, description):
     if page == 'about':
         return [{**it, 'mainEntity': PERSON}, trail]
     if page == 'research':
-        return [{**it, 'author': ME}, PERSON, trail] + [paper(p) for p in PAPERS]
+        return [{**it, 'author': ME, 'mentions': [paper(p) for p in PAPERS]}, PERSON, trail]
     return [{**it, 'about': {**ME, '@type': 'Person', 'name': 'Max Ellis'}}, trail]
 
 

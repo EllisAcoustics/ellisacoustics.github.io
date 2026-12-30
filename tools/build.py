@@ -118,9 +118,48 @@ def read(*path):
         return f.read()
 
 
+LINE = 'fill="none" stroke="currentColor"'
+UNSTYLED = {  # what the parts of a diagram look like where there is no stylesheet
+    'flow': LINE,
+    'axis': LINE,
+    'rim': LINE,
+    'guide': 'fill="none" stroke="#8886"',
+    'outline': LINE,
+    'disc': 'fill="none"',
+    'blank': 'fill="none"',
+    'stage': 'fill="currentColor" font-size="20" font-weight="700"',
+    'branch': 'fill="currentColor" font-size="15"',
+    'corner': 'fill="currentColor" font-size="16"',
+    'formula': 'fill="currentColor" font-size="15"',
+}
+STEPS = {'purple': '#7a75bf', 'teal': '#1f9296', 'green': '#3a9d47', 'gold': '#a79401'}  # clear on white and on black
+
+
+def unstyled(svg):
+    """A reading mode keeps a diagram but not its styles, and turns it into black boxes. So its parts also say what they look like
+    themselves; wherever the stylesheet is read, it has the last word"""
+    for part, look in UNSTYLED.items():
+        svg = re.sub(rf'(<\w+ class="{part}\b[^"]*")', rf'\1 {look}', svg)
+    for colour, line in STEPS.items():
+        svg = re.sub(
+            rf'(<g class="step {colour}\b[^>]*>\s*<desc>[^<]*</desc>\s*<(?:rect|path))',
+            rf'\1 fill="none" stroke="{line}" stroke-width="1.3"',
+            svg,
+        )
+    svg = re.sub(r'(<g class="terminal"[^>]*>\s*<rect)', rf'\1 {LINE}', svg)
+    return re.sub(r'<text(?![^>]* fill=)', '<text fill="currentColor" font-size="16"', svg)
+
+
 def drawing(name, label='', classes=''):
     """A drawing from src/drawings, in the page. With a label it is a picture with that description; without, it is decoration."""
     head, rest = read('drawings', name + '.svg').strip().split('>', 1)
+    diagram = name.startswith('diagrams/')
+    if diagram:
+        rest = unstyled(rest)
+    if (label or diagram) and ' height=' not in head:
+        x, y, w, h = map(float, re.search(r'viewBox="([^"]+)"', head)[1].split())
+        width = {'icon': 44, 'icon small': 28}.get(classes, w)  # until the stylesheet gives it another
+        head += f' width="{width:.0f}" height="{width * h / w:.0f}"'
     if classes:
         head = (
             head.replace('class="', f'class="{classes} ')

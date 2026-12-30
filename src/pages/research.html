@@ -55,10 +55,10 @@
   <section class="ruled words" id="ethos" data-bar="Perception-influenced design" data-bar-short="Design" aria-labelledby="ethos-h">
     <h2 id="ethos-h">Perception-Influenced Design</h2>
     <div class="with-diagram">
-      <p class="body">Quieter isn’t always better. What matters is how a sound is heard: by whom, where, and alongside what. Perception-driven engineering puts listeners inside the design loop, so products are shaped by the people who’ll live with them, not just by a sound level meter. First set out by Davies as perception-based engineering{{ ui.cite((5, 'https://www.nae.edu/7680/perception-based-engineering-integrating-human-responses-into-product-and-system-design', 'Davies, 2007')) }}, it spans sound acquisition, sound evaluation and design implementation, weighing how people respond to a machine’s sound alongside its other engineering parameters to reach robust, optimised designs{{ ui.cite((6, 'https://doi.org/10.3389/facou.2026.1802446', 'Torija et al., 2026')) }}. <span class="by-mouse">Hover over</span><span class="by-touch">Tap</span> any step in the diagram below to see what each part of the process involves.</p>
+      <p class="body">Quieter isn’t always better. What matters is how a sound is heard: by whom, where, and alongside what. Perception-driven engineering puts listeners inside the design loop, so products are shaped by the people who’ll live with them, not just by a sound level meter. First set out by Davies as perception-based engineering{{ ui.cite((5, 'https://www.nae.edu/7680/perception-based-engineering-integrating-human-responses-into-product-and-system-design', 'Davies, 2007')) }}, it spans sound acquisition, sound evaluation and design implementation, weighing how people respond to a machine’s sound alongside its other engineering parameters to reach robust, optimised designs{{ ui.cite((6, 'https://doi.org/10.3389/facou.2026.1802446', 'Torija et al., 2026')) }}. <span class="how-to" hidden><span class="by-mouse">Hover over</span><span class="by-touch">Tap</span> any step in the diagram below to see what each part of the process involves.</span></p>
       <figure class="diagram">
         <div class="diagram-scroll">
-          {{ drawing('diagrams/design-loop-wide', classes='wide') }}
+          {{ drawing('diagrams/design-loop-wide', classes='wide') | replace('<svg', '<svg hidden', 1) }}
           {{ drawing('diagrams/design-loop-tall', classes='tall') }}
         </div>
         <p class="diagram-hint" aria-hidden="true">Swipe to follow the loop →</p>
@@ -74,7 +74,7 @@
       <p class="body">From a single recording, a sound event detection (SED) model works out the setting and the aircraft within it, weighs how the two interact, then predicts how annoying the scene would be and where it sits on the soundscape circumplex.</p>
       <figure class="diagram">
         <div class="diagram-scroll">
-          {{ drawing('diagrams/sound-event-model-wide', classes='wide') }}
+          {{ drawing('diagrams/sound-event-model-wide', classes='wide') | replace('<svg', '<svg hidden', 1) }}
           {{ drawing('diagrams/sound-event-model-tall', classes='tall') }}
         </div>
         <p class="diagram-hint" aria-hidden="true">Swipe to follow the model →</p>
@@ -92,7 +92,7 @@
           <h3>Comparing a General Sound Quality Metric for Aircraft Noise Using a Pre-Trained Neural Network Model to Traditional Psychoacoustics</h3>
           <p class="authors">T. Lobato, T. Kamper-Schley, R. Sottek, M. C. Green, <strong>M. W. Ellis</strong>, A. J. Torija</p>
           <p class="venue">Quiet Drones 2026, Delft. Human Response to UAS and UAM Noise. With HEAD Acoustics GmbH.</p>
-          <p class="paper-links"><a href="https://doi.org/10.17866/rd.salford.34893057">doi:10.17866/rd.salford.34893057{{ ui.arrow() }}</a><a href="papers/Lobato-et-al-2026-QuietDrones.pdf" aria-label="PDF of the Quiet Drones 2026 paper">PDF{{ ui.arrow() }}</a></p>
+          <p class="paper-links"><a href="https://doi.org/10.17866/rd.salford.34893057">doi:10.17866/rd.salford.34893057{{ ui.arrow() }}</a> <a href="papers/Lobato-et-al-2026-QuietDrones.pdf" aria-label="PDF of the Quiet Drones 2026 paper">PDF{{ ui.arrow() }}</a></p>
         </div>
       </li>
       <li>
@@ -101,7 +101,7 @@
           <h3>Comparison of Deep Learning and Psychoacoustic Models to Predict UAV Noise Impact in Soundscapes</h3>
           <p class="authors"><strong>M. W. Ellis</strong>, M. C. Green, M. J. B. Lotinga, A. J. Torija</p>
           <p class="venue">Forum Acusticum EuroNoise 2025, 11th Convention of the European Acoustics Association, Málaga, pp.&nbsp;2121–2127.</p>
-          <p class="paper-links"><a href="https://doi.org/10.61782/fa.2025.0235">doi:10.61782/fa.2025.0235{{ ui.arrow() }}</a><a href="https://dael.euracoustics.org/confs/fa2025/data/articles/000235.pdf" aria-label="PDF of the Forum Acusticum EuroNoise 2025 paper">PDF{{ ui.arrow() }}</a></p>
+          <p class="paper-links"><a href="https://doi.org/10.61782/fa.2025.0235">doi:10.61782/fa.2025.0235{{ ui.arrow() }}</a> <a href="https://dael.euracoustics.org/confs/fa2025/data/articles/000235.pdf" aria-label="PDF of the Forum Acusticum EuroNoise 2025 paper">PDF{{ ui.arrow() }}</a></p>
         </div>
       </li>
     </ol>

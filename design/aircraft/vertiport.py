@@ -265,7 +265,7 @@ def build(site):
         d = compact(g, Z, 0, 0, 0, 0, 40, tol=0.8)
         U = 250
         return (
-            f'<svg class="shadow {cls}" style="left:{pc((gx + x0 - X0) / W * 100)};top:{pc((gy + y0 - Y0) / H * 100)};width:{pc((x1 - x0) / W * 100)};transform-origin:{pc(-x0 / (x1 - x0) * 100)} {pc(-y0 / (y1 - y0) * 100)}" '
+            f'<svg class="shadow {cls}" aria-hidden="true" style="left:{pc((gx + x0 - X0) / W * 100)};top:{pc((gy + y0 - Y0) / H * 100)};width:{pc((x1 - x0) / W * 100)};transform-origin:{pc(-x0 / (x1 - x0) * 100)} {pc(-y0 / (y1 - y0) * 100)}" '
             f'viewBox="0 0 {(x1 - x0) * U:.0f} {(y1 - y0) * U:.0f}"><path d="{d}"/></svg>'
         )
 
@@ -288,7 +288,7 @@ def build(site):
         size = f"--wide:{pc(w / W * 100)};--high:{pc(round(h * 40) / round(w * 40) * w / H * 100)}"
         return '\n'.join(
             [
-                f'<div class="craft {name}" style="left:{pc((px + x0 - X0) / W * 100)};top:{pc((py + y0 - Y0) / H * 100)};{size}">',
+                f'<div class="craft {name}" aria-hidden="true" style="left:{pc((px + x0 - X0) / W * 100)};top:{pc((py + y0 - Y0) / H * 100)};{size}">',
                 img,
                 *(t for _, t in sorted(r_)),
                 '</div>',
@@ -299,12 +299,12 @@ def build(site):
     html = '\n'.join(
         [
             f'<div class="vertiport finished" role="img" aria-label="{PICTURE}">',
-            f'<svg class="pads" viewBox="{frame}">',
+            f'<svg class="pads" aria-hidden="true" viewBox="{frame}">',
             pad('taxi', '', 24, 12),
             pad('drone', ' class="blue"', 16, 6),
             '</svg>',
             *(
-                f'<svg class="lamps" viewBox="{frame}" style="--after:{n2(.8 * i)}s">{lamps}</svg>'
+                f'<svg class="lamps" aria-hidden="true" viewBox="{frame}" style="--after:{n2(.8 * i)}s">{lamps}</svg>'
                 for i, lamps in enumerate(glow)
             ),
             shade('taxi', 'under-taxi'),

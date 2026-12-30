@@ -122,6 +122,7 @@
 /* where a diagram begins and ends */
 .terminal rect {
   fill: var(--ink);
+  stroke: none;
 }
 .terminal text {
   fill: var(--paper);

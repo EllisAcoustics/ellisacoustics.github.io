@@ -82,6 +82,10 @@
   column-gap: 18px;
   padding: 18px 0 26px;
 }
+.tools > li > .name {
+  margin: 0;
+  overflow-wrap: normal;
+}
 .tools > li > :first-child {
   justify-self: center;
 }
