@@ -66,9 +66,9 @@ STAND_INS = {
     'Inter': '''@font-face {
   font-family: "Inter fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
-  size-adjust: 107.4%;
-  ascent-override: 90.2%;
-  descent-override: 22.5%;
+  size-adjust: 105.2%;
+  ascent-override: 92.1%;
+  descent-override: 23%;
   line-gap-override: 0%;
 }
 ''',

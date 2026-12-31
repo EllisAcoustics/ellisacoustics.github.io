@@ -1,4 +1,4 @@
-// The Prediction icon: its dots light up in no order, about seven a second. A dot is never followed
+// The Prediction icon: its dots light up in no order, about twelve a second. A dot is never followed
 // by itself, by one close to it, or by one that is still lit, so it never looks like a sweep. It
 // rests while out of sight, and for less motion
 (() => {
@@ -16,7 +16,7 @@
     const isFree = (dot) => !lit.includes(dot) && !(latest && Math.hypot(dot.x - latest.x, dot.y - latest.y) < 6);
     const free = dots.filter(isFree);
     const dot = free[Math.floor(Math.random() * free.length)];
-    lit = [dot, ...lit].slice(0, 12);
+    lit = [dot, ...lit].slice(0, 19);
     dot.on.animate([{ opacity: 0 }, { opacity: 1, offset: 0.13 }, { opacity: 1, offset: 0.53 }, { opacity: 0 }], 1190);
     dot.ring.animate(
       [
@@ -26,7 +26,7 @@
       ],
       { duration: 590, easing: 'ease-out' },
     );
-    timer = setTimeout(lightOne, 94 + Math.random() * 88);
+    timer = setTimeout(lightOne, 59 + Math.random() * 55);
   };
 
   let seen = false;
